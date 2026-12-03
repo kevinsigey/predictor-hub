@@ -963,15 +963,15 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.3355,
-        0.2298
+        -0.3364,
+        0.2317
       ],
       "excluded_in_play_rows": 186,
       "excluded_legacy_total_rows": 0,
       "excluded_same_p_rows": 0,
       "excluded_unresolved_start_rows": 0,
       "has_edge_claim": false,
-      "mean_clv_cents": -0.0553,
+      "mean_clv_cents": -0.0527,
       "n_bets": 2769,
       "n_candidates": 2570,
       "n_clv": 2769,
@@ -993,7 +993,7 @@
       "roi": -0.0101,
       "segment_groups": 29,
       "segments": 15,
-      "share_clv_positive": 0.3265,
+      "share_clv_positive": 0.3283,
       "sport": "cfb",
       "staked": 4320.0,
       "why_not_yet": "superseded by a newer model; a fresh sample is required; pnl interval [-0.4600, -0.3400] is entirely below zero; pnl interval [-0.1833, 0.2793] includes zero; calibration gap widening (0.07 -> 1.31 pts)"
@@ -1603,10 +1603,10 @@
         "n_settled": 33,
         "widening": null
       },
-      "clv_bets_to_resolve": 237,
+      "clv_bets_to_resolve": 236,
       "clv_ci95": [
-        -3.2581,
-        2.5
+        -3.1935,
+        2.5588
       ],
       "disqualifying": [
         "only 33 settled bets, need 300",
@@ -1617,7 +1617,7 @@
       "hit_rate": 0.7576,
       "is_current_model": true,
       "max_drawdown": 1.28,
-      "mean_clv_cents": -0.5429,
+      "mean_clv_cents": -0.4857,
       "mean_edge_points": 10.6886,
       "mean_market_price": 0.6194,
       "mean_model_p": 0.6726,
@@ -1924,8 +1924,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.5083,
-        0.435
+        -0.4931,
+        0.4522
       ],
       "disqualifying": [
         "pnl interval [-0.2374, 0.1694] includes zero"
@@ -1933,7 +1933,7 @@
       "hit_rate": 0.4283,
       "is_current_model": true,
       "max_drawdown": 12.93,
-      "mean_clv_cents": -0.0437,
+      "mean_clv_cents": -0.0292,
       "mean_edge_points": 10.9028,
       "mean_market_price": 0.4211,
       "mean_model_p": 0.5293,
@@ -1958,7 +1958,7 @@
       "realised_edge_points": -10.0985,
       "roi": -0.0073,
       "segment": "cfb:spread:0.50-0.60",
-      "share_clv_positive": 0.2854,
+      "share_clv_positive": 0.2896,
       "sport": "cfb",
       "staked": 820.0
     },
@@ -2028,8 +2028,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -1.2123,
-        0.045
+        -1.1988,
+        0.0453
       ],
       "disqualifying": [
         "pnl interval [-0.1245, 0.3556] includes zero"
@@ -2037,7 +2037,7 @@
       "hit_rate": 0.5714,
       "is_current_model": true,
       "max_drawdown": 5.5,
-      "mean_clv_cents": -0.5976,
+      "mean_clv_cents": -0.5917,
       "mean_edge_points": 11.9936,
       "mean_market_price": 0.5078,
       "mean_model_p": 0.5603,
@@ -2062,7 +2062,7 @@
       "realised_edge_points": 1.1116,
       "roi": 0.0454,
       "segment": "cfb:spread:0.60-0.70",
-      "share_clv_positive": 0.3225,
+      "share_clv_positive": 0.3166,
       "sport": "cfb",
       "staked": 310.0
     },
@@ -2132,8 +2132,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -1.6651,
-        -0.4171
+        -1.6233,
+        -0.3941
       ],
       "disqualifying": [
         "only 197 settled bets, need 300",
@@ -2143,7 +2143,7 @@
       "hit_rate": 0.5888,
       "is_current_model": true,
       "max_drawdown": 14.34,
-      "mean_clv_cents": -1.0376,
+      "mean_clv_cents": -1.0141,
       "mean_edge_points": 13.1141,
       "mean_market_price": 0.5934,
       "mean_model_p": 0.5488,
@@ -2168,7 +2168,7 @@
       "realised_edge_points": 4.0063,
       "roi": -0.0968,
       "segment": "cfb:spread:0.70-0.80",
-      "share_clv_positive": 0.2113,
+      "share_clv_positive": 0.216,
       "sport": "cfb",
       "staked": 50.0
     },
@@ -2238,8 +2238,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.9913,
-        0.2917
+        -0.9667,
+        0.2936
       ],
       "disqualifying": [
         "only 115 settled bets, need 300",
@@ -2249,7 +2249,7 @@
       "hit_rate": 0.8783,
       "is_current_model": true,
       "max_drawdown": 2.32,
-      "mean_clv_cents": -0.4,
+      "mean_clv_cents": -0.3917,
       "mean_edge_points": 10.972,
       "mean_market_price": 0.7162,
       "mean_model_p": 0.4633,
@@ -2274,7 +2274,7 @@
       "realised_edge_points": 41.497,
       "roi": 1.639,
       "segment": "cfb:spread:0.80-0.90",
-      "share_clv_positive": 0.175,
+      "share_clv_positive": 0.1833,
       "sport": "cfb",
       "staked": 10.0
     },
@@ -2290,8 +2290,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -1.2368,
-        0.6765
+        -1.25,
+        0.6207
       ],
       "disqualifying": [
         "only 30 settled bets, need 300",
@@ -2301,7 +2301,7 @@
       "hit_rate": 0.9667,
       "is_current_model": true,
       "max_drawdown": 0.84,
-      "mean_clv_cents": -0.2727,
+      "mean_clv_cents": -0.303,
       "mean_edge_points": 10.3744,
       "mean_market_price": 0.8123,
       "mean_model_p": 0.2336,
@@ -2396,8 +2396,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.3259,
-        0.5011
+        -0.3392,
+        0.4878
       ],
       "disqualifying": [
         "pnl interval [-0.3092, 0.0857] includes zero"
@@ -2405,7 +2405,7 @@
       "hit_rate": 0.4244,
       "is_current_model": true,
       "max_drawdown": 34.61,
-      "mean_clv_cents": 0.0948,
+      "mean_clv_cents": 0.0797,
       "mean_edge_points": 8.3502,
       "mean_market_price": 0.4499,
       "mean_model_p": 0.5411,
@@ -2430,7 +2430,7 @@
       "realised_edge_points": -11.6758,
       "roi": -0.028,
       "segment": "cfb:total:0.50-0.60",
-      "share_clv_positive": 0.3556,
+      "share_clv_positive": 0.3599,
       "sport": "cfb",
       "staked": 720.0
     },
@@ -2500,8 +2500,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.7345,
-        0.2623
+        -0.738,
+        0.2617
       ],
       "disqualifying": [
         "pnl interval [-0.3262, 0.1085] includes zero"
@@ -2509,7 +2509,7 @@
       "hit_rate": 0.4958,
       "is_current_model": true,
       "max_drawdown": 31.06,
-      "mean_clv_cents": -0.2394,
+      "mean_clv_cents": -0.242,
       "mean_edge_points": 10.6158,
       "mean_market_price": 0.518,
       "mean_model_p": 0.604,
@@ -2534,7 +2534,7 @@
       "realised_edge_points": -10.8127,
       "roi": -0.0249,
       "segment": "cfb:total:0.60-0.70",
-      "share_clv_positive": 0.3511,
+      "share_clv_positive": 0.3537,
       "sport": "cfb",
       "staked": 610.0
     },
@@ -2604,8 +2604,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.6107,
-        0.4231
+        -0.6149,
+        0.42
       ],
       "disqualifying": [
         "only 149 settled bets, need 300",
@@ -2615,7 +2615,7 @@
       "hit_rate": 0.6644,
       "is_current_model": true,
       "max_drawdown": 4.94,
-      "mean_clv_cents": -0.0974,
+      "mean_clv_cents": -0.1039,
       "mean_edge_points": 11.4425,
       "mean_market_price": 0.613,
       "mean_model_p": 0.6223,
@@ -25595,7 +25595,7 @@
   },
   "shadow_rules": {
     "cfb-moneyline-early-disagreement": {
-      "days_since_prereg": 13.56,
+      "days_since_prereg": 13.95,
       "description": "CFB moneyline: bet early on model-market disagreement >= 0.10. From hub#185 angle 1 / probe B (cfb:moneyline drifted toward the model by +2.99 pts [+1.90, +4.09] over 275 markets, the only cell above a taker round trip). Registered before any of the data it is judged on.",
       "fill_rate": null,
       "id": "cfb-moneyline-early-disagreement",
@@ -25653,8 +25653,8 @@
     },
     "clv_bets_to_resolve": 0,
     "clv_ci95": [
-      -0.1693,
-      0.1913
+      -0.1664,
+      0.1955
     ],
     "excluded_by_sport": {
       "in_play": {
@@ -25676,7 +25676,7 @@
     "excluded_replay_rows": 0,
     "excluded_same_p_rows": 94,
     "excluded_unresolved_start_rows": 14,
-    "mean_clv_cents": 0.0201,
+    "mean_clv_cents": 0.0211,
     "n_candidates": 6412,
     "n_clv": 6998,
     "n_logged": 7000,
@@ -25685,7 +25685,7 @@
     "segment_groups": 453,
     "segments": 77,
     "segments_qualifying": 0,
-    "share_clv_positive": 0.2254
+    "share_clv_positive": 0.2261
   },
   "verdicts": {
     "config": {
