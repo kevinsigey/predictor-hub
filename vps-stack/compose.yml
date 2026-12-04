@@ -184,7 +184,7 @@ services:
     <<: *app
     profiles: [tradehub]
     image: ghcr.io/kevinsigey/tradehub:${TRADEHUB_TAG:-latest}
-    mem_limit: 700m
+    mem_limit: 1000m
     environment:
       SUPABASE_URL: ${SUPABASE_URL:-}
       SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
