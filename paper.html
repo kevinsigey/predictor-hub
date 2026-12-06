@@ -657,7 +657,7 @@
         if (!total) return "No sports scored yet.";
         var parts = [];
         if (c.proven) parts.push(c.proven + " of " + total + " sports are proven profitable after fees.");
-        if (c.leaning) parts.push(c.leaning + " of " + total + " lean our way, not proven.");
+        if (c.leaning) parts.push(c.leaning + " of " + total + " lean our way, too early to call.");
         if (c.against) parts.push("The market is ahead of us in " + c.against + " of " + total + " sports.");
         var rest = c.not_yet;
         if (rest) parts.push((c.proven || c.leaning || c.against ? "The rest are" : "All are") + " too early.");
