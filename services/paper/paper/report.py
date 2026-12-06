@@ -574,7 +574,7 @@ def build_verdicts(rows: list[dict], points: list[dict], scores: list[dict], spo
             "pooled": both(None, default)}
 
 
-def _game_means(pairs: list[tuple]) -> list[float]:
+def _ordered_game_means(pairs: list[tuple]) -> list[float]:
     """[(game, time key, value)] -> one mean per game, oldest game first."""
     games: dict[str, list] = {}
     for game, when, value in pairs:
@@ -610,8 +610,8 @@ def build_anytime_verdicts(rows: list[dict], scores: list[dict], closing: dict[s
             clv = [(game_id_of(r), when(r), v) for r in part
                    if (v := stats.clv_points(r, closing)) is not None]
             cells[f"{sport or 'pooled'}|{name}"] = {
-                "pnl_per_contract": sequential.confidence_sequence(_game_means(pnl)),
-                "clv_cents": sequential.confidence_sequence(_game_means(clv))}
+                "pnl_per_contract": sequential.confidence_sequence(_ordered_game_means(pnl)),
+                "clv_cents": sequential.confidence_sequence(_ordered_game_means(clv))}
     out = {"alpha": sequential.ALPHA, "n_tune_games": sequential.N_TUNE,
            "min_games": sequential.MIN_GAMES,
            "family": "all cells x (all_time, current_model_only), one Holm family per metric",
