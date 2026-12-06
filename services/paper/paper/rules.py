@@ -14,20 +14,31 @@ kill limits, all before a single row it will be judged on exists. Then:
     segment gate reads this module; the report only says "eligible", and
     promotion to live needs Kevin's approval.
 
-The only population implemented is the one the first rule needs: the ledger's
-score rows (one per game and market, the earliest proven pre-start observation
-of the YES rung). Its trade is the model's side at that side's own ask, held to
-settlement, net of the Kalshi taker fee.
+The only population implemented is the ledger's score rows (one per game and
+market, the earliest proven pre-start observation of the YES rung). A trade is
+one contract of a side at that side's own ask, held to settlement, net of the
+Kalshi taker fee. The spec's `kind` says how the side is chosen:
+
+  * "disagreement" (the default): the model's side when |model_p - mid| is big;
+  * "strict_edge": p = 0.5*model_p + 0.5*mid, trade the side with the larger
+    p_side - ask - fee - margin, only if that is >= 0 and the price filters hold;
+  * "market_blend": the same gate with p = logistic(a + b*logit(model_p) +
+    c*logit(mid)), a/b/c frozen in the spec by scripts/fit_market_blend.py. Its
+    summary also carries the paired per-game log loss of the blend vs the mid.
+
+Specs that share a `family` get a Holm-adjusted one-sided p beside their own
+promotion test. "Eligible" is still the promotion test alone.
 
 PAPER ONLY.
 """
 from __future__ import annotations
 
 import json
+import math
 from datetime import datetime
 from pathlib import Path
 
-from . import sources
+from . import sources, stats
 from .fees import kalshi_fee_cents
 from .ledger import is_replay
 
@@ -40,6 +51,13 @@ MAX_TRADES = 300
 
 REQUIRED = ("id", "description", "population", "sport", "market", "parameters", "metric",
             "prereg_at", "promotion", "kill")
+KINDS = ("disagreement", "strict_edge", "market_blend")
+#: Parameters each non-default kind cannot run without.
+KIND_PARAMS = {
+    "strict_edge": ("min_edge_after_fee", "min_lead_minutes", "max_spread_points",
+                    "min_price", "max_price", "min_yes_price"),
+}
+KIND_PARAMS["market_blend"] = KIND_PARAMS["strict_edge"] + ("a", "b", "c")
 
 
 def validate(spec: dict) -> dict:
@@ -47,6 +65,11 @@ def validate(spec: dict) -> dict:
     missing = [k for k in REQUIRED if k not in spec]
     if missing:
         raise ValueError(f"rule {spec.get('id')!r} is missing {missing}")
+    if spec.get("kind", "disagreement") not in KINDS:
+        raise ValueError(f"rule {spec['id']}: unknown kind {spec.get('kind')!r}")
+    lacking = [k for k in KIND_PARAMS.get(spec.get("kind"), ()) if k not in spec["parameters"]]
+    if lacking:
+        raise ValueError(f"rule {spec['id']}: {spec['kind']} needs parameters {lacking}")
     if spec["population"] != "score":
         raise ValueError(f"rule {spec['id']}: unknown population {spec['population']!r}")
     stamp = sources.parse_ts(spec["prereg_at"])
@@ -87,6 +110,124 @@ def append_kills(records: list[dict], directory: Path | str = RULES_DIR) -> None
 
 def trades(spec: dict, score_rows: list[dict]) -> list[dict]:
     """The rule's trades: one per qualifying score row decided after prereg_at."""
+    kind = spec.get("kind", "disagreement")
+    if kind == "disagreement":
+        return _disagreement_trades(spec, score_rows)
+    if kind == "strict_edge":
+        return _edge_trades(spec, score_rows, lambda p, mid: 0.5 * p + 0.5 * mid)
+    if kind == "market_blend":
+        return _edge_trades(spec, score_rows, blend_fn(spec["parameters"]))
+    raise ValueError(f"rule {spec['id']}: unknown kind {kind!r}")
+
+
+def _logit(p: float) -> float:
+    p = stats._clip(p)
+    return math.log(p / (1.0 - p))
+
+
+def blend_fn(prm: dict):
+    """p_blend(model_p, mid) = logistic(a + b*logit(model_p) + c*logit(mid)), inputs clipped."""
+    a, b, c = float(prm["a"]), float(prm["b"]), float(prm["c"])
+    return lambda p, mid: 1.0 / (1.0 + math.exp(-(a + b * _logit(p) + c * _logit(mid))))
+
+
+def _eligible_rows(spec: dict, score_rows: list[dict]):
+    """(row, decided, start, ask, mid, model_p) for the spec's rows decided after prereg_at."""
+    prereg = sources.parse_ts(spec["prereg_at"])
+    for row in score_rows:
+        if row.get("sport") != spec["sport"] or row.get("market") != spec["market"] or is_replay(row):
+            continue
+        decided = sources.parse_ts(row.get("price_observed_at") or row.get("logged_at"))
+        start = sources.parse_ts(row.get("kickoff"))
+        if decided is None or start is None or decided <= prereg:
+            continue
+        ask, mid, p = row.get("market_price"), row.get("market_mid"), row.get("model_p")
+        if not all(isinstance(v, (int, float)) for v in (ask, mid, p)):
+            continue
+        yield row, decided, start, ask, mid, p
+
+
+def _edge_trades(spec: dict, score_rows: list[dict], prob) -> list[dict]:
+    """strict_edge / market_blend: the side with the larger edge after fee and margin."""
+    prm = spec["parameters"]
+    out = []
+    for row, decided, start, ask, mid, p in _eligible_rows(spec, score_rows):
+        if (start - decided).total_seconds() < 60.0 * prm["min_lead_minutes"]:
+            continue
+        bid = round(2.0 * mid - ask, 4)
+        if ask - bid > prm["max_spread_points"] / 100.0:
+            continue
+        p_yes = prob(p, mid)
+        sides = []
+        for side, p_side, price in (("yes", p_yes, ask), ("no", 1.0 - p_yes, round(1.0 - bid, 4))):
+            if not (0.01 < price < 0.99):
+                continue
+            fee = kalshi_fee_cents(price * 100.0, contracts=1) / 100.0
+            sides.append((p_side - price - fee - prm["min_edge_after_fee"], side, p_side, price, fee))
+        if not sides:
+            continue
+        edge, side, p_side, price, fee = max(sides)
+        if edge < 0 or not (prm["min_price"] <= price <= prm["max_price"]):
+            continue
+        if side == "yes" and price < prm["min_yes_price"]:
+            continue
+        outcome = row.get("outcome")
+        pnl = None
+        if outcome in ("yes", "no"):
+            pnl = round((1.0 if outcome == side else 0.0) - price - fee, 6)
+        out.append({"rule_id": spec["id"], "game_id": row.get("game_id"), "ticker": row.get("ticker"),
+                    "side": side, "price": price, "fee": fee, "p_side": round(p_side, 6),
+                    "edge": round(edge, 6), "decided_at": decided.isoformat(), "outcome": outcome,
+                    "pnl_per_contract": pnl})
+    return out
+
+
+def blend_logloss(spec: dict, score_rows: list[dict]) -> dict:
+    """Paired per-game log loss, mid minus blend (positive = blend better), games resampled.
+
+    Over every settled score row the rule could have seen (decided after
+    prereg_at), not just its trades: the question is whether the blend prices
+    the population better than the market does.
+    """
+    blend = blend_fn(spec["parameters"])
+    groups: dict = {}
+    for row, _, _, _, mid, p in _eligible_rows(spec, score_rows):
+        if row.get("outcome") not in ("yes", "no"):
+            continue
+        y = 1 if row["outcome"] == "yes" else 0
+        groups.setdefault(row.get("game_id"), []).append(
+            stats.log_loss(mid, y) - stats.log_loss(blend(p, mid), y))
+    c = stats.cluster_ci(groups, by_row=False)
+    r6 = lambda x: round(x, 6)
+    return {"n_games": len(groups), "n_rows": sum(len(v) for v in groups.values()),
+            "paired_logloss_diff": r6(c["mean"]) if c else None,
+            "paired_logloss_diff_ci95": [r6(c["ci"][0]), r6(c["ci"][1])] if c else None}
+
+
+def one_sided_p(settled: list[dict]) -> float | None:
+    """Bootstrap p for H0 'net c/contract <= 0': share of game-resampled draws not above 0.
+
+    The same resampling as promotion_test's net leg (stats.cluster_ci, by_row).
+    """
+    by_game: dict[str, list[float]] = {}
+    for t in settled:
+        by_game.setdefault(str(t["game_id"]), []).append(100.0 * float(t["pnl_per_contract"]))
+    c = stats.cluster_ci(by_game, by_row=True)
+    return None if c is None else round(1.0 - c["p_positive"], 6)
+
+
+def holm(pvalues: list[float | None]) -> list[float]:
+    """Holm step-down adjusted p-values, in input order. A missing p counts as 1."""
+    ps = [1.0 if p is None else float(p) for p in pvalues]
+    m = len(ps)
+    adj, running = [0.0] * m, 0.0
+    for rank, i in enumerate(sorted(range(m), key=lambda i: ps[i])):
+        running = max(running, min(1.0, (m - rank) * ps[i]))
+        adj[i] = running
+    return adj
+
+
+def _disagreement_trades(spec: dict, score_rows: list[dict]) -> list[dict]:
     prm = spec["parameters"]
     prereg = sources.parse_ts(spec["prereg_at"])
     out = []
@@ -156,5 +297,17 @@ def evaluate(specs: list[dict], kills: list[dict], score_rows: list[dict],
             # Score rows carry no size, so a shadow's fill rate is not measured.
             "fill_rate": None,
             "promotion": promo,
+            "kind": spec.get("kind", "disagreement"),
+            "one_sided_p": one_sided_p(settled),
         }
+        if spec.get("kind") == "market_blend":
+            out[spec["id"]]["blend_logloss"] = blend_logloss(spec, score_rows)
+    # Holm across each declared family, beside (never instead of) the promotion test.
+    families: dict[str, list[str]] = {}
+    for spec in specs:
+        if spec.get("family"):
+            families.setdefault(spec["family"], []).append(spec["id"])
+    for family, ids in families.items():
+        for rid, adj in zip(ids, holm([out[rid]["one_sided_p"] for rid in ids])):
+            out[rid]["family"] = {"id": family, "size": len(ids), "holm_p": round(adj, 6)}
     return out, new_kills
