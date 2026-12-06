@@ -559,6 +559,11 @@ def read_snapshot(path: Path) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
+# The site's NFL snapshot uses nflverse codes; Kalshi spells these two
+# differently (checked against all 32 teams in NFL_Predictor's line files).
+NFL_KALSHI_CODES = {"JAX": "JAC", "LA": "LAR"}
+
+
 def snapshot_games(snapshot: dict | None, sport: str) -> dict[str, dict]:
     """Game-level probabilities from a public snapshot, keyed by game_id.
 
@@ -620,8 +625,12 @@ def snapshot_games(snapshot: dict | None, sport: str) -> dict[str, dict]:
                     "model_fingerprint": snapshot.get("model_fingerprint"),
                     "date": str(game.get("gameday") or "")[:10],
                     "start": site_start(game.get("gameday"), naive_is_utc=True),
-                    "home": game.get("home_team"),
-                    "away": game.get("away_team"),
+                    "home": NFL_KALSHI_CODES.get(game.get("home_team"), game.get("home_team")),
+                    "away": NFL_KALSHI_CODES.get(game.get("away_team"), game.get("away_team")),
+                    # The model's predicted margin and sigma: a spread rung's
+                    # probability is evaluated at the rung's own line from these.
+                    "margin_mu": probs.get("predicted_margin"),
+                    "margin_sigma": probs.get("sigma"),
                     # The model's predicted total and its sigma: a total rung's
                     # probability is evaluated at the rung's own line from these.
                     "total_mu": probs.get("predicted_total"),
