@@ -155,7 +155,7 @@ def _edge_trades(spec: dict, score_rows: list[dict], prob) -> list[dict]:
         if (start - decided).total_seconds() < 60.0 * prm["min_lead_minutes"]:
             continue
         bid = round(2.0 * mid - ask, 4)
-        if ask - bid > prm["max_spread_points"] / 100.0:
+        if ask - bid > prm["max_spread_points"] / 100.0 + 1e-9:  # float: 0.50-0.42 > 0.08
             continue
         p_yes = prob(p, mid)
         sides = []
@@ -213,7 +213,10 @@ def one_sided_p(settled: list[dict]) -> float | None:
     for t in settled:
         by_game.setdefault(str(t["game_id"]), []).append(100.0 * float(t["pnl_per_contract"]))
     c = stats.cluster_ci(by_game, by_row=True)
-    return None if c is None else round(1.0 - c["p_positive"], 6)
+    if c is None or len(by_game) < 2:
+        return None
+    # +1 correction: a finite bootstrap never proves p == 0.
+    return round(max(1.0 - c["p_positive"], 1.0 / (stats.SCORE_ITERS + 1)), 6)
 
 
 def holm(pvalues: list[float | None]) -> list[float]:
@@ -244,7 +247,7 @@ def _disagreement_trades(spec: dict, score_rows: list[dict]) -> list[dict]:
         if not all(isinstance(v, (int, float)) for v in (ask, mid, p)):
             continue
         bid = round(2.0 * mid - ask, 4)
-        if ask - bid > prm["max_spread_points"] / 100.0:
+        if ask - bid > prm["max_spread_points"] / 100.0 + 1e-9:  # float: 0.50-0.42 > 0.08
             continue
         d = p - mid
         if abs(d) < prm["min_disagreement"]:

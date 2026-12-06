@@ -143,7 +143,7 @@ def test_report_card_carries_holm_beside_an_unchanged_eligible():
     for rid, card in out.items():
         assert card["family"]["size"] == 2 and 0 <= card["family"]["holm_p"] <= 1
         assert card["status"] == "collecting"  # n < 150: eligible is still promotion_test alone
-        assert card["one_sided_p"] == 0.0  # every trade won
+        assert card["one_sided_p"] == round(1 / 2001, 6)  # every trade won: floored, never 0
     assert "blend_logloss" in out["t-market_blend"] and "blend_logloss" not in out["t-strict_edge"]
 
 
