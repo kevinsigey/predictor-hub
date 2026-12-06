@@ -29,6 +29,8 @@ import sys
 from pathlib import Path
 
 from . import closing as closing_mod
+from . import fills as fills_mod
+from . import sequential
 from . import rules as rules_mod
 from . import segments as segments_mod
 from . import sources, stats
@@ -572,6 +574,58 @@ def build_verdicts(rows: list[dict], points: list[dict], scores: list[dict], spo
             "pooled": both(None, default)}
 
 
+def _ordered_game_means(pairs: list[tuple]) -> list[float]:
+    """[(game, time key, value)] -> one mean per game, oldest game first."""
+    games: dict[str, list] = {}
+    for game, when, value in pairs:
+        games.setdefault(game, []).append((when, value))
+    ordered = sorted(games.values(), key=lambda g: min(w for w, _ in g))
+    return [sum(v for _, v in g) / len(g) for g in ordered]
+
+
+def _cs_block(cs: dict | None) -> dict | None:
+    if cs is None:
+        return None
+    return {k: (round(v, 4) if isinstance(v, float) else v) for k, v in cs.items()}
+
+
+def build_anytime_verdicts(rows: list[dict], scores: list[dict], closing: dict[str, dict]) -> dict:
+    """Game-clustered 95% confidence sequences on net c/contract and CLV (cents).
+
+    Same cells as `build_verdicts` (per sport and pooled, all-time and
+    current-model-only), same settled staked rows. See `sequential` for the
+    boundary. The Holm family is declared as: every cell above, separately for
+    each metric (so one family per metric). `p_holm` is the adjusted anytime p.
+    """
+    bets = [r for r in rows if r.get("kind") != KIND_SHADOW and r.get("status") == STATUS_SETTLED
+            and game_id_of(r) and not _is_legacy_total(r)]
+    current = _fp_sport(rows + scores)
+    cells: dict[str, dict] = {}
+    for sport in [None] + sorted({r["sport"] for r in bets if r.get("sport")}):
+        for name in ("all_time", "current_model_only"):
+            part = [r for r in bets if (sport is None or r.get("sport") == sport)
+                    and (name == "all_time" or r.get("model_fingerprint") == current.get(r.get("sport")))]
+            when = lambda r: r.get("kickoff") or r.get("logged_at") or ""
+            pnl = [(game_id_of(r), when(r), float(r.get("pnl_per_contract") or 0.0)) for r in part]
+            clv = [(game_id_of(r), when(r), v) for r in part
+                   if (v := stats.clv_points(r, closing)) is not None]
+            cells[f"{sport or 'pooled'}|{name}"] = {
+                "pnl_per_contract": sequential.confidence_sequence(_ordered_game_means(pnl)),
+                "clv_cents": sequential.confidence_sequence(_ordered_game_means(clv))}
+    out = {"alpha": sequential.ALPHA, "n_tune_games": sequential.N_TUNE,
+           "min_games": sequential.MIN_GAMES,
+           "family": "all cells x (all_time, current_model_only), one Holm family per metric",
+           "cells": {}}
+    for metric in ("pnl_per_contract", "clv_cents"):
+        adj = sequential.holm({k: (c[metric] or {}).get("p_anytime") for k, c in cells.items()})
+        for k, c in cells.items():
+            block = _cs_block(c[metric])
+            if block is not None:
+                block["p_holm"] = round(adj[k], 4)
+            out["cells"].setdefault(k, {})[metric] = block
+    return out
+
+
 #: Leg 1 of the promotion test: settled trades a shadow rule needs.
 PROMOTION_MIN_N = 150
 
@@ -790,7 +844,10 @@ def build(rows: list[dict], *, closing: dict[str, dict], gate_cfg: dict,
           starts: dict | None = None, closing_in_play: int = 0,
           fill_obs: dict[str, list[tuple]] | None = None,
           rule_specs: list[dict] | None = None, rule_kills: list[dict] | None = None,
-          now=None, replay_rows: list[dict] | None = None) -> dict:
+          now=None, replay_rows: list[dict] | None = None,
+          line_quotes: dict[str, list[tuple]] | None = None,
+          max_delay_minutes: float = fills_mod.MAX_DELAY_MINUTES,
+          adverse_fill_haircut: float = fills_mod.ADVERSE_FILL_HAIRCUT) -> dict:
     # Precedence: in-play, unresolved start, same-p, then legacy total; each row is counted once.
     # Replayed rows never rank a segment or promote a rule; they are only ever
     # shown beside forward results (`replay`), after the haircut.
@@ -905,6 +962,11 @@ def build(rows: list[dict], *, closing: dict[str, dict], gate_cfg: dict,
         "per_sport": per_sport,
         "segments": table,
         "fills": fills,
+        # Added beside, never replacing, the fields above (issue #208).
+        "realistic_fills": fills_mod.build_realistic_fills(
+            rows, line_quotes, max_delay_minutes=max_delay_minutes,
+            haircut_cents=adverse_fill_haircut),
+        "anytime_verdicts": build_anytime_verdicts(rows, scores, closing),
     }
 
 
@@ -1014,6 +1076,10 @@ def main(argv: list[str] | None = None) -> int:
                         help="preregistered shadow rule specs and their kills.jsonl")
     parser.add_argument("--backtest", default="data/paper/backtest.jsonl",
                         help="replayed rows (paper/backtest.py); shown beside forward only")
+    parser.add_argument("--max-delay-minutes", type=float, default=fills_mod.MAX_DELAY_MINUTES,
+                        help="delayed-fill window after the decision (realistic_fills)")
+    parser.add_argument("--adverse-fill-haircut", type=float, default=fills_mod.ADVERSE_FILL_HAIRCUT,
+                        help="cents per contract charged to delayed fills; 0 = none (see fills.py)")
     parser.add_argument("--out", default=str(REPORT_PATH))
     args = parser.parse_args(argv)
 
@@ -1047,7 +1113,10 @@ def main(argv: list[str] | None = None) -> int:
                    score_rows=resolved_scores(ledger), sport_gate_cfg=segments_mod.sport_gate(config),
                    starts=starts, closing_in_play=closing_in_play, fill_obs=fill_obs,
                    rule_specs=specs, rule_kills=kills,
-                   replay_rows=Ledger(args.backtest).candidates())
+                   replay_rows=Ledger(args.backtest).candidates(),
+                   line_quotes=fills_mod.index_quotes(observed + from_closing),
+                   max_delay_minutes=args.max_delay_minutes,
+                   adverse_fill_haircut=args.adverse_fill_haircut)
     rules_mod.append_kills(report.pop("_new_rule_kills"), args.rules)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
