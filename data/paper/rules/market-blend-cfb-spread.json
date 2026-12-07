@@ -1,0 +1,44 @@
+{
+  "id": "market-blend-cfb-spread",
+  "kind": "market_blend",
+  "family": "hub-207-strict-edge-market-blend",
+  "family_note": "Family hub-207-strict-edge-market-blend: 16 rules (strict_edge and market_blend x nba moneyline/spread/total, cfb moneyline/spread/total, nfl moneyline, pl moneyline). Markets were included where the ledger had >= 150 settled score rows on 2026-12-06; nfl and pl have no such market, so they carry moneyline only. A Holm-adjusted one-sided p across all 16 is reported beside each rule's own test; no rule is called a winner on its unadjusted p.",
+  "description": "CFB spread: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 211 settled score rows (211 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
+  "source": "kevinsigey/predictor-hub#207; reports/Sports model edge and sample size.md (2026-12-05), ranks 1 and 2",
+  "population": "score",
+  "sport": "cfb",
+  "market": "spread",
+  "rule": "For every CFB spread score row decided after prereg_at and at least 10 minutes before the site's true start, with a two-sided book whose YES ask minus YES bid is at most 8 points. mid = (YES bid + YES ask) / 2; NO ask = 1 - YES bid. p_yes = logistic(-0.07175 + 0.682834 * logit(model_p) + 0.145387 * logit(mid)), probabilities clipped to [0.01, 0.99] before logit. For each side, edge = p_side - ask_side - Kalshi taker fee on one contract - 0.02, with p_no = 1 - p_yes. Take the side with the larger edge; buy one contract at that side's own ask and hold it to settlement only if edge >= 0, 0.30 <= ask <= 0.70, and never YES below 0.25. Asks at or below 1c or at or above 99c do not trade.",
+  "parameters": {
+    "min_edge_after_fee": 0.02,
+    "min_lead_minutes": 10,
+    "max_spread_points": 8.0,
+    "min_price": 0.3,
+    "max_price": 0.7,
+    "min_yes_price": 0.25,
+    "a": -0.07175,
+    "b": 0.682834,
+    "c": 0.145387
+  },
+  "metric": "Net cents per contract: payout (100 if the side bought wins, else 0) minus the ask paid minus the Kalshi taker fee on one contract (paper/fees.py), settled trades only, clustered by game.",
+  "written_at": "2026-12-06T02:25:31Z",
+  "prereg_at": "2026-12-07T05:00:00Z",
+  "promotion": {
+    "min_n": 150,
+    "test": "report.promotion_test: n >= 150 settled trades AND game-clustered low95 of net c/contract > 0 AND paired low95 > 0 against the live model's settled cfb:spread candidate rows on the same games (0 where the live model did not bet). Passing makes the rule 'eligible' only; promotion to live needs Kevin's approval."
+  },
+  "kill": {
+    "max_days": 60,
+    "max_trades": 300
+  },
+  "second_metric": "Paired per-game log loss: per game, mean over its settled score rows (decided after prereg_at) of log loss(mid) - log loss(p_blend); positive = blend better. Game-clustered bootstrap 95% CI, fixed seed (stats.cluster_ci). Reported beside P&L, not a promotion leg.",
+  "fit": {
+    "script": "scripts/fit_market_blend.py",
+    "command": "python3 scripts/fit_market_blend.py --sport cfb --market spread --prereg-at 2026-12-07T05:00:00Z",
+    "n_rows": 211,
+    "n_games": 211,
+    "fitted_at": "2026-12-06T02:25:31Z",
+    "rows": "settled non-replay cfb:spread score rows decided before prereg_at",
+    "pure_market_fallback": false
+  }
+}
