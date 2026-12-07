@@ -839,6 +839,147 @@ def replay_vs_forward(replay: list[dict], forward: list[dict]) -> dict:
     return out
 
 
+# --------------------------------------------------------------- whale fade
+WHALE_KILL_GAMES = 200
+WHALE_MILESTONE_BETS = 100
+WHALE_ARMS = ("fade_agrees", "fade_conflicts", "none")
+
+
+def whale_tag(row: dict, triggers: dict[str, dict]) -> tuple[str, bool]:
+    """(tag, post_entry) for one ledger row, computed at report time. NFL bets only.
+
+    The ledger row is never touched. A trigger can tag a bet only if its
+    trigger_ts is STRICTLY before the bet's entry; otherwise the pair is
+    post_entry and the bet is untagged. A row with no readable entry time, or a
+    trigger with no readable time, is untagged: no look-ahead can be ruled out,
+    so none is allowed.
+    """
+    from .whale import parse_ts
+    trig = triggers.get(row.get("ticker"))
+    if row.get("sport") != "nfl" or row.get("kind") == KIND_SHADOW or not trig:
+        return "none", False
+    entry = parse_ts(row.get("price_observed_at")) or parse_ts(row.get("logged_at"))
+    t_ts = parse_ts(trig.get("trigger_ts"))
+    if entry is None or t_ts is None:
+        return "none", False
+    if t_ts >= entry:
+        return "none", True
+    return ("fade_agrees" if (row.get("side") or "yes") == "no" else "fade_conflicts"), False
+
+
+def _bet_return(r: dict) -> float | None:
+    """Net return per $ risked on one settled bet (per-contract pnl over price + fee)."""
+    cost = float(r.get("market_price") or 0.0) + float(r.get("fee") or 0.0)
+    return float(r.get("pnl_per_contract") or 0.0) / cost if cost > 0 else None
+
+
+def _game_means(pairs) -> dict:
+    by: dict[str, list[float]] = {}
+    for g, v in pairs:
+        if g and v is not None:
+            by.setdefault(g, []).append(v)
+    return {g: sum(v) / len(v) for g, v in by.items()}
+
+
+def _cs_view(cs: dict | None) -> dict | None:
+    return None if cs is None else {k: (round(v, 4) if isinstance(v, float) else v)
+                                    for k, v in cs.items()}
+
+
+def whale_fade(rows: list[dict], triggers: dict[str, dict], *, closing: dict[str, dict]) -> dict:
+    """The "whale_fade" report section: tag arms, standalone fade, and the amended gate.
+
+    Arms are built ONLY from pairs `whale_tag` says were pre-entry, so a
+    post_entry trigger cannot reach an arm: the filter is the construction.
+    """
+    arms: dict[str, list[dict]] = {a: [] for a in WHALE_ARMS}
+    n_post_entry = 0
+    for r in rows:
+        if r.get("sport") != "nfl" or r.get("kind") == KIND_SHADOW:
+            continue
+        tag, post = whale_tag(r, triggers)
+        if post:
+            n_post_entry += 1
+            continue
+        arms[tag].append(r)
+
+    arm_out = {}
+    for name, members in arms.items():
+        settled = [r for r in members if r.get("status") == STATUS_SETTLED
+                   and r.get("outcome") in ("yes", "no")]
+        stake = sum(float(r.get("stake") or 0.0) for r in settled)
+        clvs = [v for r in members if (v := stats.clv_points(r, closing)) is not None]
+        arm_out[name] = {
+            "n_bets": len(members), "n_settled": len(settled),
+            "n_settled_games": len({game_id_of(r) for r in settled} - {""}),
+            "net_roi": round(sum(float(r.get("pnl_per_contract") or 0.0) for r in settled) / stake, 4)
+            if stake else None,
+            "mean_clv_cents": round(stats.fmean(clvs), 4) if clvs else None, "n_clv": len(clvs),
+        }
+
+    # (a) the standalone fade, one value per game (the three markets of a game share
+    # the part of the event ticker after the series).
+    scored = [t for t in triggers.values() if t.get("score_status") == "settled"]
+    per_game: dict[str, list[dict]] = {}
+    for t in scored:
+        per_game.setdefault(str(t.get("event_ticker") or "").split("-", 1)[-1], []).append(t)
+    fade_game_roi = [sum(t["pnl_usd"] for t in g) / sum(t["position_usd"] for t in g)
+                     for g in per_game.values() if sum(t["position_usd"] for t in g) > 0]
+    pnl = sum(t["pnl_usd"] for t in scored)
+    pos = sum(t["position_usd"] for t in scored)
+    cs_a = stats.mean_cs(fade_game_roi)
+
+    # (b) agrees minus conflicts, paired within a game.
+    def arm_games(name):
+        return _game_means((game_id_of(r), _bet_return(r)) for r in arms[name]
+                           if r.get("status") == STATUS_SETTLED and r.get("outcome") in ("yes", "no"))
+    ag, co = arm_games("fade_agrees"), arm_games("fade_conflicts")
+    diffs = [ag[g] - co[g] for g in sorted(set(ag) & set(co))]
+    cs_b = stats.mean_cs(diffs)
+
+    agrees_clv = arm_out["fade_agrees"]["mean_clv_cents"]
+    n_games = len(fade_game_roi)
+    passed = bool(cs_a and cs_b and cs_a["lo"] > 0 and cs_b["lo"] > 0
+                  and agrees_clv is not None and agrees_clv > 0)
+    killed = (not passed) and bool((cs_a and cs_a["hi"] < 0) or n_games >= WHALE_KILL_GAMES)
+    status = "pass" if passed else "kill" if killed else "collecting"
+    n_tagged = arm_out["fade_agrees"]["n_settled"] + arm_out["fade_conflicts"]["n_settled"]
+
+    return {
+        "scope": "NFL; one anonymous >=$1k YES print at <=30c; paper only",
+        "arms": arm_out,
+        "n_post_entry_excluded": n_post_entry,
+        "n_triggers": len(triggers),
+        "standalone_fade": {
+            "n_scored": len(scored), "n_games": n_games,
+            "pnl_usd": round(pnl, 2), "position_usd": round(pos, 2),
+            "roi": round(pnl / pos, 4) if pos else None,
+        },
+        "gate": {
+            "status": status,
+            "rule": "pass: CS lower bound > 0 on (a) fade ROI and (b) agrees-minus-conflicts, "
+                    "and agrees mean CLV > 0. kill: (a) upper bound < 0, or "
+                    f"{WHALE_KILL_GAMES} games without a pass. Never auto-promoted.",
+            "a_fade_roi_cs95": _cs_view(cs_a),
+            "b_agrees_minus_conflicts_cs95": _cs_view(cs_b),
+            "agrees_mean_clv_cents": agrees_clv,
+            "n_games_a": n_games, "n_games_b": len(diffs),
+            "kill_at_games": WHALE_KILL_GAMES,
+        },
+        "posterior_fade_roi": {"prior": "normal(0, 0.05)",
+                               **{k: (round(v, 4) if isinstance(v, float) else v)
+                                  for k, v in (stats.skeptical_posterior(fade_game_roi) or {}).items()
+                                  if k != "post_ci95"},
+                               "post_ci95": [round(x, 4) for x in
+                                             (stats.skeptical_posterior(fade_game_roi) or {}).get("post_ci95", [])]},
+        "milestone_100_tagged_bets": {
+            "reached": n_tagged >= WHALE_MILESTONE_BETS, "n": n_tagged,
+            "line": (f"100 tagged bets reached ({n_tagged})" if n_tagged >= WHALE_MILESTONE_BETS
+                     else f"100 tagged bets not reached ({n_tagged}/100); status line only, not a decision"),
+        },
+    }
+
+
 def build(rows: list[dict], *, closing: dict[str, dict], gate_cfg: dict,
           score_rows: list[dict] | None = None, sport_gate_cfg: dict | None = None,
           starts: dict | None = None, closing_in_play: int = 0,
@@ -847,7 +988,8 @@ def build(rows: list[dict], *, closing: dict[str, dict], gate_cfg: dict,
           now=None, replay_rows: list[dict] | None = None,
           line_quotes: dict[str, list[tuple]] | None = None,
           max_delay_minutes: float = fills_mod.MAX_DELAY_MINUTES,
-          adverse_fill_haircut: float = fills_mod.ADVERSE_FILL_HAIRCUT) -> dict:
+          adverse_fill_haircut: float = fills_mod.ADVERSE_FILL_HAIRCUT,
+          whale_triggers: dict[str, dict] | None = None) -> dict:
     # Precedence: in-play, unresolved start, same-p, then legacy total; each row is counted once.
     # Replayed rows never rank a segment or promote a rule; they are only ever
     # shown beside forward results (`replay`), after the haircut.
@@ -933,6 +1075,7 @@ def build(rows: list[dict], *, closing: dict[str, dict], gate_cfg: dict,
 
     return {
         "shadow_rules": shadow_rules,
+        "whale_fade": whale_fade(rows, whale_triggers or {}, closing=closing),
         # Written to rules/kills.jsonl by main(), then dropped from the file.
         "_new_rule_kills": new_kills,
         "replay": replay_vs_forward(replay, rows),
@@ -1011,7 +1154,14 @@ def render(report: dict) -> str:
         lines.append(f"shadow rule {rid}: {card['status']}, {card['n_trades']} trades "
                      f"({card['n_settled']} settled, {card['n_games']} games) since {card['prereg_at']}; "
                      f"net {promo['net_cents_per_contract']} c/contract {promo['net_ci95']}, "
-                     f"paired {promo['paired_cents_per_contract']} {promo['paired_ci95']}")
+                     f"paired {promo['paired_cents_per_contract']} {promo['paired_ci95']}"
+                     + (f"; Holm p {card['family']['holm_p']} across {card['family']['size']}"
+                        if card.get("family") else ""))
+    wf = report.get("whale_fade")
+    if wf:
+        g = wf["gate"]
+        lines.append(f"whale fade (NFL, paper only): gate {g['status']}; {wf['standalone_fade']['n_games']} games, "
+                     f"fade ROI {wf['standalone_fade']['roi']}; {wf['milestone_100_tagged_bets']['line']}")
     totals = report["totals"]
     lines += [
         "",
@@ -1080,6 +1230,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="delayed-fill window after the decision (realistic_fills)")
     parser.add_argument("--adverse-fill-haircut", type=float, default=fills_mod.ADVERSE_FILL_HAIRCUT,
                         help="cents per contract charged to delayed fills; 0 = none (see fills.py)")
+    parser.add_argument("--whale", default="data/paper/whale_triggers.jsonl",
+                        help="trigger/fade records from scripts/paper_whale.py")
     parser.add_argument("--out", default=str(REPORT_PATH))
     args = parser.parse_args(argv)
 
@@ -1109,6 +1261,7 @@ def main(argv: list[str] | None = None) -> int:
     closing = stats.closing_prices(observed + from_closing)
     fill_obs = fill_observations(observed + from_closing)
 
+    from . import whale as whale_mod
     report = build(rows, closing=closing, gate_cfg=segments_mod.gate(config),
                    score_rows=resolved_scores(ledger), sport_gate_cfg=segments_mod.sport_gate(config),
                    starts=starts, closing_in_play=closing_in_play, fill_obs=fill_obs,
@@ -1116,7 +1269,8 @@ def main(argv: list[str] | None = None) -> int:
                    replay_rows=Ledger(args.backtest).candidates(),
                    line_quotes=fills_mod.index_quotes(observed + from_closing),
                    max_delay_minutes=args.max_delay_minutes,
-                   adverse_fill_haircut=args.adverse_fill_haircut)
+                   adverse_fill_haircut=args.adverse_fill_haircut,
+                   whale_triggers=whale_mod.fold(whale_mod.read_records(Path(args.whale))))
     rules_mod.append_kills(report.pop("_new_rule_kills"), args.rules)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

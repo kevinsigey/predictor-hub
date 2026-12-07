@@ -1,0 +1,50 @@
+name: Watch NFL tapes for large prints
+
+# Every 2 hours, scan the tape of NFL markets inside their final 48h for the
+# preregistered large-print trigger and score the standalone fade at settlement
+# (#204, package B). PAPER ONLY: read-only unauthenticated GETs, no orders, no
+# credentials. The report (paper-settle.yml) joins data/paper/whale_triggers.jsonl
+# with the ledger at report time; nothing here touches a bet.
+#
+# The commit step runs even when the watcher exits non-zero: an incomplete pass
+# (HTTP 429) saves its watermarks so the next pass resumes, and the files are
+# append-only, so a partial pass publishes nothing untrue. The job still goes red.
+#
+# Same commit/push retry loop and concurrency group as the other paper workflows.
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commits
+  cancel-in-progress: false
+
+jobs:
+  whale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Scan tapes and score fades
+        run: python3 scripts/paper_whale.py
+      - name: Commit and push if changed
+        if: always()
+        run: |
+          if [ -z "$(git status --porcelain data/paper/whale_triggers.jsonl data/paper/whale_state.json)" ]; then echo "nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/paper/whale_triggers.jsonl data/paper/whale_state.json
+          git commit -m "Whale watcher [automated]"
+          for attempt in 1 2 3 4; do
+            git pull --rebase -q -X theirs && git push && exit 0
+            echo "push attempt $attempt failed; retrying"; sleep $((attempt * 5))
+          done
+          exit 1

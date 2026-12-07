@@ -403,3 +403,70 @@ def score_summary(points: list[dict]) -> dict:
         "p_model_better": round(c["p_positive"], 4),
         "games_to_resolve": games_to_resolve,
     }
+
+
+# ------------------------------------------------- anytime-valid confidence sequence
+CS_DELTA = 0.05
+CS_TARGET_N = 150          # games; the horizon the mixture is tuned to (issue #204)
+CS_SIGMA_FLOOR = 1.0       # assumed per-game SD floor, in ROI-per-$ units
+
+
+def cs_rho(target_n: int = CS_TARGET_N, delta: float = CS_DELTA) -> float:
+    """Mixture precision that minimises the boundary width near n = target_n
+    (Howard et al. 2021, eq. for the sub-Gaussian normal mixture):
+        rho = n* / (2 log(1/delta) + log(1 + 2 log(1/delta)))."""
+    lg = math.log(1.0 / delta)
+    return target_n / (2.0 * lg + math.log(1.0 + 2.0 * lg))
+
+
+def cs_radius(n: int, sigma: float, *, rho: float | None = None, delta: float = CS_DELTA) -> float:
+    """Half-width of the anytime-valid CS for a mean of n iid sigma-sub-Gaussian values.
+
+    Normal mixture with mixing density N(0, 1/rho) over lambda (Robbins 1970;
+    Howard, Ramdas, McAuliffe, Sekhon 2021). For X_i/sigma with S_n the running
+    sum of the centred values, M_n = sqrt(rho/(n+rho)) * exp(S_n^2 / (2(n+rho)))
+    is a non-negative supermartingale with M_0 = 1, so by Ville's inequality
+    P(exists n: M_n >= 1/delta) <= delta. Solving M_n < 1/delta gives
+        |S_n| < sqrt((n + rho) * log((n + rho) / (rho * delta^2)))
+    and the CS for the mean is  mean_n +/- sigma * that / n,  two-sided,
+    simultaneously over ALL n, so it can be read at every report and at any
+    stopping time. rho defaults to cs_rho(150): tuned to be tightest near 150 games.
+    """
+    rho = cs_rho() if rho is None else rho
+    return sigma * math.sqrt((n + rho) * math.log((n + rho) / (rho * delta ** 2))) / n
+
+
+def mean_cs(values, *, sigma_floor: float = CS_SIGMA_FLOOR, rho: float | None = None,
+            delta: float = CS_DELTA) -> dict | None:
+    """The CS on the mean of per-game values; None for an empty sample.
+
+    sigma = max(sigma_floor, sample SD): the sample SD is a plug-in, so the
+    guarantee is exact only when the true per-game SD is <= sigma_floor, and the
+    max() can only widen the interval, never narrow it below the floor.
+    """
+    vals = [float(v) for v in values]
+    n = len(vals)
+    if not n:
+        return None
+    m = sum(vals) / n
+    sd = (sum((v - m) ** 2 for v in vals) / (n - 1)) ** 0.5 if n > 1 else 0.0
+    sigma = max(sigma_floor, sd)
+    r = cs_radius(n, sigma, rho=rho, delta=delta)
+    return {"n": n, "mean": m, "sd": sd, "sigma": sigma, "lo": m - r, "hi": m + r}
+
+
+def skeptical_posterior(values, *, prior_sd: float = 0.05) -> dict | None:
+    """Normal prior (mean 0, sd 0.05) x normal likelihood from the game-clustered SE."""
+    vals = [float(v) for v in values]
+    n = len(vals)
+    if n < 2:
+        return None
+    m = sum(vals) / n
+    se = ((sum((v - m) ** 2 for v in vals) / (n - 1)) / n) ** 0.5
+    if se <= 0:
+        return None
+    prec = 1.0 / prior_sd ** 2 + 1.0 / se ** 2
+    pm, ps = (m / se ** 2) / prec, prec ** -0.5
+    return {"n": n, "raw_mean": m, "se": se, "post_mean": pm, "post_sd": ps,
+            "post_ci95": [pm - 1.96 * ps, pm + 1.96 * ps],
+            "p_positive": 0.5 * (1.0 + math.erf(pm / (ps * math.sqrt(2.0))))}
