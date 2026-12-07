@@ -1092,7 +1092,9 @@ def render(report: dict) -> str:
         lines.append(f"shadow rule {rid}: {card['status']}, {card['n_trades']} trades "
                      f"({card['n_settled']} settled, {card['n_games']} games) since {card['prereg_at']}; "
                      f"net {promo['net_cents_per_contract']} c/contract {promo['net_ci95']}, "
-                     f"paired {promo['paired_cents_per_contract']} {promo['paired_ci95']}")
+                     f"paired {promo['paired_cents_per_contract']} {promo['paired_ci95']}"
+                     + (f"; Holm p {card['family']['holm_p']} across {card['family']['size']}"
+                        if card.get("family") else ""))
     wf = report.get("whale_fade")
     if wf:
         g = wf["gate"]
