@@ -103,3 +103,15 @@ test("paper-close.yml is paper-only, every 15 minutes, and commits only closing.
   assert.ok(yml.indexOf("python3 scripts/paper_close.py") < yml.indexOf("Commit and push if changed"));
   assert.doesNotMatch(yml, /secrets\./);
 });
+
+test("paper-whale.yml is paper-only, every 2 hours, shares the data-commits group, commits only whale files", () => {
+  const yml = readFileSync(new URL("../.github/workflows/paper-whale.yml", import.meta.url), "utf8");
+  assert.match(yml, /cron: "17 \*\/2 \* \* \*"/);
+  assert.match(yml, /group: data-commits/);
+  assert.match(yml, /cancel-in-progress: false/);
+  // An incomplete pass still has to persist its watermarks.
+  assert.match(yml, /if:\s*always\(\)/);
+  assert.match(yml, /git add data\/paper\/whale_triggers\.jsonl data\/paper\/whale_state\.json/);
+  assert.ok(yml.indexOf("python3 scripts/paper_whale.py") < yml.indexOf("Commit and push if changed"));
+  assert.doesNotMatch(yml, /secrets\./);
+});
