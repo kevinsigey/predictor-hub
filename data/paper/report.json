@@ -1,4 +1,220 @@
 {
+  "anytime_verdicts": {
+    "alpha": 0.05,
+    "cells": {
+      "cfb|all_time": {
+        "clv_cents": {
+          "excludes_zero": false,
+          "hi": 0.6185,
+          "lo": -0.4492,
+          "mean": 0.0847,
+          "n_games": 307,
+          "p_anytime": 0.5665,
+          "p_holm": 1.0
+        },
+        "pnl_per_contract": {
+          "excludes_zero": false,
+          "hi": 0.0317,
+          "lo": -0.1124,
+          "mean": -0.0403,
+          "n_games": 307,
+          "p_anytime": 0.0821,
+          "p_holm": 0.6568
+        }
+      },
+      "cfb|current_model_only": {
+        "clv_cents": {
+          "excludes_zero": false,
+          "hi": 0.5982,
+          "lo": -0.4656,
+          "mean": 0.0663,
+          "n_games": 280,
+          "p_anytime": 0.8571,
+          "p_holm": 1.0
+        },
+        "pnl_per_contract": {
+          "excludes_zero": false,
+          "hi": 0.0448,
+          "lo": -0.1085,
+          "mean": -0.0318,
+          "n_games": 280,
+          "p_anytime": 0.2072,
+          "p_holm": 1.0
+        }
+      },
+      "f1|all_time": {
+        "clv_cents": null,
+        "pnl_per_contract": null
+      },
+      "f1|current_model_only": {
+        "clv_cents": null,
+        "pnl_per_contract": null
+      },
+      "nba|all_time": {
+        "clv_cents": {
+          "excludes_zero": true,
+          "hi": 0.8834,
+          "lo": 0.0023,
+          "mean": 0.4429,
+          "n_games": 276,
+          "p_anytime": 0.0296,
+          "p_holm": 0.2959
+        },
+        "pnl_per_contract": {
+          "excludes_zero": false,
+          "hi": 0.0267,
+          "lo": -0.1262,
+          "mean": -0.0498,
+          "n_games": 276,
+          "p_anytime": 0.3924,
+          "p_holm": 1.0
+        }
+      },
+      "nba|current_model_only": {
+        "clv_cents": {
+          "excludes_zero": false,
+          "hi": 1.3391,
+          "lo": -0.9974,
+          "mean": 0.1709,
+          "n_games": 55,
+          "p_anytime": 0.9428,
+          "p_holm": 1.0
+        },
+        "pnl_per_contract": {
+          "excludes_zero": false,
+          "hi": 0.1536,
+          "lo": -0.3081,
+          "mean": -0.0772,
+          "n_games": 55,
+          "p_anytime": 0.8126,
+          "p_holm": 1.0
+        }
+      },
+      "nfl|all_time": {
+        "clv_cents": {
+          "excludes_zero": false,
+          "hi": 2.2113,
+          "lo": -4.3918,
+          "mean": -1.0903,
+          "n_games": 62,
+          "p_anytime": 0.5872,
+          "p_holm": 1.0
+        },
+        "pnl_per_contract": {
+          "excludes_zero": false,
+          "hi": 0.1662,
+          "lo": -0.2931,
+          "mean": -0.0635,
+          "n_games": 64,
+          "p_anytime": 0.5139,
+          "p_holm": 1.0
+        }
+      },
+      "nfl|current_model_only": {
+        "clv_cents": {
+          "excludes_zero": false,
+          "hi": 2.2113,
+          "lo": -4.3918,
+          "mean": -1.0903,
+          "n_games": 62,
+          "p_anytime": 0.5872,
+          "p_holm": 1.0
+        },
+        "pnl_per_contract": {
+          "excludes_zero": false,
+          "hi": 0.1662,
+          "lo": -0.2931,
+          "mean": -0.0635,
+          "n_games": 64,
+          "p_anytime": 0.5139,
+          "p_holm": 1.0
+        }
+      },
+      "pl|all_time": {
+        "clv_cents": {
+          "excludes_zero": false,
+          "hi": 2.913,
+          "lo": -4.7196,
+          "mean": -0.9033,
+          "n_games": 25,
+          "p_anytime": 0.8824,
+          "p_holm": 1.0
+        },
+        "pnl_per_contract": {
+          "excludes_zero": false,
+          "hi": 0.3654,
+          "lo": -0.7328,
+          "mean": -0.1837,
+          "n_games": 25,
+          "p_anytime": 0.619,
+          "p_holm": 1.0
+        }
+      },
+      "pl|current_model_only": {
+        "clv_cents": {
+          "excludes_zero": false,
+          "hi": 2.913,
+          "lo": -4.7196,
+          "mean": -0.9033,
+          "n_games": 25,
+          "p_anytime": 0.8824,
+          "p_holm": 1.0
+        },
+        "pnl_per_contract": {
+          "excludes_zero": false,
+          "hi": 0.3654,
+          "lo": -0.7328,
+          "mean": -0.1837,
+          "n_games": 25,
+          "p_anytime": 0.619,
+          "p_holm": 1.0
+        }
+      },
+      "pooled|all_time": {
+        "clv_cents": {
+          "excludes_zero": false,
+          "hi": 0.4678,
+          "lo": -0.2772,
+          "mean": 0.0953,
+          "n_games": 676,
+          "p_anytime": 0.3284,
+          "p_holm": 1.0
+        },
+        "pnl_per_contract": {
+          "excludes_zero": true,
+          "hi": -0.005,
+          "lo": -0.0982,
+          "mean": -0.0516,
+          "n_games": 678,
+          "p_anytime": 0.0045,
+          "p_holm": 0.0445
+        }
+      },
+      "pooled|current_model_only": {
+        "clv_cents": {
+          "excludes_zero": false,
+          "hi": 0.3856,
+          "lo": -0.6466,
+          "mean": -0.1305,
+          "n_games": 428,
+          "p_anytime": 0.5347,
+          "p_holm": 1.0
+        },
+        "pnl_per_contract": {
+          "excludes_zero": false,
+          "hi": 0.0087,
+          "lo": -0.1111,
+          "mean": -0.0512,
+          "n_games": 430,
+          "p_anytime": 0.0363,
+          "p_holm": 0.3268
+        }
+      }
+    },
+    "family": "all cells x (all_time, current_model_only), one Holm family per metric",
+    "min_games": 10,
+    "n_tune_games": 1000
+  },
   "fills": {
     "fill_rate": 0.9554,
     "n_depth_known": 2621,
@@ -1212,6 +1428,78 @@
       "sport": "pl",
       "staked": 290.0,
       "why_not_yet": "needs 242 more settled bets (has 58, needs 300); needs 63 more settled games (has 37, needs 100); the bets are spread over too few games to be independent evidence; pnl interval [-0.4714, 0.1400] includes zero; pnl interval [-0.5157, -0.0471] is entirely below zero"
+    }
+  },
+  "realistic_fills": {
+    "adverse_fill_haircut_cents": 0.0,
+    "max_delay_minutes": 30,
+    "per_sport": {
+      "cfb": {
+        "delayed_pnl_per_contract": null,
+        "mean_fill_fraction": null,
+        "mean_shortfall_cents": null,
+        "n_candidates": 2624,
+        "n_observed": 0,
+        "n_settled_observed": 0,
+        "paper_pnl_per_contract_all_settled": -0.0091,
+        "paper_pnl_per_contract_same_rows": null,
+        "share_unobserved": 1.0
+      },
+      "f1": {
+        "delayed_pnl_per_contract": null,
+        "mean_fill_fraction": null,
+        "mean_shortfall_cents": null,
+        "n_candidates": 115,
+        "n_observed": 0,
+        "n_settled_observed": 0,
+        "paper_pnl_per_contract_all_settled": -0.0648,
+        "paper_pnl_per_contract_same_rows": null,
+        "share_unobserved": 1.0
+      },
+      "nba": {
+        "delayed_pnl_per_contract": null,
+        "mean_fill_fraction": null,
+        "mean_shortfall_cents": null,
+        "n_candidates": 3340,
+        "n_observed": 0,
+        "n_settled_observed": 0,
+        "paper_pnl_per_contract_all_settled": -0.0435,
+        "paper_pnl_per_contract_same_rows": null,
+        "share_unobserved": 1.0
+      },
+      "nfl": {
+        "delayed_pnl_per_contract": null,
+        "mean_fill_fraction": null,
+        "mean_shortfall_cents": null,
+        "n_candidates": 413,
+        "n_observed": 0,
+        "n_settled_observed": 0,
+        "paper_pnl_per_contract_all_settled": -0.053,
+        "paper_pnl_per_contract_same_rows": null,
+        "share_unobserved": 1.0
+      },
+      "pl": {
+        "delayed_pnl_per_contract": null,
+        "mean_fill_fraction": null,
+        "mean_shortfall_cents": null,
+        "n_candidates": 46,
+        "n_observed": 0,
+        "n_settled_observed": 0,
+        "paper_pnl_per_contract_all_settled": -0.104,
+        "paper_pnl_per_contract_same_rows": null,
+        "share_unobserved": 1.0
+      }
+    },
+    "pooled": {
+      "delayed_pnl_per_contract": null,
+      "mean_fill_fraction": null,
+      "mean_shortfall_cents": null,
+      "n_candidates": 6538,
+      "n_observed": 0,
+      "n_settled_observed": 0,
+      "paper_pnl_per_contract_all_settled": -0.0309,
+      "paper_pnl_per_contract_same_rows": null,
+      "share_unobserved": 1.0
     }
   },
   "replay": {},
@@ -25660,7 +25948,7 @@
   },
   "shadow_rules": {
     "cfb-moneyline-early-disagreement": {
-      "days_since_prereg": 18.43,
+      "days_since_prereg": 18.89,
       "description": "CFB moneyline: bet early on model-market disagreement >= 0.10. From hub#185 angle 1 / probe B (cfb:moneyline drifted toward the model by +2.99 pts [+1.90, +4.09] over 275 markets, the only cell above a taker round trip). Registered before any of the data it is judged on.",
       "fill_rate": null,
       "id": "cfb-moneyline-early-disagreement",
@@ -25669,12 +25957,14 @@
         "max_days": 60,
         "max_trades": 300
       },
+      "kind": "disagreement",
       "market": "moneyline",
       "n_games": 5,
       "n_no": 0,
       "n_settled": 5,
       "n_trades": 5,
       "n_yes": 5,
+      "one_sided_p": 0.566,
       "prereg_at": "2026-11-19T05:00:00Z",
       "promotion": {
         "eligible": false,
@@ -25698,6 +25988,726 @@
         ]
       },
       "sport": "cfb",
+      "status": "collecting"
+    },
+    "market-blend-cfb-moneyline": {
+      "blend_logloss": {
+        "n_games": 0,
+        "n_rows": 0,
+        "paired_logloss_diff": null,
+        "paired_logloss_diff_ci95": null
+      },
+      "days_since_prereg": 0.89,
+      "description": "CFB moneyline: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 212 settled score rows (212 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "market-blend-cfb-moneyline",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "market_blend",
+      "market": "moneyline",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "cfb",
+      "status": "collecting"
+    },
+    "market-blend-cfb-spread": {
+      "blend_logloss": {
+        "n_games": 0,
+        "n_rows": 0,
+        "paired_logloss_diff": null,
+        "paired_logloss_diff_ci95": null
+      },
+      "days_since_prereg": 0.89,
+      "description": "CFB spread: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 211 settled score rows (211 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "market-blend-cfb-spread",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "market_blend",
+      "market": "spread",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "cfb",
+      "status": "collecting"
+    },
+    "market-blend-cfb-total": {
+      "blend_logloss": {
+        "n_games": 0,
+        "n_rows": 0,
+        "paired_logloss_diff": null,
+        "paired_logloss_diff_ci95": null
+      },
+      "days_since_prereg": 0.89,
+      "description": "CFB total: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 202 settled score rows (202 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "market-blend-cfb-total",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "market_blend",
+      "market": "total",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "cfb",
+      "status": "collecting"
+    },
+    "market-blend-nba-moneyline": {
+      "blend_logloss": {
+        "n_games": 0,
+        "n_rows": 0,
+        "paired_logloss_diff": null,
+        "paired_logloss_diff_ci95": null
+      },
+      "days_since_prereg": 0.89,
+      "description": "NBA moneyline: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 322 settled score rows (322 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "market-blend-nba-moneyline",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "market_blend",
+      "market": "moneyline",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "nba",
+      "status": "collecting"
+    },
+    "market-blend-nba-spread": {
+      "blend_logloss": {
+        "n_games": 0,
+        "n_rows": 0,
+        "paired_logloss_diff": null,
+        "paired_logloss_diff_ci95": null
+      },
+      "days_since_prereg": 0.89,
+      "description": "NBA spread: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 318 settled score rows (318 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "market-blend-nba-spread",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "market_blend",
+      "market": "spread",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "nba",
+      "status": "collecting"
+    },
+    "market-blend-nba-total": {
+      "blend_logloss": {
+        "n_games": 0,
+        "n_rows": 0,
+        "paired_logloss_diff": null,
+        "paired_logloss_diff_ci95": null
+      },
+      "days_since_prereg": 0.89,
+      "description": "NBA total: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 317 settled score rows (317 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "market-blend-nba-total",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "market_blend",
+      "market": "total",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "nba",
+      "status": "collecting"
+    },
+    "market-blend-nfl": {
+      "blend_logloss": {
+        "n_games": 0,
+        "n_rows": 0,
+        "paired_logloss_diff": null,
+        "paired_logloss_diff_ci95": null
+      },
+      "days_since_prereg": 0.89,
+      "description": "NFL moneyline: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 50 settled score rows (50 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2. Fewer than 150 settled rows existed, so the fit is not trusted: a=0, b=0, c=1 (pure market), which means the rule only trades when the mid itself clears ask + fee + 2c.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "market-blend-nfl",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "market_blend",
+      "market": "moneyline",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "nfl",
+      "status": "collecting"
+    },
+    "market-blend-pl": {
+      "blend_logloss": {
+        "n_games": 0,
+        "n_rows": 0,
+        "paired_logloss_diff": null,
+        "paired_logloss_diff_ci95": null
+      },
+      "days_since_prereg": 0.89,
+      "description": "PL moneyline: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 26 settled score rows (26 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2. Fewer than 150 settled rows existed, so the fit is not trusted: a=0, b=0, c=1 (pure market), which means the rule only trades when the mid itself clears ask + fee + 2c.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "market-blend-pl",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "market_blend",
+      "market": "moneyline",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "pl",
+      "status": "collecting"
+    },
+    "strict-edge-cfb-moneyline": {
+      "days_since_prereg": 0.89,
+      "description": "CFB moneyline: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "strict-edge-cfb-moneyline",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "strict_edge",
+      "market": "moneyline",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "cfb",
+      "status": "collecting"
+    },
+    "strict-edge-cfb-spread": {
+      "days_since_prereg": 0.89,
+      "description": "CFB spread: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "strict-edge-cfb-spread",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "strict_edge",
+      "market": "spread",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "cfb",
+      "status": "collecting"
+    },
+    "strict-edge-cfb-total": {
+      "days_since_prereg": 0.89,
+      "description": "CFB total: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "strict-edge-cfb-total",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "strict_edge",
+      "market": "total",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "cfb",
+      "status": "collecting"
+    },
+    "strict-edge-nba-moneyline": {
+      "days_since_prereg": 0.89,
+      "description": "NBA moneyline: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "strict-edge-nba-moneyline",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "strict_edge",
+      "market": "moneyline",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "nba",
+      "status": "collecting"
+    },
+    "strict-edge-nba-spread": {
+      "days_since_prereg": 0.89,
+      "description": "NBA spread: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "strict-edge-nba-spread",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "strict_edge",
+      "market": "spread",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "nba",
+      "status": "collecting"
+    },
+    "strict-edge-nba-total": {
+      "days_since_prereg": 0.89,
+      "description": "NBA total: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "strict-edge-nba-total",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "strict_edge",
+      "market": "total",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "nba",
+      "status": "collecting"
+    },
+    "strict-edge-nfl": {
+      "days_since_prereg": 0.89,
+      "description": "NFL moneyline: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "strict-edge-nfl",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "strict_edge",
+      "market": "moneyline",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "nfl",
+      "status": "collecting"
+    },
+    "strict-edge-pl": {
+      "days_since_prereg": 0.89,
+      "description": "PL moneyline: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
+      "family": {
+        "holm_p": 1.0,
+        "id": "hub-207-strict-edge-market-blend",
+        "size": 16
+      },
+      "fill_rate": null,
+      "id": "strict-edge-pl",
+      "kill": null,
+      "kill_limits": {
+        "max_days": 60,
+        "max_trades": 300
+      },
+      "kind": "strict_edge",
+      "market": "moneyline",
+      "n_games": 0,
+      "n_no": 0,
+      "n_settled": 0,
+      "n_trades": 0,
+      "n_yes": 0,
+      "one_sided_p": null,
+      "prereg_at": "2026-12-07T05:00:00Z",
+      "promotion": {
+        "eligible": false,
+        "legs": {
+          "n": false,
+          "net_low95": false,
+          "paired_low95": false
+        },
+        "min_n": 150,
+        "n": 0,
+        "n_games": 0,
+        "net_cents_per_contract": null,
+        "net_ci95": null,
+        "paired_cents_per_contract": null,
+        "paired_ci95": null
+      },
+      "sport": "pl",
       "status": "collecting"
     }
   },
@@ -26177,6 +27187,63 @@
         ],
         "status": "not_yet"
       }
+    }
+  },
+  "whale_fade": {
+    "arms": {
+      "fade_agrees": {
+        "mean_clv_cents": null,
+        "n_bets": 0,
+        "n_clv": 0,
+        "n_settled": 0,
+        "n_settled_games": 0,
+        "net_roi": null
+      },
+      "fade_conflicts": {
+        "mean_clv_cents": null,
+        "n_bets": 0,
+        "n_clv": 0,
+        "n_settled": 0,
+        "n_settled_games": 0,
+        "net_roi": null
+      },
+      "none": {
+        "mean_clv_cents": -1.6253,
+        "n_bets": 413,
+        "n_clv": 411,
+        "n_settled": 370,
+        "n_settled_games": 64,
+        "net_roi": -0.0262
+      }
+    },
+    "gate": {
+      "a_fade_roi_cs95": null,
+      "agrees_mean_clv_cents": null,
+      "b_agrees_minus_conflicts_cs95": null,
+      "kill_at_games": 200,
+      "n_games_a": 0,
+      "n_games_b": 0,
+      "rule": "pass: CS lower bound > 0 on (a) fade ROI and (b) agrees-minus-conflicts, and agrees mean CLV > 0. kill: (a) upper bound < 0, or 200 games without a pass. Never auto-promoted.",
+      "status": "collecting"
+    },
+    "milestone_100_tagged_bets": {
+      "line": "100 tagged bets not reached (0/100); status line only, not a decision",
+      "n": 0,
+      "reached": false
+    },
+    "n_post_entry_excluded": 0,
+    "n_triggers": 0,
+    "posterior_fade_roi": {
+      "post_ci95": [],
+      "prior": "normal(0, 0.05)"
+    },
+    "scope": "NFL; one anonymous >=$1k YES print at <=30c; paper only",
+    "standalone_fade": {
+      "n_games": 0,
+      "n_scored": 0,
+      "pnl_usd": 0,
+      "position_usd": 0,
+      "roi": null
     }
   }
 }
