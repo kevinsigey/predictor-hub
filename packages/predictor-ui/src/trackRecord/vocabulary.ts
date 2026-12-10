@@ -60,6 +60,7 @@ export const marketRank = (key: string): number => ORDER[key] ?? Object.keys(ORD
 /** The word each sport uses for the moment a pick must beat. */
 export const SPORT_MOMENT: Record<Sport, Moment> = {
   nba: "tip-off",
+  cbb: "tip-off",
   f1: "the session",
   pl: "kickoff",
   nfl: "kickoff",

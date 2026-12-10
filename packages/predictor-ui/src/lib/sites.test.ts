@@ -11,6 +11,7 @@ describe("SPORT_SITES", () => {
       ["nfl", "NFL"],
       ["cfb", "College football"],
       ["nba", "NBA"],
+      ["cbb", "College basketball"],
       ["f1", "F1"],
     ]);
   });
@@ -19,7 +20,8 @@ describe("SPORT_SITES", () => {
 describe("siteLinks", () => {
   it("keeps the current site home and sends every other site to its subdomain", () => {
     const links = siteLinks("nba", HOST);
-    expect(links).toHaveLength(6);
+    expect(links).toHaveLength(7);
+    expect(links.find((s) => s.sport === "cbb")?.href).toBe(`https://sports.${HOST}/?sport=cbb`);
     expect(links.find((s) => s.sport === "nba")?.href).toBe("/");
     expect(links.find((s) => s.sport === "pl")?.href).toBe(`https://pl.${HOST}`);
     expect(links.find((s) => s.sport === "nfl")?.href).toBe(`https://sports.${HOST}/?sport=nfl`);
@@ -31,6 +33,7 @@ describe("siteLinks", () => {
   it("uses the query form for the shared NFL/CFB app", () => {
     expect(siteLinks("nfl", HOST).find((s) => s.sport === "nfl")?.href).toBe("?sport=nfl");
     expect(siteLinks("cfb", HOST).find((s) => s.sport === "cfb")?.href).toBe("?sport=cfb");
+    expect(siteLinks("cbb", HOST).find((s) => s.sport === "cbb")?.href).toBe("?sport=cbb");
     // The other half of the shared app is still a cross-site link.
     expect(siteLinks("nfl", HOST).find((s) => s.sport === "cfb")?.href).toBe(`https://sports.${HOST}/?sport=cfb`);
   });

@@ -74,6 +74,10 @@
   --color-pr-accent: #ff7a1a;
   --color-pr-accent-ink: #0b0d10;
 }
+[data-sport="cbb"] {
+  --color-pr-accent: #2fd3a0;
+  --color-pr-accent-ink: #0b0d10;
+}
 [data-sport="hub"] {
   --color-pr-accent: #f3f5f8;
   --color-pr-accent-ink: #0b0d10;

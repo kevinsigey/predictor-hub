@@ -3,7 +3,7 @@ import { GlobalNav, type NavEntry } from "./GlobalNav";
 import { SportTabs } from "./SportTabs";
 import type { HubTab } from "../trackRecord/HubTabs";
 
-export type Sport = "pl" | "f1" | "nfl" | "cfb" | "nba" | "hub";
+export type Sport = "pl" | "f1" | "nfl" | "cfb" | "nba" | "cbb" | "hub";
 export type SiteLink = { sport: Sport; label: string; href: string };
 export type Tab = { id: string; label: string };
 
