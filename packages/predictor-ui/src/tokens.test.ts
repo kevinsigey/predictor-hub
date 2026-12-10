@@ -15,7 +15,7 @@ function scope(selector: RegExp): Record<string, string> {
 }
 
 const base = scope(/@theme\s*\{([^}]*)\}/);
-const sports = ["pl", "f1", "nfl", "cfb", "nba", "hub"] as const;
+const sports = ["pl", "f1", "nfl", "cfb", "nba", "cbb", "hub"] as const;
 
 describe("tokens", () => {
   it("defines every neutral, status and accent token", () => {

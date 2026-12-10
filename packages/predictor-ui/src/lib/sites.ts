@@ -11,12 +11,13 @@ export const SPORT_SITES: { sport: Sport; label: string }[] = [
   { sport: "nfl", label: "NFL" },
   { sport: "cfb", label: "College football" },
   { sport: "nba", label: "NBA" },
+  { sport: "cbb", label: "College basketball" },
   { sport: "f1", label: "F1" },
 ];
 
 /**
  * The family switcher's links for one site. The current site is a relative
- * link (`/`, or `?sport=` for the shared NFL/CFB app); every other sport is its
+ * link (`/`, or `?sport=` for the shared NFL/CFB/CBB app); every other sport is its
  * own subdomain. `host` is passed in so a real domain is a call-site change,
  * not a component edit.
  */
@@ -26,14 +27,12 @@ export function siteLinks(current: Sport, host: string): SiteLink[] {
     label,
     href:
       sport === current
-        ? sport === "nfl"
-          ? "?sport=nfl"
-          : sport === "cfb"
-            ? "?sport=cfb"
-            : "/"
+        ? sport === "nfl" || sport === "cfb" || sport === "cbb"
+          ? `?sport=${sport}`
+          : "/"
         : sport === "hub"
           ? `https://${host}`
-          : sport === "nfl" || sport === "cfb"
+          : sport === "nfl" || sport === "cfb" || sport === "cbb"
             ? `https://sports.${host}/?sport=${sport}`
             : `https://${sport}.${host}`,
   }));
