@@ -93,19 +93,19 @@
       "nfl|all_time": {
         "clv_cents": {
           "excludes_zero": false,
-          "hi": 1.9903,
-          "lo": -4.47,
-          "mean": -1.2399,
-          "n_games": 64,
+          "hi": 1.9875,
+          "lo": -4.3598,
+          "mean": -1.1862,
+          "n_games": 65,
           "p_anytime": 0.5872,
           "p_holm": 1.0
         },
         "pnl_per_contract": {
           "excludes_zero": false,
-          "hi": 0.1559,
-          "lo": -0.2917,
-          "mean": -0.0679,
-          "n_games": 66,
+          "hi": 0.1461,
+          "lo": -0.2983,
+          "mean": -0.0761,
+          "n_games": 67,
           "p_anytime": 0.5139,
           "p_holm": 1.0
         }
@@ -113,19 +113,19 @@
       "nfl|current_model_only": {
         "clv_cents": {
           "excludes_zero": false,
-          "hi": 1.9903,
-          "lo": -4.47,
-          "mean": -1.2399,
-          "n_games": 64,
+          "hi": 1.9875,
+          "lo": -4.3598,
+          "mean": -1.1862,
+          "n_games": 65,
           "p_anytime": 0.5872,
           "p_holm": 1.0
         },
         "pnl_per_contract": {
           "excludes_zero": false,
-          "hi": 0.1559,
-          "lo": -0.2917,
-          "mean": -0.0679,
-          "n_games": 66,
+          "hi": 0.1461,
+          "lo": -0.2983,
+          "mean": -0.0761,
+          "n_games": 67,
           "p_anytime": 0.5139,
           "p_holm": 1.0
         }
@@ -173,19 +173,19 @@
       "pooled|all_time": {
         "clv_cents": {
           "excludes_zero": false,
-          "hi": 0.4522,
-          "lo": -0.2968,
-          "mean": 0.0777,
-          "n_games": 678,
+          "hi": 0.4549,
+          "lo": -0.2932,
+          "mean": 0.0809,
+          "n_games": 679,
           "p_anytime": 0.3284,
           "p_holm": 1.0
         },
         "pnl_per_contract": {
           "excludes_zero": true,
-          "hi": -0.0055,
-          "lo": -0.0986,
-          "mean": -0.052,
-          "n_games": 680,
+          "hi": -0.0063,
+          "lo": -0.0994,
+          "mean": -0.0529,
+          "n_games": 681,
           "p_anytime": 0.0045,
           "p_holm": 0.0445
         }
@@ -193,19 +193,19 @@
       "pooled|current_model_only": {
         "clv_cents": {
           "excludes_zero": false,
-          "hi": 0.3618,
-          "lo": -0.6762,
-          "mean": -0.1572,
-          "n_games": 430,
+          "hi": 0.3664,
+          "lo": -0.6696,
+          "mean": -0.1516,
+          "n_games": 431,
           "p_anytime": 0.5347,
           "p_holm": 1.0
         },
         "pnl_per_contract": {
           "excludes_zero": false,
-          "hi": 0.0078,
-          "lo": -0.1117,
-          "mean": -0.0519,
-          "n_games": 432,
+          "hi": 0.0065,
+          "lo": -0.113,
+          "mean": -0.0532,
+          "n_games": 433,
           "p_anytime": 0.0363,
           "p_holm": 0.3268
         }
@@ -1363,16 +1363,16 @@
     "nfl": {
       "by_side": {
         "no": {
-          "hit_rate": 0.512,
+          "hit_rate": 0.558,
           "n": 187,
-          "n_settled": 125,
-          "net_cents_per_contract": -7.584
+          "n_settled": 138,
+          "net_cents_per_contract": -3.3623
         },
         "yes": {
-          "hit_rate": 0.5249,
+          "hit_rate": 0.5063,
           "n": 460,
-          "n_settled": 381,
-          "net_cents_per_contract": -7.0945
+          "n_settled": 395,
+          "net_cents_per_contract": -8.962
         }
       },
       "clv_bets_to_resolve": 0,
@@ -1391,26 +1391,26 @@
       "n_clv": 645,
       "n_games": 86,
       "n_logged": 647,
-      "n_open": 141,
+      "n_open": 114,
       "n_rows_no_game_id": 0,
-      "n_settled": 506,
-      "n_settled_bets": 506,
-      "n_settled_games": 71,
+      "n_settled": 533,
+      "n_settled_bets": 533,
+      "n_settled_games": 72,
       "n_settled_no_game_id": 0,
       "n_shadow": 188,
-      "pnl": -36.51,
+      "pnl": -40.04,
       "pnl_ci95": [
-        -1.3206,
-        0.2608
+        -1.3235,
+        0.206
       ],
       "qualifies_for_edge_claim": false,
-      "roi": -0.0487,
+      "roi": -0.052,
       "segment_groups": 14,
       "segments": 14,
       "share_clv_positive": 0.3287,
       "sport": "nfl",
-      "staked": 750.0,
-      "why_not_yet": "needs 29 more settled games (has 71, needs 100); the bets are spread over too few games to be independent evidence; pnl interval [-0.4521, 0.0850] includes zero; shadow rows carry no stake and cannot support an edge claim; pnl interval [-0.6304, -0.0321] is entirely below zero"
+      "staked": 770.0,
+      "why_not_yet": "needs 28 more settled games (has 72, needs 100); the bets are spread over too few games to be independent evidence; pnl interval [-0.4521, 0.0850] includes zero; shadow rows carry no stake and cannot support an edge claim; pnl interval [-0.6361, -0.0359] is entirely below zero"
     },
     "pl": {
       "by_side": {
@@ -1509,7 +1509,7 @@
         "n_candidates": 459,
         "n_observed": 0,
         "n_settled_observed": 0,
-        "paper_pnl_per_contract_all_settled": -0.0625,
+        "paper_pnl_per_contract_all_settled": -0.0789,
         "paper_pnl_per_contract_same_rows": null,
         "share_unobserved": 1.0
       },
@@ -1532,7 +1532,7 @@
       "n_candidates": 6653,
       "n_observed": 0,
       "n_settled_observed": 0,
-      "paper_pnl_per_contract_all_settled": -0.0316,
+      "paper_pnl_per_contract_all_settled": -0.0326,
       "paper_pnl_per_contract_same_rows": null,
       "share_unobserved": 1.0
     }
@@ -1602,20 +1602,20 @@
         ]
       },
       "nfl": {
-        "brier_market": 0.230613,
-        "brier_model": 0.26616,
-        "games_to_resolve": 13023,
-        "log_loss_market": 0.652744,
-        "log_loss_model": 0.735693,
+        "brier_market": 0.23043,
+        "brier_model": 0.266478,
+        "games_to_resolve": 12883,
+        "log_loss_market": 0.652389,
+        "log_loss_model": 0.736341,
         "n_from_backfill": 113,
-        "n_from_score_rows": 112,
-        "n_games": 83,
-        "n_rows": 225,
-        "p_model_better": 0.048,
-        "paired_logloss_diff": -0.056786,
+        "n_from_score_rows": 115,
+        "n_games": 84,
+        "n_rows": 228,
+        "p_model_better": 0.037,
+        "paired_logloss_diff": -0.058006,
         "paired_logloss_diff_ci95": [
-          -0.116295,
-          0.008345
+          -0.114785,
+          0.007101
         ]
       },
       "pl": {
@@ -1637,20 +1637,20 @@
       }
     },
     "total": {
-      "brier_market": 0.235916,
-      "brier_model": 0.23042,
-      "games_to_resolve": 7186,
-      "log_loss_market": 0.682685,
-      "log_loss_model": 0.645582,
+      "brier_market": 0.235899,
+      "brier_model": 0.230472,
+      "games_to_resolve": 7180,
+      "log_loss_market": 0.682635,
+      "log_loss_model": 0.645704,
       "n_from_backfill": 1372,
-      "n_from_score_rows": 2037,
-      "n_games": 801,
-      "n_rows": 3409,
-      "p_model_better": 0.4635,
-      "paired_logloss_diff": -0.000753,
+      "n_from_score_rows": 2040,
+      "n_games": 802,
+      "n_rows": 3412,
+      "p_model_better": 0.4505,
+      "paired_logloss_diff": -0.00095,
       "paired_logloss_diff_ci95": [
-        -0.016768,
-        0.01592
+        -0.016779,
+        0.014767
       ]
     }
   },
@@ -25137,13 +25137,13 @@
       "staked": 0.0
     },
     "nfl:spread:0.50-0.60 :: unknown": {
-      "calibration_gap_points": null,
+      "calibration_gap_points": 55.95416666666666,
       "calibration_trend": {
         "gap_early": null,
         "gap_late": null,
         "measurable": false,
         "min_n": 100,
-        "n_settled": 0,
+        "n_settled": 3,
         "widening": null
       },
       "clv_bets_to_resolve": 0,
@@ -25153,48 +25153,50 @@
       ],
       "disqualifying": [
         "shadow rows carry no stake and cannot support an edge claim",
-        "only 0 settled bets, need 300",
-        "only 0 settled games, need 100",
-        "no settled bets to put an interval on",
-        "calibration trend needs 100 settled bets, have 0"
+        "only 3 settled bets, need 300",
+        "only 1 settled games, need 100",
+        "calibration trend needs 100 settled bets, have 3"
       ],
-      "hit_rate": null,
+      "hit_rate": 1.0,
       "is_current_model": true,
       "max_drawdown": 0.0,
       "mean_clv_cents": -0.2778,
-      "mean_edge_points": null,
-      "mean_market_price": null,
-      "mean_model_p": null,
+      "mean_edge_points": 14.6208,
+      "mean_market_price": 0.3933,
+      "mean_model_p": 0.4405,
       "model_fingerprint": null,
       "n_bets": 18,
       "n_clv": 18,
       "n_games": 11,
       "n_logged": 18,
-      "n_open": 18,
+      "n_open": 15,
       "n_rows_no_game_id": 0,
-      "n_settled": 0,
-      "n_settled_bets": 0,
-      "n_settled_games": 0,
+      "n_settled": 3,
+      "n_settled_bets": 3,
+      "n_settled_games": 1,
       "n_settled_no_game_id": 0,
       "n_void": 0,
-      "pnl": 0,
-      "pnl_ci95": null,
+      "pnl": 1.76,
+      "pnl_ci95": [
+        1.76,
+        1.76
+      ],
       "qualifies_for_edge_claim": false,
-      "realised_edge_points": null,
+      "realised_edge_points": 55.9542,
       "roi": null,
       "segment": "nfl:spread:0.50-0.60",
       "share_clv_positive": 0.1667,
       "sport": "nfl",
-      "staked": 0
+      "staked": 0.0
     },
     "nfl:spread:0.60-0.70 :: unknown": {
-      "calibration_gap_points": null,
+      "calibration_gap_points": 64.7948,
       "calibration_trend": {
         "gap_early": null,
         "gap_late": null,
         "measurable": false,
         "min_n": 100,
-        "n_settled": 0,
+        "n_settled": 3,
         "widening": null
       },
       "clv_bets_to_resolve": 5,
@@ -25204,48 +25206,50 @@
       ],
       "disqualifying": [
         "shadow rows carry no stake and cannot support an edge claim",
-        "only 0 settled bets, need 300",
-        "only 0 settled games, need 100",
-        "no settled bets to put an interval on",
-        "calibration trend needs 100 settled bets, have 0"
+        "only 3 settled bets, need 300",
+        "only 1 settled games, need 100",
+        "calibration trend needs 100 settled bets, have 3"
       ],
-      "hit_rate": null,
+      "hit_rate": 1.0,
       "is_current_model": true,
       "max_drawdown": 0.0,
       "mean_clv_cents": 1.0,
-      "mean_edge_points": null,
-      "mean_market_price": null,
-      "mean_model_p": null,
+      "mean_edge_points": 10.7948,
+      "mean_market_price": 0.52,
+      "mean_model_p": 0.3521,
       "model_fingerprint": null,
       "n_bets": 12,
       "n_clv": 12,
       "n_games": 6,
       "n_logged": 12,
-      "n_open": 12,
+      "n_open": 9,
       "n_rows_no_game_id": 0,
-      "n_settled": 0,
-      "n_settled_bets": 0,
-      "n_settled_games": 0,
+      "n_settled": 3,
+      "n_settled_bets": 3,
+      "n_settled_games": 1,
       "n_settled_no_game_id": 0,
       "n_void": 0,
-      "pnl": 0,
-      "pnl_ci95": null,
+      "pnl": 1.38,
+      "pnl_ci95": [
+        1.38,
+        1.38
+      ],
       "qualifies_for_edge_claim": false,
-      "realised_edge_points": null,
+      "realised_edge_points": 64.7948,
       "roi": null,
       "segment": "nfl:spread:0.60-0.70",
       "share_clv_positive": 0.6667,
       "sport": "nfl",
-      "staked": 0
+      "staked": 0.0
     },
     "nfl:spread:0.70-0.80 :: unknown": {
-      "calibration_gap_points": null,
+      "calibration_gap_points": 74.5109,
       "calibration_trend": {
         "gap_early": null,
         "gap_late": null,
         "measurable": false,
         "min_n": 100,
-        "n_settled": 0,
+        "n_settled": 3,
         "widening": null
       },
       "clv_bets_to_resolve": null,
@@ -25255,48 +25259,50 @@
       ],
       "disqualifying": [
         "shadow rows carry no stake and cannot support an edge claim",
-        "only 0 settled bets, need 300",
-        "only 0 settled games, need 100",
-        "no settled bets to put an interval on",
-        "calibration trend needs 100 settled bets, have 0"
+        "only 3 settled bets, need 300",
+        "only 1 settled games, need 100",
+        "calibration trend needs 100 settled bets, have 3"
       ],
-      "hit_rate": null,
+      "hit_rate": 1.0,
       "is_current_model": true,
       "max_drawdown": 0.0,
       "mean_clv_cents": 0.8889,
-      "mean_edge_points": null,
-      "mean_market_price": null,
-      "mean_model_p": null,
+      "mean_edge_points": 6.8442,
+      "mean_market_price": 0.6567,
+      "mean_model_p": 0.2549,
       "model_fingerprint": null,
       "n_bets": 9,
       "n_clv": 9,
       "n_games": 4,
       "n_logged": 9,
-      "n_open": 9,
+      "n_open": 6,
       "n_rows_no_game_id": 0,
-      "n_settled": 0,
-      "n_settled_bets": 0,
-      "n_settled_games": 0,
+      "n_settled": 3,
+      "n_settled_bets": 3,
+      "n_settled_games": 1,
       "n_settled_no_game_id": 0,
       "n_void": 0,
-      "pnl": 0,
-      "pnl_ci95": null,
+      "pnl": 0.97,
+      "pnl_ci95": [
+        0.97,
+        0.97
+      ],
       "qualifies_for_edge_claim": false,
-      "realised_edge_points": null,
+      "realised_edge_points": 74.5109,
       "roi": null,
       "segment": "nfl:spread:0.70-0.80",
       "share_clv_positive": 0.6667,
       "sport": "nfl",
-      "staked": 0
+      "staked": 0.0
     },
     "nfl:spread:0.80-0.90 :: unknown": {
-      "calibration_gap_points": null,
+      "calibration_gap_points": 86.26780000000001,
       "calibration_trend": {
         "gap_early": null,
         "gap_late": null,
         "measurable": false,
         "min_n": 100,
-        "n_settled": 0,
+        "n_settled": 3,
         "widening": null
       },
       "clv_bets_to_resolve": 0,
@@ -25306,48 +25312,50 @@
       ],
       "disqualifying": [
         "shadow rows carry no stake and cannot support an edge claim",
-        "only 0 settled bets, need 300",
-        "only 0 settled games, need 100",
-        "no settled bets to put an interval on",
-        "calibration trend needs 100 settled bets, have 0"
+        "only 3 settled bets, need 300",
+        "only 1 settled games, need 100",
+        "calibration trend needs 100 settled bets, have 3"
       ],
-      "hit_rate": null,
+      "hit_rate": 1.0,
       "is_current_model": true,
       "max_drawdown": 0.0,
       "mean_clv_cents": 0.3,
-      "mean_edge_points": null,
-      "mean_market_price": null,
-      "mean_model_p": null,
+      "mean_edge_points": 5.6011,
+      "mean_market_price": 0.7867,
+      "mean_model_p": 0.1373,
       "model_fingerprint": null,
       "n_bets": 10,
       "n_clv": 10,
       "n_games": 5,
       "n_logged": 10,
-      "n_open": 10,
+      "n_open": 7,
       "n_rows_no_game_id": 0,
-      "n_settled": 0,
-      "n_settled_bets": 0,
-      "n_settled_games": 0,
+      "n_settled": 3,
+      "n_settled_bets": 3,
+      "n_settled_games": 1,
       "n_settled_no_game_id": 0,
       "n_void": 0,
-      "pnl": 0,
-      "pnl_ci95": null,
+      "pnl": 0.58,
+      "pnl_ci95": [
+        0.58,
+        0.58
+      ],
       "qualifies_for_edge_claim": false,
-      "realised_edge_points": null,
+      "realised_edge_points": 86.2678,
       "roi": null,
       "segment": "nfl:spread:0.80-0.90",
       "share_clv_positive": 0.5,
       "sport": "nfl",
-      "staked": 0
+      "staked": 0.0
     },
     "nfl:spread:0.90+ :: unknown": {
-      "calibration_gap_points": null,
+      "calibration_gap_points": 90.3586,
       "calibration_trend": {
         "gap_early": null,
         "gap_late": null,
         "measurable": false,
         "min_n": 100,
-        "n_settled": 0,
+        "n_settled": 1,
         "widening": null
       },
       "clv_bets_to_resolve": null,
@@ -25357,48 +25365,50 @@
       ],
       "disqualifying": [
         "shadow rows carry no stake and cannot support an edge claim",
-        "only 0 settled bets, need 300",
-        "only 0 settled games, need 100",
-        "no settled bets to put an interval on",
-        "calibration trend needs 100 settled bets, have 0"
+        "only 1 settled bets, need 300",
+        "only 1 settled games, need 100",
+        "calibration trend needs 100 settled bets, have 1"
       ],
-      "hit_rate": null,
+      "hit_rate": 1.0,
       "is_current_model": true,
       "max_drawdown": 0.0,
       "mean_clv_cents": 2.0,
-      "mean_edge_points": null,
-      "mean_market_price": null,
-      "mean_model_p": null,
+      "mean_edge_points": 5.3586,
+      "mean_market_price": 0.84,
+      "mean_model_p": 0.0964,
       "model_fingerprint": null,
       "n_bets": 1,
       "n_clv": 1,
       "n_games": 1,
       "n_logged": 1,
-      "n_open": 1,
+      "n_open": 0,
       "n_rows_no_game_id": 0,
-      "n_settled": 0,
-      "n_settled_bets": 0,
-      "n_settled_games": 0,
+      "n_settled": 1,
+      "n_settled_bets": 1,
+      "n_settled_games": 1,
       "n_settled_no_game_id": 0,
       "n_void": 0,
-      "pnl": 0,
-      "pnl_ci95": null,
+      "pnl": 0.15,
+      "pnl_ci95": [
+        0.15,
+        0.15
+      ],
       "qualifies_for_edge_claim": false,
-      "realised_edge_points": null,
+      "realised_edge_points": 90.3586,
       "roi": null,
       "segment": "nfl:spread:0.90+",
       "share_clv_positive": 1.0,
       "sport": "nfl",
-      "staked": 0
+      "staked": 0.0
     },
     "nfl:total:0.50-0.60 :: unknown": {
-      "calibration_gap_points": 2.8623,
+      "calibration_gap_points": 0.2605,
       "calibration_trend": {
-        "gap_early": 26.03939500000001,
-        "gap_late": 2.862347540983612,
+        "gap_early": 24.781273770491808,
+        "gap_late": 0.26052258064516165,
         "measurable": true,
         "min_n": 100,
-        "n_settled": 121,
+        "n_settled": 123,
         "widening": false
       },
       "clv_bets_to_resolve": 36,
@@ -25407,50 +25417,50 @@
         -0.7519
       ],
       "disqualifying": [
-        "only 121 settled bets, need 300",
-        "only 53 settled games, need 100",
-        "pnl interval [-0.6304, -0.0321] is entirely below zero"
+        "only 123 settled bets, need 300",
+        "only 54 settled games, need 100",
+        "pnl interval [-0.6361, -0.0359] is entirely below zero"
       ],
-      "hit_rate": 0.314,
+      "hit_rate": 0.3089,
       "is_current_model": true,
       "max_drawdown": 21.1,
       "mean_clv_cents": -2.3901,
-      "mean_edge_points": 9.3254,
-      "mean_market_price": 0.4398,
-      "mean_model_p": 0.5279,
+      "mean_edge_points": 9.5375,
+      "mean_market_price": 0.4374,
+      "mean_model_p": 0.5281,
       "model_fingerprint": null,
       "n_bets": 141,
       "n_clv": 141,
       "n_games": 62,
       "n_logged": 141,
-      "n_open": 20,
+      "n_open": 18,
       "n_rows_no_game_id": 0,
-      "n_settled": 121,
-      "n_settled_bets": 121,
-      "n_settled_games": 53,
+      "n_settled": 123,
+      "n_settled_bets": 123,
+      "n_settled_games": 54,
       "n_settled_no_game_id": 0,
       "n_void": 0,
-      "pnl": -17.63,
+      "pnl": -18.26,
       "pnl_ci95": [
-        -0.6304,
-        -0.0321
+        -0.6361,
+        -0.0359
       ],
       "qualifies_for_edge_claim": false,
-      "realised_edge_points": -21.3865,
-      "roi": -0.0569,
+      "realised_edge_points": -21.9147,
+      "roi": -0.0589,
       "segment": "nfl:total:0.50-0.60",
       "share_clv_positive": 0.2695,
       "sport": "nfl",
       "staked": 310.0
     },
     "nfl:total:0.60-0.70 :: unknown": {
-      "calibration_gap_points": 4.1641,
+      "calibration_gap_points": 2.0493,
       "calibration_trend": {
-        "gap_early": 9.558880327868845,
-        "gap_late": 4.164129032258068,
+        "gap_early": 8.352537096774192,
+        "gap_late": 2.0493000000000094,
         "measurable": true,
         "min_n": 100,
-        "n_settled": 123,
+        "n_settled": 124,
         "widening": false
       },
       "clv_bets_to_resolve": 94,
@@ -25459,50 +25469,50 @@
         0.2905
       ],
       "disqualifying": [
-        "only 123 settled bets, need 300",
-        "only 53 settled games, need 100",
-        "pnl interval [-0.4313, 0.2621] includes zero"
+        "only 124 settled bets, need 300",
+        "only 54 settled games, need 100",
+        "pnl interval [-0.4309, 0.2611] includes zero"
       ],
-      "hit_rate": 0.5041,
+      "hit_rate": 0.5,
       "is_current_model": true,
       "max_drawdown": 8.28,
       "mean_clv_cents": -1.6966,
-      "mean_edge_points": 11.0895,
-      "mean_market_price": 0.518,
-      "mean_model_p": 0.5711,
+      "mean_edge_points": 11.1765,
+      "mean_market_price": 0.5173,
+      "mean_model_p": 0.5718,
       "model_fingerprint": null,
       "n_bets": 145,
       "n_clv": 145,
       "n_games": 62,
       "n_logged": 145,
-      "n_open": 22,
+      "n_open": 21,
       "n_rows_no_game_id": 0,
-      "n_settled": 123,
-      "n_settled_bets": 123,
-      "n_settled_games": 53,
+      "n_settled": 124,
+      "n_settled_bets": 124,
+      "n_settled_games": 54,
       "n_settled_no_game_id": 0,
       "n_void": 0,
-      "pnl": -4.18,
+      "pnl": -4.62,
       "pnl_ci95": [
-        -0.4313,
-        0.2621
+        -0.4309,
+        0.2611
       ],
       "qualifies_for_edge_claim": false,
-      "realised_edge_points": -6.7066,
-      "roi": -0.0279,
+      "realised_edge_points": -7.1839,
+      "roi": -0.0289,
       "segment": "nfl:total:0.60-0.70",
       "share_clv_positive": 0.3517,
       "sport": "nfl",
-      "staked": 150.0
+      "staked": 160.0
     },
     "nfl:total:0.70-0.80 :: unknown": {
-      "calibration_gap_points": 6.093908791208791,
+      "calibration_gap_points": 9.71444583333334,
       "calibration_trend": {
         "gap_early": null,
         "gap_late": null,
         "measurable": false,
         "min_n": 100,
-        "n_settled": 91,
+        "n_settled": 96,
         "widening": null
       },
       "clv_bets_to_resolve": 0,
@@ -25511,51 +25521,51 @@
         0.4513
       ],
       "disqualifying": [
-        "only 91 settled bets, need 300",
-        "only 51 settled games, need 100",
-        "pnl interval [-0.3394, 0.1867] includes zero",
-        "calibration trend needs 100 settled bets, have 91"
+        "only 96 settled bets, need 300",
+        "only 52 settled games, need 100",
+        "pnl interval [-0.3915, 0.1446] includes zero",
+        "calibration trend needs 100 settled bets, have 96"
       ],
-      "hit_rate": 0.5714,
+      "hit_rate": 0.5417,
       "is_current_model": true,
-      "max_drawdown": 6.33,
+      "max_drawdown": 7.41,
       "mean_clv_cents": -0.9074,
-      "mean_edge_points": 13.4793,
-      "mean_market_price": 0.5922,
-      "mean_model_p": 0.6324,
+      "mean_edge_points": 14.0693,
+      "mean_market_price": 0.5868,
+      "mean_model_p": 0.6388,
       "model_fingerprint": null,
       "n_bets": 108,
       "n_clv": 108,
       "n_games": 60,
       "n_logged": 108,
-      "n_open": 17,
+      "n_open": 12,
       "n_rows_no_game_id": 0,
-      "n_settled": 91,
-      "n_settled_bets": 91,
-      "n_settled_games": 51,
+      "n_settled": 96,
+      "n_settled_bets": 96,
+      "n_settled_games": 52,
       "n_settled_no_game_id": 0,
       "n_void": 0,
-      "pnl": -3.71,
+      "pnl": -6.25,
       "pnl_ci95": [
-        -0.3394,
-        0.1867
+        -0.3915,
+        0.1446
       ],
       "qualifies_for_edge_claim": false,
-      "realised_edge_points": -6.0939,
-      "roi": -0.1237,
+      "realised_edge_points": -9.7144,
+      "roi": -0.1562,
       "segment": "nfl:total:0.70-0.80",
       "share_clv_positive": 0.3333,
       "sport": "nfl",
-      "staked": 30.0
+      "staked": 40.0
     },
     "nfl:total:0.80-0.90 :: unknown": {
-      "calibration_gap_points": 2.0937756756756687,
+      "calibration_gap_points": 4.324484210526314,
       "calibration_trend": {
         "gap_early": null,
         "gap_late": null,
         "measurable": false,
         "min_n": 100,
-        "n_settled": 74,
+        "n_settled": 76,
         "widening": null
       },
       "clv_bets_to_resolve": 0,
@@ -25564,37 +25574,37 @@
         0.2771
       ],
       "disqualifying": [
-        "only 74 settled bets, need 300",
-        "only 40 settled games, need 100",
-        "pnl interval [-0.4163, 0.1570] includes zero",
-        "calibration trend needs 100 settled bets, have 74"
+        "only 76 settled bets, need 300",
+        "only 41 settled games, need 100",
+        "pnl interval [-0.4468, 0.1217] includes zero",
+        "calibration trend needs 100 settled bets, have 76"
       ],
-      "hit_rate": 0.6622,
+      "hit_rate": 0.6447,
       "is_current_model": true,
       "max_drawdown": 10.69,
       "mean_clv_cents": -0.5682,
-      "mean_edge_points": 11.8518,
-      "mean_market_price": 0.7136,
-      "mean_model_p": 0.6831,
+      "mean_edge_points": 12.0888,
+      "mean_market_price": 0.7117,
+      "mean_model_p": 0.688,
       "model_fingerprint": null,
       "n_bets": 88,
       "n_clv": 88,
       "n_games": 48,
       "n_logged": 88,
-      "n_open": 14,
+      "n_open": 12,
       "n_rows_no_game_id": 0,
-      "n_settled": 74,
-      "n_settled_bets": 74,
-      "n_settled_games": 40,
+      "n_settled": 76,
+      "n_settled_bets": 76,
+      "n_settled_games": 41,
       "n_settled_no_game_id": 0,
       "n_void": 0,
-      "pnl": -5.24,
+      "pnl": -6.56,
       "pnl_ci95": [
-        -0.4163,
-        0.157
+        -0.4468,
+        0.1217
       ],
       "qualifies_for_edge_claim": false,
-      "realised_edge_points": -2.0938,
+      "realised_edge_points": -4.3245,
       "roi": null,
       "segment": "nfl:total:0.80-0.90",
       "share_clv_positive": 0.2386,
@@ -25602,13 +25612,13 @@
       "staked": 0.0
     },
     "nfl:total:0.90+ :: unknown": {
-      "calibration_gap_points": 19.398336538461535,
+      "calibration_gap_points": 11.15678571428571,
       "calibration_trend": {
         "gap_early": null,
         "gap_late": null,
         "measurable": false,
         "min_n": 100,
-        "n_settled": 52,
+        "n_settled": 56,
         "widening": null
       },
       "clv_bets_to_resolve": 0,
@@ -25617,37 +25627,37 @@
         0.7385
       ],
       "disqualifying": [
-        "only 52 settled bets, need 300",
-        "only 26 settled games, need 100",
-        "pnl interval [-0.5038, 0.1800] includes zero",
-        "calibration trend needs 100 settled bets, have 52"
+        "only 56 settled bets, need 300",
+        "only 27 settled games, need 100",
+        "pnl interval [-0.6781, 0.1219] includes zero",
+        "calibration trend needs 100 settled bets, have 56"
       ],
-      "hit_rate": 0.7885,
+      "hit_rate": 0.7321,
       "is_current_model": true,
-      "max_drawdown": 4.79,
+      "max_drawdown": 7.11,
       "mean_clv_cents": -0.1475,
-      "mean_edge_points": 9.3771,
-      "mean_market_price": 0.8396,
-      "mean_model_p": 0.5945,
+      "mean_edge_points": 9.4204,
+      "mean_market_price": 0.8402,
+      "mean_model_p": 0.6206,
       "model_fingerprint": null,
       "n_bets": 61,
       "n_clv": 61,
       "n_games": 30,
       "n_logged": 61,
-      "n_open": 9,
+      "n_open": 5,
       "n_rows_no_game_id": 0,
-      "n_settled": 52,
-      "n_settled_bets": 52,
-      "n_settled_games": 26,
+      "n_settled": 56,
+      "n_settled_bets": 56,
+      "n_settled_games": 27,
       "n_settled_no_game_id": 0,
       "n_void": 0,
-      "pnl": -3.33,
+      "pnl": -6.77,
       "pnl_ci95": [
-        -0.5038,
-        0.18
+        -0.6781,
+        0.1219
       ],
       "qualifies_for_edge_claim": false,
-      "realised_edge_points": 19.3983,
+      "realised_edge_points": 11.1568,
       "roi": null,
       "segment": "nfl:total:0.90+",
       "share_clv_positive": 0.2295,
@@ -26238,7 +26248,7 @@
   },
   "shadow_rules": {
     "cfb-moneyline-early-disagreement": {
-      "days_since_prereg": 22.12,
+      "days_since_prereg": 22.23,
       "description": "CFB moneyline: bet early on model-market disagreement >= 0.10. From hub#185 angle 1 / probe B (cfb:moneyline drifted toward the model by +2.99 pts [+1.90, +4.09] over 275 markets, the only cell above a taker round trip). Registered before any of the data it is judged on.",
       "fill_rate": null,
       "id": "cfb-moneyline-early-disagreement",
@@ -26287,7 +26297,7 @@
         "paired_logloss_diff": null,
         "paired_logloss_diff_ci95": null
       },
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "CFB moneyline: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 212 settled score rows (212 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
       "family": {
         "holm_p": 1.0,
@@ -26335,7 +26345,7 @@
         "paired_logloss_diff": null,
         "paired_logloss_diff_ci95": null
       },
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "CFB spread: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 211 settled score rows (211 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
       "family": {
         "holm_p": 1.0,
@@ -26383,7 +26393,7 @@
         "paired_logloss_diff": null,
         "paired_logloss_diff_ci95": null
       },
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "CFB total: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 202 settled score rows (202 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
       "family": {
         "holm_p": 1.0,
@@ -26431,7 +26441,7 @@
         "paired_logloss_diff": null,
         "paired_logloss_diff_ci95": null
       },
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "NBA moneyline: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 322 settled score rows (322 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
       "family": {
         "holm_p": 1.0,
@@ -26479,7 +26489,7 @@
         "paired_logloss_diff": null,
         "paired_logloss_diff_ci95": null
       },
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "NBA spread: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 318 settled score rows (318 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
       "family": {
         "holm_p": 1.0,
@@ -26527,7 +26537,7 @@
         "paired_logloss_diff": null,
         "paired_logloss_diff_ci95": null
       },
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "NBA total: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 317 settled score rows (317 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
       "family": {
         "holm_p": 1.0,
@@ -26575,7 +26585,7 @@
         "paired_logloss_diff": null,
         "paired_logloss_diff_ci95": null
       },
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "NFL moneyline: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 50 settled score rows (50 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2. Fewer than 150 settled rows existed, so the fit is not trusted: a=0, b=0, c=1 (pure market), which means the rule only trades when the mid itself clears ask + fee + 2c.",
       "family": {
         "holm_p": 1.0,
@@ -26623,7 +26633,7 @@
         "paired_logloss_diff": null,
         "paired_logloss_diff_ci95": null
       },
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "PL moneyline: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 26 settled score rows (26 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2. Fewer than 150 settled rows existed, so the fit is not trusted: a=0, b=0, c=1 (pure market), which means the rule only trades when the mid itself clears ask + fee + 2c.",
       "family": {
         "holm_p": 1.0,
@@ -26665,7 +26675,7 @@
       "status": "collecting"
     },
     "strict-edge-cfb-moneyline": {
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "CFB moneyline: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -26707,7 +26717,7 @@
       "status": "collecting"
     },
     "strict-edge-cfb-spread": {
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "CFB spread: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -26749,7 +26759,7 @@
       "status": "collecting"
     },
     "strict-edge-cfb-total": {
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "CFB total: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -26791,7 +26801,7 @@
       "status": "collecting"
     },
     "strict-edge-nba-moneyline": {
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "NBA moneyline: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -26833,7 +26843,7 @@
       "status": "collecting"
     },
     "strict-edge-nba-spread": {
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "NBA spread: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -26875,7 +26885,7 @@
       "status": "collecting"
     },
     "strict-edge-nba-total": {
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "NBA total: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -26917,7 +26927,7 @@
       "status": "collecting"
     },
     "strict-edge-nfl": {
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "NFL moneyline: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -26959,7 +26969,7 @@
       "status": "collecting"
     },
     "strict-edge-pl": {
-      "days_since_prereg": 4.12,
+      "days_since_prereg": 4.23,
       "description": "PL moneyline: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -27004,16 +27014,16 @@
   "totals": {
     "by_side": {
       "no": {
-        "hit_rate": 0.6074,
+        "hit_rate": 0.6089,
         "n": 3425,
-        "n_settled": 3324,
-        "net_cents_per_contract": -0.5349
+        "n_settled": 3337,
+        "net_cents_per_contract": -0.3878
       },
       "yes": {
-        "hit_rate": 0.4879,
+        "hit_rate": 0.4861,
         "n": 3915,
-        "n_settled": 3794,
-        "net_cents_per_contract": -4.9813
+        "n_settled": 3808,
+        "net_cents_per_contract": -5.1828
       }
     },
     "clv_bets_to_resolve": 0,
@@ -27045,7 +27055,7 @@
     "n_candidates": 6653,
     "n_clv": 7338,
     "n_logged": 7340,
-    "n_settled": 7118,
+    "n_settled": 7145,
     "n_shadow": 687,
     "segment_groups": 459,
     "segments": 83,
@@ -27273,30 +27283,30 @@
       "nfl": {
         "all_time": {
           "calibration_trend": {
-            "gap_early": 14.943144615384607,
-            "gap_late": 1.9718454081632641,
+            "gap_early": 13.592979601990052,
+            "gap_late": 3.781908415841584,
             "measurable": true,
             "min_n": 100,
-            "n_settled": 391,
+            "n_settled": 403,
             "widening": false
           },
           "min_events": 50,
           "min_settled_bets": 100,
-          "n_events": 66,
-          "n_settled_bets": 391,
+          "n_events": 67,
+          "n_settled_bets": 403,
           "needed_bets_at_observed_effect": null,
-          "pnl_per_contract": -0.0625,
+          "pnl_per_contract": -0.0789,
           "pnl_per_contract_ci95": [
-            -0.1861,
-            0.0483
+            -0.2076,
+            0.0327
           ],
-          "pnl_sd_per_contract": 0.4825,
-          "q1_n_games": 83,
-          "q1_p_model_better": 0.048,
-          "q1_paired_logloss_diff": -0.056786,
+          "pnl_sd_per_contract": 0.4855,
+          "q1_n_games": 84,
+          "q1_p_model_better": 0.037,
+          "q1_paired_logloss_diff": -0.058006,
           "q1_paired_logloss_diff_ci95": [
-            -0.116295,
-            0.008345
+            -0.114785,
+            0.007101
           ],
           "reasons": [
             "floors met but the point estimate is not favourable and no interval is entirely against",
@@ -27307,30 +27317,30 @@
         },
         "current_model_only": {
           "calibration_trend": {
-            "gap_early": 14.943144615384607,
-            "gap_late": 1.9718454081632641,
+            "gap_early": 13.592979601990052,
+            "gap_late": 3.781908415841584,
             "measurable": true,
             "min_n": 100,
-            "n_settled": 391,
+            "n_settled": 403,
             "widening": false
           },
           "min_events": 50,
           "min_settled_bets": 100,
-          "n_events": 66,
-          "n_settled_bets": 391,
+          "n_events": 67,
+          "n_settled_bets": 403,
           "needed_bets_at_observed_effect": null,
-          "pnl_per_contract": -0.0625,
+          "pnl_per_contract": -0.0789,
           "pnl_per_contract_ci95": [
-            -0.1861,
-            0.0483
+            -0.2076,
+            0.0327
           ],
-          "pnl_sd_per_contract": 0.4825,
-          "q1_n_games": 83,
-          "q1_p_model_better": 0.048,
-          "q1_paired_logloss_diff": -0.056786,
+          "pnl_sd_per_contract": 0.4855,
+          "q1_n_games": 84,
+          "q1_p_model_better": 0.037,
+          "q1_paired_logloss_diff": -0.058006,
           "q1_paired_logloss_diff_ci95": [
-            -0.116295,
-            0.008345
+            -0.114785,
+            0.007101
           ],
           "reasons": [
             "floors met but the point estimate is not favourable and no interval is entirely against",
@@ -27412,30 +27422,30 @@
     "pooled": {
       "all_time": {
         "calibration_trend": {
-          "gap_early": 3.5723244082385475,
-          "gap_late": 2.3131993546404384,
+          "gap_early": 3.481340227063512,
+          "gap_late": 2.6904715030674877,
           "measurable": true,
           "min_n": 100,
-          "n_settled": 6507,
+          "n_settled": 6519,
           "widening": false
         },
         "min_events": 50,
         "min_settled_bets": 100,
-        "n_events": 680,
-        "n_settled_bets": 6507,
+        "n_events": 681,
+        "n_settled_bets": 6519,
         "needed_bets_at_observed_effect": null,
-        "pnl_per_contract": -0.0316,
+        "pnl_per_contract": -0.0326,
         "pnl_per_contract_ci95": [
-          -0.061,
-          -0.001
+          -0.0624,
+          -0.0023
         ],
-        "pnl_sd_per_contract": 0.4749,
-        "q1_n_games": 801,
-        "q1_p_model_better": 0.4635,
-        "q1_paired_logloss_diff": -0.000753,
+        "pnl_sd_per_contract": 0.4752,
+        "q1_n_games": 802,
+        "q1_p_model_better": 0.4505,
+        "q1_paired_logloss_diff": -0.00095,
         "q1_paired_logloss_diff_ci95": [
-          -0.016768,
-          0.01592
+          -0.016779,
+          0.014767
         ],
         "reasons": [
           "P&L interval is entirely below zero",
@@ -27445,30 +27455,30 @@
       },
       "current_model_only": {
         "calibration_trend": {
-          "gap_early": 11.88358798607081,
-          "gap_late": 1.828506442251887,
+          "gap_early": 11.894351937536147,
+          "gap_late": 2.33042631578948,
           "measurable": true,
           "min_n": 100,
-          "n_settled": 3446,
+          "n_settled": 3458,
           "widening": false
         },
         "min_events": 50,
         "min_settled_bets": 100,
-        "n_events": 432,
-        "n_settled_bets": 3446,
+        "n_events": 433,
+        "n_settled_bets": 3458,
         "needed_bets_at_observed_effect": null,
-        "pnl_per_contract": -0.0136,
+        "pnl_per_contract": -0.0157,
         "pnl_per_contract_ci95": [
-          -0.0507,
-          0.0238
+          -0.0535,
+          0.0223
         ],
-        "pnl_sd_per_contract": 0.4748,
-        "q1_n_games": 519,
-        "q1_p_model_better": 0.6105,
-        "q1_paired_logloss_diff": 0.003712,
+        "pnl_sd_per_contract": 0.4754,
+        "q1_n_games": 520,
+        "q1_p_model_better": 0.611,
+        "q1_paired_logloss_diff": 0.003399,
         "q1_paired_logloss_diff_ci95": [
-          -0.017254,
-          0.024463
+          -0.017929,
+          0.024801
         ],
         "reasons": [
           "floors met but the point estimate is not favourable and no interval is entirely against",
@@ -27501,9 +27511,9 @@
         "mean_clv_cents": -1.477,
         "n_bets": 459,
         "n_clv": 457,
-        "n_settled": 391,
-        "n_settled_games": 66,
-        "net_roi": -0.0326
+        "n_settled": 403,
+        "n_settled_games": 67,
+        "net_roi": -0.0413
       }
     },
     "gate": {
