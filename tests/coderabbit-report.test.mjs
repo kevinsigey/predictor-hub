@@ -5,7 +5,17 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const script = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "scripts", "lib", "coderabbit_report.py");
-const run = (comments) => spawnSync("python3", [script, ""], { input: JSON.stringify(comments), encoding: "utf8" });
+import { mkdtempSync, writeFileSync } from "node:fs";
+import os from "node:os";
+const run = (comments, threads) => {
+  const args = [script, ""];
+  if (threads) {
+    const f = path.join(mkdtempSync(path.join(os.tmpdir(), "cr-")), "threads.json");
+    writeFileSync(f, JSON.stringify(threads));
+    args.push(f);
+  }
+  return spawnSync("python3", args, { input: comments === null ? "" : JSON.stringify(comments), encoding: "utf8" });
+};
 
 const finding = (id, sev = "Major") => ({ id, user: { login: "coderabbitai[bot]" }, body: `**x** | **${sev}** | **y**\n\nSomething.`, path: "a/b.py", line: 3, html_url: "u" });
 const reply = (id, to, body) => ({ id, in_reply_to_id: to, user: { login: "coderabbitai[bot]" }, body });
@@ -35,4 +45,57 @@ test("replies are not counted as findings", () => {
   const r = run([finding(1), reply(2, 1, "**Critical** words in a reply. Review thread resolved.")]);
   assert.equal(r.status, 0);
   assert.match(r.stdout, /1 inline finding/);
+});
+
+test("an empty GitHub response fails closed, not clean", () => {
+  assert.equal(run(null).status, 1);
+});
+
+const confirmed = (id) => ({ ...finding(id), body: finding(id).body + "\n\n\u2705 Confirmed as addressed by @kevinsigey" });
+
+test("'Confirmed as addressed' plus a thread CodeRabbit resolved clears a Major", () => {
+  assert.equal(run([confirmed(1)], [{ comment_id: 1, resolved: true, resolved_by: "coderabbitai[bot]" }]).status, 0);
+});
+
+test("'Confirmed as addressed' alone does NOT clear a Major", () => {
+  assert.equal(run([confirmed(1)]).status, 2);
+  assert.equal(run([confirmed(1)], [{ comment_id: 1, resolved: false, resolved_by: null }]).status, 2);
+});
+
+test("'Confirmed as addressed' on a thread a human resolved does NOT clear a Major", () => {
+  assert.equal(run([confirmed(1)], [{ comment_id: 1, resolved: true, resolved_by: "kevinsigey" }]).status, 2);
+});
+
+test("an unreadable threads file fails closed", () => {
+  const r = spawnSync("python3", [script, "", "/nonexistent/threads.json"], { input: JSON.stringify([confirmed(1)]), encoding: "utf8" });
+  assert.equal(r.status, 1);
+});
+
+// The wrapper, with a fake `gh` on PATH: FAKE_GH_FAIL makes the comments or the threads call fail.
+import { chmodSync } from "node:fs";
+const gate = path.join(path.dirname(script), "..", "coderabbit.sh");
+const runGate = (env) => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "gh-"));
+  const gh = path.join(dir, "gh");
+  writeFileSync(gh, `#!/bin/sh
+case "$2" in graphql) [ "$FAKE_GH_FAIL" = threads ] && exit 1
+  echo '[{"comment_id":1,"resolved":true,"resolved_by":"coderabbitai"}]'; exit 0;; esac  # what gh prints after --jq
+[ "$FAKE_GH_FAIL" = comments ] && { echo '[]'; exit 1; }
+printf '%s' "$FAKE_COMMENTS"
+`);
+  chmodSync(gh, 0o755);
+  return spawnSync("bash", [gate, "o/r", "1"], { encoding: "utf8", env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, ...env } });
+};
+
+test("gate: a failed comments fetch exits 1 even if gh printed '[]'", () => {
+  assert.equal(runGate({ FAKE_GH_FAIL: "comments", FAKE_COMMENTS: "[]" }).status, 1);
+});
+
+test("gate: a failed threads fetch exits 1", () => {
+  assert.equal(runGate({ FAKE_GH_FAIL: "threads", FAKE_COMMENTS: JSON.stringify([confirmed(1)]) }).status, 1);
+});
+
+test("gate: thread state from GraphQL clears a confirmed Major", () => {
+  assert.equal(runGate({ FAKE_COMMENTS: JSON.stringify([confirmed(1)]) }).status, 0);
+  assert.equal(runGate({ FAKE_COMMENTS: JSON.stringify([finding(1)]) }).status, 2);
 });
