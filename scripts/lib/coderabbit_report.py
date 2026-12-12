@@ -1,4 +1,8 @@
-"""Summarise CodeRabbit's inline findings for scripts/coderabbit.sh (reads gh api JSON on stdin)."""
+"""Summarise CodeRabbit's inline findings for scripts/coderabbit.sh.
+
+stdin: the PR's review comments (gh api JSON). argv[2], optional: a JSON file of review threads,
+[{"comment_id": <first comment's id>, "resolved": bool, "resolved_by": login or null}].
+Anything it cannot read fails closed (exit 1), never clean."""
 import json
 import re
 import sys
@@ -6,8 +10,20 @@ import sys
 mode = sys.argv[1] if len(sys.argv) > 1 else ""
 raw = sys.stdin.read().strip()
 if not raw:
-    print("no review comments (or the GitHub API failed)")
-    sys.exit(0)
+    # A PR with no comments still returns "[]"; empty means the fetch failed. Never report that as clean.
+    print("empty GitHub response; cannot tell whether findings are open", file=sys.stderr)
+    sys.exit(1)
+
+THREAD_RESOLVED_BY_BOT = set()
+if len(sys.argv) > 2:
+    try:
+        with open(sys.argv[2]) as f:
+            threads = json.load(f)
+    except (OSError, ValueError) as e:
+        print(f"could not read review threads: {e}", file=sys.stderr)
+        sys.exit(1)
+    THREAD_RESOLVED_BY_BOT = {t["comment_id"] for t in threads
+                              if t.get("resolved") and "coderabbit" in (t.get("resolved_by") or "").lower()}
 
 # `gh api --paginate` concatenates one JSON array per page: "[...][...]".
 dec, comments, i = json.JSONDecoder(), [], 0
@@ -39,7 +55,9 @@ for c in comments:
     body = c.get("body", "")
     m = re.search(r"(Critical|Major|Minor|Trivial)", body[:400])
     sev = m.group(1) if m else "?"
-    addressed = bool(re.search(r"Addressed in commit", body)) or c.get("id") in RESOLVED_BY_BOT
+    # "Confirmed as addressed by @user" records the author's claim; it counts only if CodeRabbit then resolved the thread.
+    confirmed = bool(re.search(r"Confirmed as addressed", body)) and c.get("id") in THREAD_RESOLVED_BY_BOT
+    addressed = bool(re.search(r"Addressed in commit", body)) or c.get("id") in RESOLVED_BY_BOT or confirmed
     text = re.sub(r"<details>.*?</details>", "", body, flags=re.S)
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     lines = [l.strip() for l in text.splitlines() if l.strip() and not l.strip().startswith(("_", "<"))]
