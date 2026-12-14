@@ -9,11 +9,23 @@
 #
 # A finding CodeRabbit marks "Addressed in commit ..." is shown as ADDRESSED and does not fail the
 # gate, and neither does one where CodeRabbit ITSELF replied in the thread with "Review thread resolved"
-# (it posts that only after re-checking the code). A reviewer's own "verified" reply does not clear it.
+# (it posts that only after re-checking the code), nor one marked "Confirmed as addressed by @user" whose review
+# thread CodeRabbit itself resolved. A reviewer's own "verified" reply does not clear it. Any API failure exits 1.
 # For a Critical/Major, check the fix rather than trusting the marker.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=${1:-}; PR=${2:-}; MODE=${3:-}
 [ -n "$REPO" ] && [ -n "$PR" ] || { echo "usage: $0 owner/repo pr-number [--all]" >&2; exit 1; }
-gh api "repos/$REPO/pulls/$PR/comments?per_page=100" --paginate 2>/dev/null | python3 "$HERE/lib/coderabbit_report.py" "$MODE"
-exit "${PIPESTATUS[1]}"
+# Fail closed: a 503 or a partial page makes gh exit non-zero, and that must never read as "0 unaddressed".
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+gh api "repos/$REPO/pulls/$PR/comments?per_page=100" --paginate > "$TMP/comments.json" 2> "$TMP/err" \
+  || { echo "GitHub API failed reading review comments: $(head -c 300 "$TMP/err")" >&2; exit 1; }
+# Thread state, for CodeRabbit's "Confirmed as addressed by @user" marker: it counts only on a thread CodeRabbit resolved.
+# ponytail: first 100 threads only; paginate if a PR ever has more.
+gh api graphql -F owner="${REPO%%/*}" -F name="${REPO#*/}" -F pr="$PR" -f query='
+  query($owner:String!,$name:String!,$pr:Int!){repository(owner:$owner,name:$name){pullRequest(number:$pr){
+    reviewThreads(first:100){nodes{isResolved resolvedBy{login} comments(first:1){nodes{databaseId}}}}}}}' \
+  --jq '[.data.repository.pullRequest.reviewThreads.nodes[] | {comment_id: .comments.nodes[0].databaseId,
+         resolved: .isResolved, resolved_by: .resolvedBy.login}]' > "$TMP/threads.json" 2> "$TMP/err" \
+  || { echo "GitHub API failed reading review threads: $(head -c 300 "$TMP/err")" >&2; exit 1; }
+python3 "$HERE/lib/coderabbit_report.py" "$MODE" "$TMP/threads.json" < "$TMP/comments.json"
