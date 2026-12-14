@@ -99,3 +99,14 @@ test("gate: thread state from GraphQL clears a confirmed Major", () => {
   assert.equal(runGate({ FAKE_COMMENTS: JSON.stringify([confirmed(1)]) }).status, 0);
   assert.equal(runGate({ FAKE_COMMENTS: JSON.stringify([finding(1)]) }).status, 2);
 });
+
+test("a human whose login contains 'coderabbit' cannot clear a Major", () => {
+  assert.equal(run([confirmed(1)], [{ comment_id: 1, resolved: true, resolved_by: "coderabbit-reviewer" }]).status, 2);
+  const impostor = { id: 2, in_reply_to_id: 1, user: { login: "coderabbit-reviewer" }, body: "Review thread resolved." };
+  assert.equal(run([finding(1), impostor]).status, 2);
+});
+
+test("both CodeRabbit logins count as the bot", () => {
+  assert.equal(run([confirmed(1)], [{ comment_id: 1, resolved: true, resolved_by: "coderabbitai" }]).status, 0);
+  assert.equal(run([confirmed(1)], [{ comment_id: 1, resolved: true, resolved_by: "coderabbitai[bot]" }]).status, 0);
+});

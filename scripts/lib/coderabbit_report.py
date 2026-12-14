@@ -14,6 +14,10 @@ if not raw:
     print("empty GitHub response; cannot tell whether findings are open", file=sys.stderr)
     sys.exit(1)
 
+# Exact logins only: a substring test would let a human account named e.g. "coderabbit-reviewer" clear a finding.
+BOTS = {"coderabbitai", "coderabbitai[bot]"}
+is_bot = lambda login: (login or "").lower() in BOTS
+
 THREAD_RESOLVED_BY_BOT = set()
 if len(sys.argv) > 2:
     try:
@@ -23,7 +27,7 @@ if len(sys.argv) > 2:
         print(f"could not read review threads: {e}", file=sys.stderr)
         sys.exit(1)
     THREAD_RESOLVED_BY_BOT = {t["comment_id"] for t in threads
-                              if t.get("resolved") and "coderabbit" in (t.get("resolved_by") or "").lower()}
+                              if t.get("resolved") and is_bot(t.get("resolved_by"))}
 
 # `gh api --paginate` concatenates one JSON array per page: "[...][...]".
 dec, comments, i = json.JSONDecoder(), [], 0
@@ -43,14 +47,14 @@ while i < len(raw):
 # reviewer's own claim ("I verified it") does not clear a Critical/Major by itself.
 RESOLVED_BY_BOT = set()
 for c in comments:
-    if "coderabbit" in c.get("user", {}).get("login", "").lower() and c.get("in_reply_to_id") \
+    if is_bot(c.get("user", {}).get("login")) and c.get("in_reply_to_id") \
             and re.search(r"Review thread resolved", c.get("body", "")):
         RESOLVED_BY_BOT.add(c["in_reply_to_id"])
 
 ORDER = {"Critical": 0, "Major": 1, "Minor": 2, "Trivial": 3, "?": 4}
 rows = []
 for c in comments:
-    if "coderabbit" not in c.get("user", {}).get("login", "").lower() or c.get("in_reply_to_id"):
+    if not is_bot(c.get("user", {}).get("login")) or c.get("in_reply_to_id"):
         continue  # only the top-level findings; CodeRabbit's replies are read above
     body = c.get("body", "")
     m = re.search(r"(Critical|Major|Minor|Trivial)", body[:400])
