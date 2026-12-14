@@ -62,15 +62,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/sites"
-          for repo in NFL_Predictor NBA_Predictor PL_Predictor CFB_Predictor F1_Predictor; do
+          for repo in NFL_Predictor NBA_Predictor PL_Predictor CFB_Predictor F1_Predictor CBB_Predictor; do
             echo "cloning $repo"
             git clone --quiet --depth 1 --branch main \
-              "https://github.com/Kevocado/$repo.git" "$RUNNER_TEMP/sites/$repo"
+              "https://github.com/kevinsigey/$repo.git" "$RUNNER_TEMP/sites/$repo"
           done
           # A clone that failed must not read as "this sport has no markets".
           # `set -e` catches a failed clone, but the loop's own exit status is
           # the LAST command's, so an earlier failure would be invisible.
-          for repo in NFL_Predictor NBA_Predictor PL_Predictor CFB_Predictor F1_Predictor; do
+          for repo in NFL_Predictor NBA_Predictor PL_Predictor CFB_Predictor F1_Predictor CBB_Predictor; do
             if [ ! -d "$RUNNER_TEMP/sites/$repo" ]; then
               echo "::error::could not check out $repo; the ledger would skip it silently"
               exit 1

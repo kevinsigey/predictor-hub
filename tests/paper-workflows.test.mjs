@@ -44,6 +44,7 @@ const EXPECTED_SITES = {
   pl: "PL_Predictor",
   cfb: "CFB_Predictor",
   f1: "F1_Predictor",
+  cbb: "CBB_Predictor",
 };
 
 test("the workflows clone every sport the ledger can read, including F1 and CFB", () => {
