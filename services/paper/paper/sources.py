@@ -48,12 +48,13 @@ GAME_LEVEL_STATS = frozenset({"moneyline", "winner", "total", "btts", "spread"})
 # driver contracts).
 SITE_FOR_SPORT = {"nfl": "NFL_Predictor", "nba": "NBA_Predictor",
                   "pl": "PL_Predictor", "cfb": "CFB_Predictor",
-                  "f1": "F1_Predictor"}
+                  "f1": "F1_Predictor", "cbb": "CBB_Predictor"}
 
 _SPORT_FOR_SERIES_PREFIX = {
     "KXNFL": "nfl",
     "KXNBA": "nba",
     "KXNCAAF": "cfb",
+    "KXNCAAMB": "cbb",  # men's college basketball game/spread/total; KXMARMAD* futures match nothing here
     "KXEPL": "pl",
     "KXF1": "f1",
 }
@@ -371,6 +372,11 @@ def game_starts(snapshot: dict | None, sport: str) -> dict[str, datetime]:
             start = site_start(detail.get("commence_time")) if isinstance(detail, dict) else None
             if start is not None:
                 out[str(event_id)] = start
+    elif sport == "cbb":
+        for game in snapshot.get("games") or []:
+            start = site_start(game.get("tip_off")) if isinstance(game, dict) else None
+            if start is not None and game.get("game_id"):
+                out[str(game["game_id"])] = start
     elif sport == "nba":
         for game in snapshot.get("schedule") or []:
             start = site_start(game.get("tip_off")) if isinstance(game, dict) else None
@@ -600,6 +606,8 @@ def snapshot_games(snapshot: dict | None, sport: str) -> dict[str, dict]:
     games: dict[str, dict] = {}
     if sport == "cfb":
         return cfb_games(snapshot)
+    if sport == "cbb":
+        return cbb_games(snapshot)
     if sport == "nfl":
         generated_at = snapshot.get("generated_at")
         for week in (snapshot.get("weeks") or {}).values():
@@ -1381,6 +1389,47 @@ def snapshot_positions(snapshot: dict | None) -> dict[str, str]:
         return {}
     return {p["name"]: p.get("position")
             for p in block if isinstance(p, dict) and p.get("name")}
+
+
+def cbb_games(snapshot: dict | None) -> dict[str, dict]:
+    """CBB games from CBB_Predictor's snapshot (`data/site/cbb.json`), keyed by game_id.
+
+    The snapshot lists only unplayed games (today's and the next game date's) and already carries the Kalshi codes,
+    split from the game's matched moneyline event, and ESPN's tip-off as an aware UTC time. A game missing either
+    is left out: without codes it cannot join, and without a true start no price can be shown to be pre-game.
+    """
+    if not snapshot:
+        return {}
+    model = snapshot.get("model") or {}
+    games: dict[str, dict] = {}
+    for game in snapshot.get("games") or []:
+        if not isinstance(game, dict) or not game.get("game_id"):
+            continue
+        start = site_start(game.get("tip_off"))
+        if start is None or not game.get("home_kalshi") or not game.get("away_kalshi"):
+            continue
+        p = game.get("home_win_prob")
+        games[str(game["game_id"])] = {
+            "game_id": str(game["game_id"]),
+            "sport": "cbb",
+            "generated_at": snapshot.get("generated_at"),
+            "model_fingerprint": model.get("name"),
+            "date": str(game.get("date") or "")[:10],
+            "start": start,
+            "home": game["home_kalshi"],
+            "away": game["away_kalshi"],
+            "home_name": game.get("home"),
+            "away_name": game.get("away"),
+            "home_kalshi_name": None,
+            "away_kalshi_name": None,
+            "total_mu": game.get("pred_total"),
+            "total_sigma": model.get("total_sigma"),
+            "margin_mu": game.get("pred_margin"),
+            "margin_sigma": model.get("sigma"),
+            "probs": {"home_win": p, "away_win": None if p is None else 1.0 - p,
+                      "over": None, "under": None, "home_cover": None, "away_cover": None},
+        }
+    return games
 
 
 def join_games(parts: dict, games: dict[str, dict]) -> dict | None:

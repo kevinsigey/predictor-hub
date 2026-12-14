@@ -219,6 +219,24 @@
       "sport": "f1",
       "market": "championship",
       "note": "Kalshi KXF1 (\"Will <driver> win the F1 Drivers Championship?\"), a season-long contract rather than a race. model_p = that driver's win_prob from the snapshot's championship block."
+    },
+    {
+      "segment": "cbb:moneyline",
+      "sport": "cbb",
+      "market": "moneyline",
+      "note": "Men's college basketball moneyline. Kalshi prices from KXNCAAMBGAME; model_p = home_win_prob (away: 1 - home_win_prob) from CBB_Predictor's data/site/cbb.json."
+    },
+    {
+      "segment": "cbb:total",
+      "sport": "cbb",
+      "market": "total",
+      "note": "CBB total points. Kalshi prices from KXNCAAMBTOTAL; model_p = P(over N.5 points) from pred_total and model.total_sigma, at each rung's own line."
+    },
+    {
+      "segment": "cbb:spread",
+      "sport": "cbb",
+      "market": "spread",
+      "note": "CBB spread. Kalshi prices from KXNCAAMBSPREAD, a MARGIN market ('<Team> wins by over N.5 points'); model_p = P(that team's margin > N.5) from pred_margin and model.sigma, at each rung's own line."
     }
   ]
 }

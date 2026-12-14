@@ -1202,7 +1202,7 @@ def site_starts(root) -> dict | None:
     if not root:
         return None
     out: dict = {}
-    for sport in ("nfl", "nba", "cfb", "pl"):
+    for sport in ("nfl", "nba", "cfb", "pl", "cbb"):
         snap = sources.read_snapshot(Path(root) / sources.SITE_FOR_SPORT[sport] / "data" / "public_snapshot.json")
         for game_id, start in sources.game_starts(snap, sport).items():
             out[(sport, game_id)] = start
