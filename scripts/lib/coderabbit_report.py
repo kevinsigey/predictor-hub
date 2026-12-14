@@ -1,7 +1,8 @@
 """Summarise CodeRabbit's inline findings for scripts/coderabbit.sh.
 
 stdin: the PR's review comments (gh api JSON). argv[2], optional: a JSON file of review threads,
-[{"comment_id": <first comment's id>, "resolved": bool, "resolved_by": login or null}].
+[{"comment_id": <first comment's id>, "resolved": bool, "resolved_by": login or null}]. argv[3], optional: the
+PR-level (issue) comments; a CodeRabbit review/rate-limit notice there means it did not review, so exit 1.
 Anything it cannot read fails closed (exit 1), never clean."""
 import json
 import re
@@ -29,18 +30,41 @@ if len(sys.argv) > 2:
     THREAD_RESOLVED_BY_BOT = {t["comment_id"] for t in threads
                               if t.get("resolved") and is_bot(t.get("resolved_by"))}
 
-# `gh api --paginate` concatenates one JSON array per page: "[...][...]".
-dec, comments, i = json.JSONDecoder(), [], 0
-while i < len(raw):
+def pages(raw):
+    """`gh api --paginate` concatenates one JSON array per page: "[...][...]"."""
+    dec, out, i = json.JSONDecoder(), [], 0
+    while i < len(raw):
+        try:
+            obj, end = dec.raw_decode(raw, i)
+        except ValueError:
+            print("could not parse the GitHub response", file=sys.stderr)
+            sys.exit(1)
+        out += obj if isinstance(obj, list) else [obj]
+        i = end
+        while i < len(raw) and raw[i].isspace():
+            i += 1
+    return out
+
+
+comments = pages(raw)
+
+# A refused review posts only a notice and no findings: that is "not reviewed", never clean. CodeRabbit rewrites
+# its PR-level comment when a later review goes through, so only a notice still standing fails.
+if len(sys.argv) > 3:
     try:
-        obj, end = dec.raw_decode(raw, i)
-    except ValueError:
-        print("could not parse the GitHub response", file=sys.stderr)
+        with open(sys.argv[3]) as f:
+            pr_raw = f.read().strip()
+    except OSError as e:
+        print(f"could not read PR comments: {e}", file=sys.stderr)
         sys.exit(1)
-    comments += obj if isinstance(obj, list) else [obj]
-    i = end
-    while i < len(raw) and raw[i].isspace():
-        i += 1
+    if not pr_raw:
+        print("empty PR-comments response; cannot tell whether CodeRabbit reviewed", file=sys.stderr)
+        sys.exit(1)
+    for c in pages(pr_raw):
+        if is_bot(c.get("user", {}).get("login")) and re.search(r"Review limit reached|Rate limit exceeded", c.get("body", ""), re.I):
+            print(f"CodeRabbit did not review this PR (limit notice: {c.get('html_url', '?')}). Re-trigger after the limit resets.",
+                  file=sys.stderr)
+            sys.exit(1)
 
 # A finding counts as addressed when the author said so ("Addressed in commit") OR CodeRabbit itself re-checked the code
 # in a reply on that thread and resolved it. CodeRabbit posts "Review thread resolved" only when it has done that, so a

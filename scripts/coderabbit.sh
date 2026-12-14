@@ -4,7 +4,8 @@
 #   scripts/coderabbit.sh Kevocado/NBA_Predictor 18        # Critical/Major that are still open
 #   scripts/coderabbit.sh Kevocado/NBA_Predictor 18 --all  # everything, including Minor and addressed
 #
-# Exit status: 0 = no unaddressed Critical/Major finding, 2 = at least one, 1 = usage/API error.
+# Exit status: 0 = no unaddressed Critical/Major finding, 2 = at least one, 1 = usage/API error or CodeRabbit
+# refused the review (review/rate limit notice), so nothing was reviewed.
 # Chainable:  scripts/coderabbit.sh R N && gh pr merge N -R R --merge --match-head-commit SHA
 #
 # A finding CodeRabbit marks "Addressed in commit ..." is shown as ADDRESSED and does not fail the
@@ -28,4 +29,7 @@ gh api graphql -F owner="${REPO%%/*}" -F name="${REPO#*/}" -F pr="$PR" -f query=
   --jq '[.data.repository.pullRequest.reviewThreads.nodes[] | {comment_id: .comments.nodes[0].databaseId,
          resolved: .isResolved, resolved_by: .resolvedBy.login}]' > "$TMP/threads.json" 2> "$TMP/err" \
   || { echo "GitHub API failed reading review threads: $(head -c 300 "$TMP/err")" >&2; exit 1; }
-python3 "$HERE/lib/coderabbit_report.py" "$MODE" "$TMP/threads.json" < "$TMP/comments.json"
+# The PR-level comments carry CodeRabbit's review/rate-limit notice when it refused to review (read by the report).
+gh api "repos/$REPO/issues/$PR/comments?per_page=100" --paginate > "$TMP/pr_comments.json" 2> "$TMP/err" \
+  || { echo "GitHub API failed reading PR comments: $(head -c 300 "$TMP/err")" >&2; exit 1; }
+python3 "$HERE/lib/coderabbit_report.py" "$MODE" "$TMP/threads.json" "$TMP/pr_comments.json" < "$TMP/comments.json"
