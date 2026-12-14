@@ -2,7 +2,8 @@
 
 stdin: the PR's review comments (gh api JSON). argv[2], optional: a JSON file of review threads,
 [{"comment_id": <first comment's id>, "resolved": bool, "resolved_by": login or null}]. argv[3], optional: the
-PR-level (issue) comments; a CodeRabbit review/rate-limit notice there means it did not review, so exit 1.
+PR-level (issue) comments and argv[4] the PR's reviews: a CodeRabbit review/rate-limit notice with no CodeRabbit
+review or summary after it means it did not review, so exit 1.
 Anything it cannot read fails closed (exit 1), never clean."""
 import json
 import re
@@ -48,23 +49,39 @@ def pages(raw):
 
 comments = pages(raw)
 
-# A refused review posts only a notice and no findings: that is "not reviewed", never clean. CodeRabbit rewrites
-# its PR-level comment when a later review goes through, so only a notice still standing fails.
-if len(sys.argv) > 3:
+# A refused review posts only a notice and no findings: that is "not reviewed", never clean. The notice is a
+# heading ("## Review limit reached"), so a summary that merely quotes the phrase does not count. CodeRabbit sometimes
+# leaves an old notice standing and reviews into other comments, so a notice counts only if no CodeRabbit review or
+# other CodeRabbit comment came after it.
+NOTICE = re.compile(r"^[>\s]*#+\s*(Review limit reached|Rate limit exceeded)", re.I | re.M)
+
+
+def read_pages(path, what):
     try:
-        with open(sys.argv[3]) as f:
-            pr_raw = f.read().strip()
+        with open(path) as f:
+            text = f.read().strip()
     except OSError as e:
-        print(f"could not read PR comments: {e}", file=sys.stderr)
+        print(f"could not read {what}: {e}", file=sys.stderr)
         sys.exit(1)
-    if not pr_raw:
-        print("empty PR-comments response; cannot tell whether CodeRabbit reviewed", file=sys.stderr)
+    if not text:
+        print(f"empty {what} response; cannot tell whether CodeRabbit reviewed", file=sys.stderr)
         sys.exit(1)
-    for c in pages(pr_raw):
-        if is_bot(c.get("user", {}).get("login")) and re.search(r"Review limit reached|Rate limit exceeded", c.get("body", ""), re.I):
-            print(f"CodeRabbit did not review this PR (limit notice: {c.get('html_url', '?')}). Re-trigger after the limit resets.",
-                  file=sys.stderr)
-            sys.exit(1)
+    return pages(text)
+
+
+if len(sys.argv) > 3:
+    pr_comments = [c for c in read_pages(sys.argv[3], "PR comments") if is_bot(c.get("user", {}).get("login"))]
+    reviews = read_pages(sys.argv[4], "reviews") if len(sys.argv) > 4 else []
+    notices = [c for c in pr_comments if NOTICE.search(c.get("body", ""))]
+    later = [c.get("updated_at") or "" for c in pr_comments if not NOTICE.search(c.get("body", ""))] + \
+            [r.get("submitted_at") or "" for r in reviews if is_bot(r.get("user", {}).get("login"))]
+    newest = max(later, default="")
+    # ISO-8601 UTC strings from GitHub compare in time order.
+    standing = [c for c in notices if (c.get("updated_at") or "") >= newest]
+    if standing:
+        print(f"CodeRabbit did not review this PR (limit notice: {standing[0].get('html_url', '?')}). "
+              "Re-trigger after the limit resets.", file=sys.stderr)
+        sys.exit(1)
 
 # A finding counts as addressed when the author said so ("Addressed in commit") OR CodeRabbit itself re-checked the code
 # in a reply on that thread and resolved it. CodeRabbit posts "Review thread resolved" only when it has done that, so a

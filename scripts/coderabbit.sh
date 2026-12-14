@@ -32,4 +32,6 @@ gh api graphql -F owner="${REPO%%/*}" -F name="${REPO#*/}" -F pr="$PR" -f query=
 # The PR-level comments carry CodeRabbit's review/rate-limit notice when it refused to review (read by the report).
 gh api "repos/$REPO/issues/$PR/comments?per_page=100" --paginate > "$TMP/pr_comments.json" 2> "$TMP/err" \
   || { echo "GitHub API failed reading PR comments: $(head -c 300 "$TMP/err")" >&2; exit 1; }
-python3 "$HERE/lib/coderabbit_report.py" "$MODE" "$TMP/threads.json" "$TMP/pr_comments.json" < "$TMP/comments.json"
+gh api "repos/$REPO/pulls/$PR/reviews?per_page=100" --paginate > "$TMP/reviews.json" 2> "$TMP/err" \
+  || { echo "GitHub API failed reading reviews: $(head -c 300 "$TMP/err")" >&2; exit 1; }
+python3 "$HERE/lib/coderabbit_report.py" "$MODE" "$TMP/threads.json" "$TMP/pr_comments.json" "$TMP/reviews.json" < "$TMP/comments.json"
