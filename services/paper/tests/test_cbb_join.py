@@ -165,3 +165,23 @@ def test_other_march_madness_series_are_not_title_futures():
     row.update(series="KXMARMADROUND", stat="round", event_ticker="KXMARMADROUND-27S16")
     made, _ = build_title([row])
     assert made == []
+
+
+def with_bracket(snap: dict, first_tip="2027-03-16T22:40:00+00:00") -> dict:
+    snap["tournament"]["bracket"] = {"year": 2027, "first_tip": first_tip, "teams": [
+        {"team": "Illinois", "p_title": 0.38, "kalshi_title_ticker": "KXMARMAD-27-ILL"}]}
+    return snap
+
+
+def test_after_selection_sunday_the_real_bracket_prices_titles_until_the_first_tip():
+    snap = with_bracket(title_snapshot())
+    made, _ = build_title([title_row(snapshot_ts="2027-03-15T12:00:00+00:00")], snapshot=snap)
+    assert [r["kind"] for r in made] == ["candidate"] and made[0]["model_p"] == pytest.approx(0.38)
+    made, skipped = build_title([title_row(snapshot_ts="2027-03-16T22:40:00+00:00")], snapshot=snap)
+    assert made == [] and skipped.get("price_at_or_after_kickoff") == 1
+
+
+def test_a_bracket_without_a_first_tip_keeps_the_selection_sunday_cutoff():
+    snap = with_bracket(title_snapshot(), first_tip=None)
+    made, skipped = build_title([title_row(snapshot_ts="2027-03-15T12:00:00+00:00")], snapshot=snap)
+    assert made == [] and skipped.get("price_at_or_after_kickoff") == 1
