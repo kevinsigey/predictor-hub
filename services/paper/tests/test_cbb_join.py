@@ -85,9 +85,83 @@ def test_a_price_seen_before_the_model_ran_is_only_a_shadow():
     assert [r["kind"] for r in made] == ["shadow"]
 
 
-def test_bracket_futures_are_not_game_rows():
-    row = kalshi_row(series="KXMARMAD", stat="champion", line=None, event_ticker="KXMARMAD-27",
-                     ticker="KXMARMAD-27-ILL", title="Illinois", player=None, occurrence="2027-04-06T03:00:00+00:00",
-                     yes_ask=0.27, yes_bid=0.25)
-    made, _ = build([row])
+# --- title futures (KXMARMAD) ---------------------------------------------------
+
+FUTURE_BANDS = [[0.05, 0.1], [0.1, 0.2], [0.2, 0.3], [0.3, 0.4], [0.4, 0.5], [0.5, 0.6], [0.6, 0.7],
+                [0.7, 0.8], [0.8, 0.9], [0.9, 1.01]]
+CBB_FUT_CFG = config(segments=[{"segment": "cbb:champion", "sport": "cbb", "market": "champion"}],
+                     confidence_buckets_by_sport={"cbb:champion": FUTURE_BANDS})
+
+
+def title_snapshot(**over) -> dict:
+    snap = cbb_snapshot()
+    snap["tournament"] = {"as_of": snap["generated_at"], "selection_sunday": "2027-03-14", "teams": [
+        {"team": "Illinois", "p_title": 0.43, "kalshi_title": 0.26, "kalshi_title_ticker": "KXMARMAD-27-ILL"},
+        {"team": "Duke", "p_title": 0.08, "kalshi_title": None, "kalshi_title_ticker": None}]}
+    snap["tournament"].update(over)
+    return snap
+
+
+def title_row(ticker="KXMARMAD-27-ILL", snapshot_ts="2026-12-14T15:00:00+00:00", **over):
+    return kalshi_row(series="KXMARMAD", stat="champion", line=None, event_ticker="KXMARMAD-27", ticker=ticker,
+                      title="Will Illinois win the College Basketball National Championship?", player=None,
+                      occurrence="2027-04-13T14:00:00Z", snapshot_ts=snapshot_ts,
+                      **{"yes_ask": 0.27, "yes_bid": 0.25, "no_ask": 0.75, "no_bid": 0.73, **over})
+
+
+def build_title(rows, snapshot=None):
+    from paper import sources
+    from paper.log import candidate_rows
+    return candidate_rows(list(rows), {"cbb": sources.snapshot_games(snapshot or title_snapshot(), "cbb")}, CBB_FUT_CFG)
+
+
+def test_a_title_future_is_priced_from_p_title_by_its_exact_ticker():
+    made, _ = build_title([title_row()])
+    assert [r["kind"] for r in made] == ["candidate"]
+    assert made[0]["model_p"] == pytest.approx(0.43) and made[0]["game_id"] == "cbb:2027:title"
+    assert made[0]["market"] == "champion" and made[0]["side"] == "yes"
+
+
+def test_market_bands_apply_only_to_that_market():
+    from paper import segments
+    assert segments.buckets(CBB_FUT_CFG, "cbb", "champion")[0] == (0.05, 0.1)
+    assert segments.buckets(CBB_FUT_CFG, "cbb", "moneyline")[0] == (0.5, 0.6)
+    assert segments.buckets(CBB_FUT_CFG, "cbb")[0] == (0.5, 0.6)
+
+
+def test_the_live_config_allow_lists_title_futures_with_their_own_bands():
+    import json
+    from pathlib import Path
+    from paper import segments
+    live = json.loads((Path(__file__).resolve().parents[3] / "data/paper/segments.json").read_text())
+    assert segments.match(live, sport="cbb", market="champion") is not None
+    assert segments.buckets(live, "cbb", "champion") == segments.buckets(live, "f1")  # same long-shot bands as F1
+    assert segments.buckets(live, "cbb", "moneyline")[0] == (0.5, 0.6)
+
+
+def test_a_title_future_with_no_model_ticker_is_not_priced():
+    made, skipped = build_title([title_row(ticker="KXMARMAD-27-DUKE")])
+    assert made == [] and skipped.get("no_model_probability") == 1
+
+
+def test_title_prices_stop_at_selection_sunday():
+    # The December outlook is the model only until the field is set; once the tournament starts it does not
+    # know who has been knocked out, so no title price from Selection Sunday on is paired with it.
+    made, skipped = build_title([title_row(snapshot_ts="2027-03-14T12:00:00+00:00")])
+    assert made == [] and skipped.get("price_at_or_after_kickoff") == 1
+
+
+def test_no_tournament_block_means_no_title_game():
+    from paper import sources
+    snap = cbb_snapshot()
+    snap["tournament"] = None
+    assert "cbb:2027:title" not in sources.snapshot_games(snap, "cbb")
+    made, skipped = build_title([title_row()], snapshot=snap)
+    assert made == []
+
+
+def test_other_march_madness_series_are_not_title_futures():
+    row = title_row(ticker="KXMARMADROUND-27S16-ILL")
+    row.update(series="KXMARMADROUND", stat="round", event_ticker="KXMARMADROUND-27S16")
+    made, _ = build_title([row])
     assert made == []

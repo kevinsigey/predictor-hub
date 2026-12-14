@@ -529,6 +529,10 @@ def event_parts(event_ticker: str | None) -> dict | None:
         if series.startswith(prefix):
             sport = name
             break
+    if series == CBB_TITLE_SERIES:
+        # `KXMARMAD-27`: the season-long title future, no date or teams. Only this exact series: the other
+        # KXMARMAD* markets (rounds, seeds, ...) are questions the model does not price.
+        return {"sport": "cbb", "series": series, "gp": None, "season": rest, "date": None, "teams": None}
     if sport == "f1":
         return {"sport": sport, "series": series,
                 "gp": None if rest.isdigit() else rest,
@@ -1391,6 +1395,30 @@ def snapshot_positions(snapshot: dict | None) -> dict[str, str]:
             for p in block if isinstance(p, dict) and p.get("name")}
 
 
+CBB_TITLE_SERIES = "KXMARMAD"
+
+
+def cbb_title_game(snapshot: dict | None) -> dict | None:
+    """The national title future as one game: {ticker: p_title} from the snapshot's `tournament` block.
+
+    The block is the December-to-March outlook (simulated field, seeds and bracket). It knows nothing of results
+    once the tournament starts, so its cutoff (`start`) is Selection Sunday, 00:00 UTC: no price from then on is
+    paired with it. Teams without a `kalshi_title_ticker` are not priced.
+    """
+    block = (snapshot or {}).get("tournament")
+    if not isinstance(block, dict) or not block.get("selection_sunday"):
+        return None
+    start = site_start(f"{block['selection_sunday']}T00:00:00+00:00")
+    if start is None:
+        return None
+    probs = {t["kalshi_title_ticker"]: float(t["p_title"]) for t in block.get("teams") or []
+             if isinstance(t, dict) and t.get("kalshi_title_ticker") and isinstance(t.get("p_title"), (int, float))}
+    return {"game_id": f"cbb:{start.year}:title", "sport": "cbb", "season": start.year,
+            "generated_at": block.get("as_of") or snapshot.get("generated_at"),
+            "model_fingerprint": ((snapshot.get("model") or {}).get("name")), "date": None, "start": start,
+            "home": None, "away": None, "probs": probs}
+
+
 def cbb_games(snapshot: dict | None) -> dict[str, dict]:
     """CBB games from CBB_Predictor's snapshot (`data/site/cbb.json`), keyed by game_id.
 
@@ -1429,6 +1457,9 @@ def cbb_games(snapshot: dict | None) -> dict[str, dict]:
             "probs": {"home_win": p, "away_win": None if p is None else 1.0 - p,
                       "over": None, "under": None, "home_cover": None, "away_cover": None},
         }
+    title = cbb_title_game(snapshot)
+    if title is not None:
+        games[title["game_id"]] = title
     return games
 
 
