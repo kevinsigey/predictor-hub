@@ -310,6 +310,26 @@ def candidate_rows(rows: list[dict], games_by_sport: dict[str, dict], config: di
             if seen_at >= start:
                 skip("price_at_or_after_kickoff")
                 continue
+        elif sport == "cbb" and parts.get("series") == sources.CBB_TITLE_SERIES:
+            # "Will <team> win the College Basketball National Championship?" is the YES contract on that team,
+            # priced from its p_title, looked up by the exact ticker the CBB snapshot published for it.
+            side = "yes"
+            game = next((g for g in (games_by_sport.get(sport) or {}).values()
+                         if g.get("game_id") == f"cbb:20{parts.get('season')}:title"), None)
+            if game is None:
+                skip("no_matching_game")
+                continue
+            start = min(start, game["start"])
+            if seen_at >= start:
+                skip("price_at_or_after_kickoff")
+                continue
+            pick = row.get("ticker")
+            model_p = (game.get("probs") or {}).get(pick)
+            if not isinstance(model_p, (int, float)):
+                skip("no_model_probability")
+                continue
+            model_p = float(model_p)
+            model_basis = "CBB snapshot tournament.p_title (outlook simulation to Selection Sunday)"
         else:
             if market not in sources.GAME_LEVEL_STATS:
                 # Player props need a calibrated per-prop probability, which no site
@@ -474,7 +494,7 @@ def candidate_rows(rows: list[dict], games_by_sport: dict[str, dict], config: di
             skip(yes_reason if yes_q is None else "below_edge_threshold")
             continue
 
-        bucket = bucket_label(p_side, segments_mod.buckets(config, sport))
+        bucket = bucket_label(p_side, segments_mod.buckets(config, sport, market))
         if bucket is None:
             skip("below_edge_threshold")
             continue

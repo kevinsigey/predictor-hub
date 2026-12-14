@@ -88,7 +88,7 @@ def max_spread_points(config: dict) -> float:
     return float(config.get("max_spread_points", 8.0))
 
 
-def buckets(config: dict, sport: str | None = None) -> list[tuple[float, float]]:
+def buckets(config: dict, sport: str | None = None, market: str | None = None) -> list[tuple[float, float]]:
     """The confidence bands a row's probability is measured against.
 
     A sport may have bands of its own, because a sport's probabilities have
@@ -98,9 +98,13 @@ def buckets(config: dict, sport: str | None = None) -> list[tuple[float, float]]
     bands of its own uses the config's, and the config falls back to the
     built-in ones, so nothing changes for a sport that has not asked for
     anything different.
+
+    A `"<sport>:<market>"` key beats the sport's own: CBB title futures are
+    long shots like F1's, while CBB games keep the two-sided 0.50+ bands.
     """
     per_sport = config.get("confidence_buckets_by_sport") or {}
-    raw = (per_sport.get(sport) if sport else None) or config.get("confidence_buckets")
+    raw = ((per_sport.get(f"{sport}:{market}") if sport and market else None)
+           or (per_sport.get(sport) if sport else None) or config.get("confidence_buckets"))
     if not isinstance(raw, list) or not raw:
         return list(DEFAULT_BUCKETS)
     return [(float(lo), float(hi)) for lo, hi in raw]
