@@ -35,3 +35,21 @@ def test_ticker_filter_and_results():
 def test_mid_needs_a_two_sided_book():
     b = PriceBook([snap("T", "2026-11-01T12:00:00+00:00", 0, .42, 1.0)])
     assert b.quote_at("T", ts("2026-11-01T12:00:00+00:00")).mid is None
+
+
+def test_load_adds_the_hub_quote_files_to_the_site_snapshots(tmp_path):
+    import gzip
+    import json
+    from paper import pricebook
+    lines = tmp_path / "sites" / "NBA_Predictor" / "data" / "lines"
+    lines.mkdir(parents=True)
+    with gzip.open(lines / "2026-12-15.jsonl.gz", "wt") as f:
+        f.write(json.dumps(snap("T", "2026-12-15T15:30:00+00:00", 0.40, 0.42, 0.60)) + "\n")
+    qdir = tmp_path / "quotes"
+    qdir.mkdir()
+    (qdir / "2026-12.jsonl").write_text(json.dumps(snap("T", "2026-12-15T23:00:00+00:00", 0.50, 0.52, 0.50)) + "\n")
+    book = pricebook.load(tmp_path / "sites", ["nba"], {"T"}, quotes_dir=qdir)
+    assert book.quote_at("T", ts("2026-12-15T23:10:00+00:00")).yes_ask == 0.52
+    assert book.quote_at("T", ts("2026-12-15T15:45:00+00:00")).yes_ask == 0.42
+    assert pricebook.load(tmp_path / "sites", ["nba"], {"T"}, quotes_dir=tmp_path / "none") \
+        .quote_at("T", ts("2026-12-15T23:10:00+00:00")) is None

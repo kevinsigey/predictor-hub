@@ -73,7 +73,7 @@ class PriceBook:
         return dict(self._results)
 
 
-def _stream(paths) -> Iterable[dict]:
+def stream(paths) -> Iterable[dict]:
     """Rows from gzipped JSONL files one at a time (the NBA files are ~39 MB gz)."""
     for path in paths:
         path = Path(path)
@@ -88,6 +88,11 @@ def _stream(paths) -> Iterable[dict]:
                     yield row
 
 
-def load(sites_root: Path, sports: list[str], tickers: set[str]) -> PriceBook:
+QUOTES_DIR = Path("data/paper/quotes")
+
+
+def load(sites_root: Path, sports: list[str], tickers: set[str], *, quotes_dir: Path = QUOTES_DIR) -> PriceBook:
+    """The site snapshots (twice a day) plus the hub's own 15-minute pre-start quotes (closing.py)."""
     paths = [p for s in sports for p in sources.lines_files(Path(sites_root), s)]
-    return PriceBook(_stream(paths), tickers=tickers)
+    paths += sorted(Path(quotes_dir).glob("*.jsonl"))
+    return PriceBook(stream(paths), tickers=tickers)

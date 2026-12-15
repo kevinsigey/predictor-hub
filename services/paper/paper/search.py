@@ -196,15 +196,12 @@ def _read_jsonl(path) -> list[dict]:
 
 def _inputs(sites_root, ledger_path):
     from . import pricebook
-    from .timed import group_candidates
+    from .timed import group_candidates, settled_results
     ledger = _read_jsonl(ledger_path)
     groups = group_candidates(ledger)
     tickers = {t for tk in groups.values() for t in tk}
     book = pricebook.load(sites_root, list(SPORTS), tickers)
-    results = {r["ticker"]: r["source_result"] for r in ledger
-               if r.get("record") == "settle" and r.get("source_result") in ("yes", "no") and r.get("ticker")}
-    results.update(book.results())  # Kalshi's own settled result wins
-    return groups, book, results
+    return groups, book, settled_results(ledger, book)
 
 
 def _game_starts(groups) -> dict[tuple[str, str], datetime]:

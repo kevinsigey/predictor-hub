@@ -72,6 +72,21 @@ def group_candidates(ledger_rows: list[dict]) -> dict[tuple[str, str, str], dict
     return out
 
 
+def settled_results(ledger_rows: list[dict], book: PriceBook) -> dict[str, str]:
+    """Ticker -> "yes"/"no": the ledger's settle rows, overridden by Kalshi's own settled result."""
+    out = {r["ticker"]: r["source_result"] for r in ledger_rows
+           if r.get("record") == "settle" and r.get("source_result") in ("yes", "no") and r.get("ticker")}
+    out.update(book.results())
+    return out
+
+
+def inputs(ledger_rows: list[dict], quote_rows) -> tuple[dict, PriceBook, dict[str, str]]:
+    """(groups, book, results) for `replay`, from raw ledger records and snapshot-shaped quote rows."""
+    groups = group_candidates(ledger_rows)
+    book = PriceBook(quote_rows, tickers={t for tk in groups.values() for t in tk})
+    return groups, book, settled_results(ledger_rows, book)
+
+
 def _pick(rows: list[dict], decided: datetime) -> tuple[dict | None, str | None]:
     logged = [r for r in rows if r["_logged"] <= decided]
     if not logged:
