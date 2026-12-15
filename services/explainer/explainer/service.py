@@ -289,7 +289,9 @@ class Explainer:
                 if not problems:
                     return _clean(out, facts), "llm", model
                 reason = ""  # the model answered but not honestly enough: don't pay again
-                logger.info("model %s output rejected: %s", model, "; ".join(problems)[:300])
+                self.failures["rejected"] += 1
+                # WARNING, not INFO: nothing configures logging, so INFO is dropped.
+                logger.warning("model %s output rejected for %s: %s", model, sport, "; ".join(problems)[:300])
         try:
             body = {**explain_from_template(facts.model_dump()), "factors": []}
         except Exception:

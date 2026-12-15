@@ -317,3 +317,16 @@ async def test_the_band_is_the_same_whether_the_model_answered_or_not(tmp_path, 
     assert from_model["band"] == from_template["band"] == "strong", (
         f"model said {from_model['band']!r}, template said {from_template['band']!r}"
     )
+
+
+async def test_a_rejected_answer_is_counted_and_logged_as_a_warning(tmp_path, no_news, caplog):
+    """A rejection is otherwise invisible: the service configures no logging, so
+    an INFO line is dropped, and /status counted only transport failures. On
+    2026-12-15 one CFB game stayed a template with no trace of why."""
+    no_news.get(FACTS_URL).mock(return_value=httpx.Response(200, json=facts(pick_timing="rebuilt")))
+    no_news.post(OPENROUTER_URL).mock(return_value=reply(good()))
+    ex = make(tmp_path)
+    with caplog.at_level("WARNING", logger="explainer.service"):
+        assert (await ex.explain("nfl", "g1"))["source"] == "template"
+    assert ex.failures["rejected"] == 2  # primary and fallback
+    assert any("output rejected" in r.getMessage() for r in caplog.records if r.levelname == "WARNING")
