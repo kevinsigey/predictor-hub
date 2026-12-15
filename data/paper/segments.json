@@ -243,7 +243,7 @@
       "segment": "cbb:champion",
       "sport": "cbb",
       "market": "champion",
-      "note": "Kalshi KXMARMAD ('Will <team> win the College Basketball National Championship?'), a season-long future. model_p = that team's p_title from CBB_Predictor's tournament block (outlook simulation), joined on its kalshi_title_ticker. Cutoff is Selection Sunday 00:00 UTC: the outlook does not know results once the tournament starts. Uses the F1-style long-shot bands via confidence_buckets_by_sport['cbb:champion']."
+      "note": "Kalshi KXMARMAD ('Will <team> win the College Basketball National Championship?'), a season-long future. model_p = that team's p_title from CBB_Predictor's tournament block (outlook simulation), joined on its kalshi_title_ticker. Cutoff is Selection Sunday 00:00 UTC for the outlook; once the snapshot carries the announced bracket (tournament.bracket with first_tip), that bracket's p_title is used up to the first tournament tip. Uses the F1-style long-shot bands via confidence_buckets_by_sport['cbb:champion']."
     }
   ]
 }

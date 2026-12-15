@@ -1401,17 +1401,24 @@ CBB_TITLE_SERIES = "KXMARMAD"
 def cbb_title_game(snapshot: dict | None) -> dict | None:
     """The national title future as one game: {ticker: p_title} from the snapshot's `tournament` block.
 
-    The block is the December-to-March outlook (simulated field, seeds and bracket). It knows nothing of results
-    once the tournament starts, so its cutoff (`start`) is Selection Sunday, 00:00 UTC: no price from then on is
-    paired with it. Teams without a `kalshi_title_ticker` are not priced.
+    Before Selection Sunday this is the outlook (simulated field, seeds and bracket), cut off at Selection Sunday
+    00:00 UTC. Once the snapshot carries the announced bracket (`tournament.bracket`, with `first_tip`), its p_title
+    is used instead, cut off at the first tournament tip: in-tournament prices are never paired with a pre-game
+    model. Teams without a `kalshi_title_ticker` are not priced.
     """
     block = (snapshot or {}).get("tournament")
     if not isinstance(block, dict) or not block.get("selection_sunday"):
         return None
     start = site_start(f"{block['selection_sunday']}T00:00:00+00:00")
+    teams = block.get("teams") or []
+    # From Selection Sunday the snapshot carries the real bracket; its p_title prices titles up to the first tip.
+    bracket = block.get("bracket")
+    tip = site_start(bracket.get("first_tip")) if isinstance(bracket, dict) else None
+    if tip is not None and bracket.get("teams"):
+        start, teams = tip, bracket["teams"]
     if start is None:
         return None
-    probs = {t["kalshi_title_ticker"]: float(t["p_title"]) for t in block.get("teams") or []
+    probs = {t["kalshi_title_ticker"]: float(t["p_title"]) for t in teams
              if isinstance(t, dict) and t.get("kalshi_title_ticker") and isinstance(t.get("p_title"), (int, float))}
     return {"game_id": f"cbb:{start.year}:title", "sport": "cbb", "season": start.year,
             "generated_at": block.get("as_of") or snapshot.get("generated_at"),
