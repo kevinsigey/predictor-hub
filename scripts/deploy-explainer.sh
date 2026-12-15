@@ -787,9 +787,15 @@ print(ids[0] if ids else "")')
   if [ -z "\$id" ]; then echo "\$1: no upcoming ids, or /facts unreachable at \$2"; continue; fi
   echo "\$1 \$id: \$(incurl "http://predictor-explainer:8090/explain/\$1/\$id" | head -c 160)"
 done
-echo "free models on OpenRouter matching the defaults:"
-curl -s --max-time 20 https://openrouter.ai/api/v1/models | python3 -c 'import json,sys
-[print("  "+m["id"]) for m in json.load(sys.stdin)["data"] if m["id"].endswith(":free") and ("deepseek-chat" in m["id"] or "llama-3.3-70b" in m["id"])]' || echo "  (could not reach openrouter.ai)"
+# The models the running service is configured with, checked against OpenRouter's list:
+# a withdrawn model degrades every summary to the template without an error.
+echo "configured models on OpenRouter:"
+MODELS_NOW=\$(docker exec "\$EXPLAINER_NAME" /app/.venv/bin/python -c "from explainer.config import Settings; s = Settings(); print(s.model, s.fallback_model)" 2>/dev/null || true)
+if [ -z "\$MODELS_NOW" ]; then echo "  (could not read the configured models from \$EXPLAINER_NAME)"
+else curl -s --max-time 20 https://openrouter.ai/api/v1/models | python3 -c 'import json,sys
+listed = {m["id"] for m in json.load(sys.stdin)["data"]}
+for model in sys.argv[1:]: print("  " + model + (": listed" if model in listed else ": NOT LISTED -- summaries fall back to the template"))' \$MODELS_NOW || echo "  (could not reach openrouter.ai)"
+fi
 echo
 echo "Next: point the sites at it and redeploy them —"
 echo "  Sports Caddy container:  EXPLAINER_UPSTREAM=predictor-explainer:8090"

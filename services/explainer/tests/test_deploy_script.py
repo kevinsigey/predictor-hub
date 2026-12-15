@@ -1677,3 +1677,27 @@ def test_no_test_in_this_file_can_reach_a_host_or_a_daemon(fake_host, remote_com
     assert not fake_host["ssh_log"].read_text().strip(), (
         f"running the remote block reached ssh: {fake_host['ssh_log'].read_text()}"
     )
+
+
+def _model_check_snippet(setup_body):
+    found = re.search(r"python3 -c '(import json,sys\nlisted = .*?)'", setup_body, re.S)
+    assert found, "the setup block no longer checks the configured models against OpenRouter"
+    return found.group(1)
+
+
+def test_the_free_model_check_names_the_configured_models_not_a_fixed_list(setup_body):
+    """It matched only `deepseek-chat` and `llama-3.3-70b`, the defaults withdrawn
+    long before 2026-12-15, so it printed nothing on every deploy -- including the
+    one where both configured models had been withdrawn too."""
+    code = code_of(setup_body)
+    assert "deepseek-chat" not in code and "llama-3.3-70b" not in code
+    assert "s.model" in code and "s.fallback_model" in code
+
+
+def test_the_free_model_check_says_which_configured_models_are_gone(setup_body):
+    import subprocess, sys
+    models = '{"data": [{"id": "a/live:free"}, {"id": "b/other:free"}]}'
+    out = subprocess.run([sys.executable, "-c", _model_check_snippet(setup_body), "a/live:free", "c/dead:free"],
+                         input=models, capture_output=True, text=True, check=True).stdout
+    assert "a/live:free: listed" in out
+    assert "c/dead:free: NOT LISTED" in out
