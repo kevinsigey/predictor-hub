@@ -3,7 +3,7 @@ name: Capture paper closing prices
 # Every 15 minutes, record Kalshi's current public price for each open paper row
 # kicking off in the next 45 minutes, so closing-line value is measured against a
 # real near-kickoff price, and the raw book of every open row starting in the next
-# 6h45m into data/paper/quotes/<YYYY-MM>.jsonl so the timed shadow rules have a
+# 7h45m into data/paper/quotes/<YYYY-MM>.jsonl so the timed shadow rules have a
 # price at their decision moment. PAPER ONLY: read-only unauthenticated GETs, no
 # orders, no credentials. The report (paper-settle.yml) merges both.
 #

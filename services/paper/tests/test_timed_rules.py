@@ -82,3 +82,12 @@ def test_report_main_judges_a_timed_rule_from_the_quote_files(tmp_path):
                         "--quotes-dir", str(qdir), "--out", str(out)]) == 0
     rule = json.loads(out.read_text())["shadow_rules"]["nba-spread-1h"]
     assert rule["n_trades"] == 1 and rule["n_settled"] == 0
+
+
+def test_follow_rule_trades_when_the_price_moved_toward_the_model():
+    groups, _, results = inputs()
+    early = {"ticker": "T", "snapshot_ts": "2026-12-19T16:50:00+00:00", "yes_bid": 0.44, "yes_ask": 0.46, "no_ask": 0.56}
+    late = {"ticker": "T", "snapshot_ts": "2026-12-19T22:50:00+00:00", "yes_bid": 0.50, "yes_ask": 0.52, "no_ask": 0.50}
+    [t] = rules.trades(spec(move="toward"), [], timed=(groups, PriceBook([early, late]), results))
+    assert t["side"] == "yes"
+    assert rules.trades(spec(move="toward"), [], timed=(groups, PriceBook([late]), results)) == []

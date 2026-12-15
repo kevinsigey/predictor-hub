@@ -167,3 +167,20 @@ def test_report_carries_new_clv_fields_per_sport_and_total():
         assert scope["share_clv_positive"] == 1.0
         assert scope["clv_ci95"] == [10.0, 10.0]
         assert scope["clv_bets_to_resolve"] == 0
+
+
+def test_quote_window_reaches_back_far_enough_for_the_follow_rules():
+    from paper import pricebook, timed
+    # a 1h decision with a move filter reads a quote at start - 1h - MOVE_LOOKBACK, at most MAX_AGE old
+    needed = max(timed.TIMING_OFFSET.values()) + pricebook.MAX_AGE
+    assert closing.QUOTE_WINDOW >= timed.TIMING_OFFSET["1h"] + timed.MOVE_LOOKBACK + pricebook.MAX_AGE
+    assert closing.QUOTE_WINDOW >= needed
+
+
+def test_quotes_are_only_collected_for_the_sports_timed_rules_use(tmp_path):
+    led, out, qdir = tmp_path / "l.jsonl", tmp_path / "closing.jsonl", tmp_path / "quotes"
+    write_ledger(led, [ledger_row(id="a", ticker=T, kickoff=KICK),
+                       ledger_row(id="b", ticker="PLX", kickoff="2026-10-18T19:00:00+00:00", sport="pl")])
+    get = lambda url: (200, batch_body(market(T), market("PLX")))
+    closing.run(str(led), str(out), get=get, now=NOW, sleep=lambda s: None, quotes_dir=str(qdir))
+    assert [json.loads(l)["ticker"] for l in (qdir / "2026-10.jsonl").read_text().splitlines()] == [T]

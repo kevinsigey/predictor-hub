@@ -8,7 +8,7 @@ WINDOW, and appends one observation per ticker per run to closing.jsonl. The
 report merges those with the site snapshots (see `stats.closing_prices`).
 
 The same run records the raw book (yes bid/ask, no ask) for every open row
-starting within QUOTE_WINDOW into data/paper/quotes/<YYYY-MM>.jsonl, so the
+starting within QUOTE_WINDOW (nba/nfl/cfb) into data/paper/quotes/<YYYY-MM>.jsonl, so the
 timed rules (decide 6h or 1h before the start) have a price at the decision
 moment; the site snapshots are only twice a day. Tickers are fetched BATCH at a
 time from the public /markets?tickers= endpoint.
@@ -29,8 +29,11 @@ from .ledger import STATUS_OPEN, Ledger, resolved
 
 API = "https://api.elections.kalshi.com/trade-api/v2/markets?tickers={tickers}&limit=1000"
 WINDOW = timedelta(minutes=45)
-#: 6h decisions need a quote at most pricebook.MAX_AGE (30 min) old; 15 min spare for a late cron.
-QUOTE_WINDOW = timedelta(hours=6, minutes=45)
+#: The furthest back a timed rule reads: a 1h decision's move filter looks 6h further back, and a quote
+#: may be 30 min old (pricebook.MAX_AGE) -> start - 7h30m; 15 min spare for a late cron.
+QUOTE_WINDOW = timedelta(hours=7, minutes=45)
+#: Quotes only for the sports timed.replay prices (closing observations stay all-sport).
+QUOTE_SPORTS = ("nba", "nfl", "cfb")
 BATCH = 40
 RETRIES = 4
 SOURCE = "kalshi-public"
@@ -165,7 +168,10 @@ def run(ledger_path: str, out_path: str, *, get, now: datetime | None = None,
         sleep=time.sleep, quotes_dir: str = QUOTES_DIR) -> int:
     """Returns the number of closing observations appended (quotes are extra)."""
     now = now or datetime.now(timezone.utc)
-    due = due_tickers(resolved(Ledger(ledger_path)), now, window=QUOTE_WINDOW)
+    rows = resolved(Ledger(ledger_path))
+    close_due = due_tickers(rows, now)
+    quote_due = due_tickers([r for r in rows if r.get("sport") in QUOTE_SPORTS], now, window=QUOTE_WINDOW)
+    due = {**quote_due, **close_due}
     if not due:
         print("nothing to do")
         return 0
@@ -177,9 +183,9 @@ def run(ledger_path: str, out_path: str, *, get, now: datetime | None = None,
     new, quotes = [], []
     for ticker in sorted(markets, key=lambda t: (due[t], t)):
         q = quote(markets[ticker], stamp)
-        if q is not None and (ticker, stamp) not in qseen:
+        if ticker in quote_due and q is not None and (ticker, stamp) not in qseen:
             quotes.append(q)
-        if due[ticker] > now + WINDOW or (ticker, stamp) in seen:
+        if ticker not in close_due or (ticker, stamp) in seen:
             continue
         p = prices(markets[ticker])
         if p is None:
