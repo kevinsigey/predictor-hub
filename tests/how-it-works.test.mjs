@@ -9,8 +9,12 @@ const tokens = read("../packages/predictor-ui/src/tokens.css");
 test("carries the hub nav with How it works as the current entry", () => {
   const nav = html.match(/<nav aria-label="Sports"[\s\S]*?<\/nav>/)[0];
   assert.deepEqual([...nav.matchAll(/>(\w+[\w ]*)<\/a>/g)].map((m) => m[1].trim()), [
-    "Home", "Premier League", "NFL", "College football", "NBA", "F1", "Paper Trading", "How it works",
+    "Home", "Premier League", "NFL", "College football", "NBA", "College basketball", "F1", "Paper Trading", "How it works",
   ]);
+  // Every hub page carries the same row, CBB included (scope doc, Sports_Predictor #86).
+  for (const page of ["../index.html", "../paper.html"]) {
+    assert.match(read(page), /<a href="https:\/\/sports\.40-160-91-131\.sslip\.io\/\?sport=cbb">College basketball<\/a>/);
+  }
   assert.match(nav, /<a href="\/how-it-works\.html" aria-current="page">How it works<\/a>/);
   for (const page of ["../index.html", "../paper.html"]) assert.match(read(page), /<a href="\/how-it-works\.html">How it works<\/a>/);
 });
