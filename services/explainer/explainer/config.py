@@ -79,12 +79,16 @@ class Settings(BaseSettings):
     # confirmed live, not assumed: /status on the VPS reports this model with
     # 38 requests used and every failure counter at zero.
     #
-    # "dots-3-note-preview" is a *note* model — a reasoning model — which is why
+    # 2026-12-15: dots-3-note-preview and laguna-s-2.1 were withdrawn (404 from
+    # the VPS), and every summary had been the template since. The VPS env file
+    # pinned EXPLAINER_MODEL, so removing that line is part of any default change.
+    #
+    # "dots-3-note-preview" was a *note* model — a reasoning model — which is why
     # `llm.complete` now asks for no thinking explicitly. Reasoning on spends
     # `max_tokens` before the first token of the answer, so it does not merely
     # cost quality at 700, it returns nothing. See the `cut_off` kind.
-    model: str = Field(default="dots-studio/dots-3-note-preview:free", validation_alias="EXPLAINER_MODEL")
-    fallback_model: str = Field(default="poolside/laguna-s-2.1:free",
+    model: str = Field(default="nvidia/nemotron-3.5-lightning:free", validation_alias="EXPLAINER_MODEL")
+    fallback_model: str = Field(default="google/gemma-4-31b-it:free",
                                 validation_alias="EXPLAINER_FALLBACK_MODEL")
     daily_cap: int = Field(default=900, validation_alias="EXPLAINER_DAILY_CAP")
     db_path: str = Field(default="/data/explainer.sqlite", validation_alias="EXPLAINER_DB_PATH")

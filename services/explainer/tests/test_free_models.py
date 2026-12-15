@@ -31,6 +31,9 @@ from explainer.config import Settings
 WITHDRAWN = {
     "deepseek/deepseek-chat-v3-0324:free",
     "meta-llama/llama-3.3-70b-instruct:free",
+    # 2026-12-15: both 404 from the VPS.
+    "dots-studio/dots-3-note-preview:free",
+    "poolside/laguna-s-2.1:free",
 }
 
 # Verified answering from the VPS, where the container has egress. Two of the
@@ -38,8 +41,11 @@ WITHDRAWN = {
 # than a removal: a model can 429 today and be fine tomorrow, so 429 is not
 # evidence of absence and is deliberately not recorded here.
 VERIFIED = {
-    "dots-studio/dots-3-note-preview:free",
-    "poolside/laguna-s-2.1:free",
+    # 2026-12-15, from the VPS with a real CBB prompt: answered, passed validate().
+    "nvidia/nemotron-3.5-lightning:free",
+    # 2026-12-15: listed and reached, but 429 (busy) on the probe -- NOT yet seen
+    # answering. Fallback only; re-probe it and move this note when it does.
+    "google/gemma-4-31b-it:free",
 }
 
 
