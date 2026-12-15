@@ -735,7 +735,33 @@
         });
       }
 
-      root.PaperLib = { forest: forest, model: model, heroLine: heroLine, needText: needText, statusLabel: statusLabel,
+      // The board from report.json, or (for a report written before the board existed)
+      // the same rows rebuilt from report.shadow_rules, so the page never claims "no
+      // strategies" while rules exist. Mirrors report.board() in services/paper.
+      var BOARD_ORDER = { eligible: 0, collecting: 1, killed: 2 };
+      function boardOf(report) {
+        if (report && report.board) return report.board;
+        var rules = (report && report.shadow_rules) || {};
+        var rows = Object.keys(rules).map(function (id) {
+          var r = rules[id] || {}, p = r.promotion || {}, q = num(r.one_sided_p);
+          return { id: id, title: String(r.description || id).split(". ")[0],
+            status: BOARD_ORDER[r.status] !== undefined ? r.status : "collecting",
+            settled: num(r.n_settled) || 0, target: num(p.min_n) || 150,
+            net_c: num(p.net_cents_per_contract), ci_c: pair(p.net_ci95),
+            p_edge: q === null ? null : Math.round((1 - q) * 10000) / 10000,
+            days_live: num(r.days_since_prereg) };
+        });
+        rows.sort(function (a, b) {
+          return (BOARD_ORDER[a.status] - BOARD_ORDER[b.status]) ||
+            ((b.p_edge === null ? -1 : b.p_edge) - (a.p_edge === null ? -1 : a.p_edge)) ||
+            (b.settled - a.settled) || (a.id < b.id ? -1 : 1);
+        });
+        var counts = { eligible: 0, collecting: 0, killed: 0 };
+        rows.forEach(function (r) { counts[r.status]++; });
+        return { rows: rows, counts: counts, search: {} };
+      }
+
+      root.PaperLib = { boardOf: boardOf, forest: forest, model: model, heroLine: heroLine, needText: needText, statusLabel: statusLabel,
         chip: chip, fmt: fmt, esc: esc, NAMES: NAMES, STATUS: STATUS,
         sideSplit: sideSplit, ruleCards: ruleCards, ruleChip: ruleChip };
     })(typeof window !== "undefined" ? window : this);
@@ -912,7 +938,7 @@
         });
 
         // ---- Strategy board (report.board) ----
-        var B = report.board || { rows: [], counts: {}, search: {} };
+        var B = L.boardOf(report);
         var cnt = B.counts || {};
         line.textContent = (cnt.eligible || 0) > 0
           ? (cnt.eligible + (cnt.eligible === 1 ? " strategy is" : " strategies are") + " ready for Kevin's review")

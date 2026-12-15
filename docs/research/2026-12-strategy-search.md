@@ -27,7 +27,7 @@ until the data improves.
 
 ## Tune window
 
-| Market | Rules with >= 60 tune bets | Best tune low95 (c) | Best tune mean (c) | Rules with tune mean > 0 |
+| Market | Rules with >= 60 tune bets | Best tune low95 (c) | Tune mean of that rule (c) | Rules with tune mean > 0 |
 |---|---|---|---|---|
 | nba moneyline | 39 | -13.7002 | -4.3472 | 0 |
 | nba spread | 64 | -6.7774 | -0.4969 | 6 |
