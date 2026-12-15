@@ -147,7 +147,7 @@ API's `/facts`, and the panel — before a single request is spent.
 |---|---|---|
 | `OPENROUTER_API_KEY` | unset | The only secret. Keep it in the env file on the VPS, never in a repo, a site build, a GitHub secret or a log. Unset means template only. |
 | `EXPLAINER_MODEL` | `nvidia/nemotron-3.5-lightning:free` | First model tried. See the free-model section below before trusting it. |
-| `EXPLAINER_FALLBACK_MODEL` | `poolside/laguna-s-2.1:free` | Tried once when the first fails or its answer is rejected. |
+| `EXPLAINER_FALLBACK_MODEL` | `google/gemma-4-31b-it:free` | Tried once when the first fails or its answer is rejected. |
 | `EXPLAINER_DAILY_CAP` | `900` | OpenRouter requests per UTC day, retries included (the account allows 1,000). Enforced by the ledger at spend time, so a refusal or a cache hit costs nothing. The old scheduler's 50-request headroom is gone with it: that headroom existed to stop pre-generation starving on-demand readers, and there is no pre-generation left to starve them. |
 | `EXPLAINER_ENABLED` | `true` | `false` serves templates only, so the first uncached read is free while you check a rollout. |
 | `EXPLAINER_DB_PATH` | `/data/explainer.sqlite` | Cache and daily ledger. Keep it on the volume. |
@@ -160,12 +160,12 @@ paying for the same explanation lives in the process.
 
 The defaults were `deepseek/deepseek-chat-v3-0324:free` and
 `meta-llama/llama-3.3-70b-instruct:free`. **Both have been withdrawn from
-OpenRouter's free tier.** The current pair, verified answering from the VPS:
+OpenRouter's free tier.** So were `dots-studio/dots-3-note-preview:free` and `poolside/laguna-s-2.1:free` (2026-12-15). The current primary was verified answering from the VPS that day; the fallback was reached but rate-limited (429), so it is not yet verified:
 
 | | |
 |---|---|
 | `EXPLAINER_MODEL` | `nvidia/nemotron-3.5-lightning:free` |
-| `EXPLAINER_FALLBACK_MODEL` | `poolside/laguna-s-2.1:free` |
+| `EXPLAINER_FALLBACK_MODEL` | `google/gemma-4-31b-it:free` |
 
 `qwen/qwen3.8-27b:free` and `google/gemma-4-26b-a4b-it:free` were tried at the
 same time and were returning **429** — rate-limited, not withdrawn. A 429 is not
