@@ -2,7 +2,7 @@
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-SPORTS = ("pl", "f1", "nfl", "cfb", "nba")
+SPORTS = ("pl", "f1", "nfl", "cfb", "nba", "cbb")
 
 #: The sports this service answers for.
 #:
@@ -58,7 +58,7 @@ SPORTS = ("pl", "f1", "nfl", "cfb", "nba")
 #: it its question by taking a sport out of this tuple for the duration. A guard
 #: whose subject list is derived from a list that has gone empty is a guard that
 #: has stopped being collected, and pytest reports that as a skip.
-SERVED_SPORTS = ("pl", "nfl", "cfb", "nba", "f1")
+SERVED_SPORTS = ("pl", "nfl", "cfb", "nba", "f1", "cbb")
 
 
 class Settings(BaseSettings):
@@ -142,12 +142,15 @@ class Settings(BaseSettings):
     #: Bumped to `v9` for the matchup summary: the model now returns `{verdict,
     #: read}` (no factors), so a cached `v8` row would serve the Edge/Risk/Price
     #: shape under a frame that no longer asks for it.
-    prompt_version: str = "v11"
+    #: Bumped to `v12` for the college basketball note in `SPORT_NOTES`.
+    prompt_version: str = "v12"
     sport_api_pl: str | None = None
     sport_api_f1: str | None = None
     sport_api_nfl: str | None = None
     sport_api_cfb: str | None = None
     sport_api_nba: str | None = None
+    #: CBB has no API: this is the published snapshot itself (see `explainer/cbb.py`).
+    sport_api_cbb: str | None = None
 
     @property
     def sport_api(self) -> dict[str, str]:

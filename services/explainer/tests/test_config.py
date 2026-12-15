@@ -9,6 +9,11 @@ def test_sport_urls_and_budget_come_from_the_environment(monkeypatch):
     assert s.daily_cap == 10
 
 
+def test_cbb_reads_a_snapshot_url_from_the_environment(monkeypatch):
+    monkeypatch.setenv("SPORT_API_CBB", "https://raw.example/cbb.json")
+    assert Settings().sport_api["cbb"] == "https://raw.example/cbb.json"
+
+
 def test_the_key_never_shows_in_repr(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-secret")
     s = Settings()

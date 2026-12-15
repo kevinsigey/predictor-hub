@@ -17,6 +17,7 @@ import httpx
 from pydantic import ValidationError
 
 from .cache import Cache
+from .cbb import facts_from_snapshot
 from .config import SERVED_SPORTS
 from .contract import band_for, market_shape, pick_for, pick_prob
 from .facts import Facts, PickTiming, render
@@ -104,6 +105,8 @@ class Explainer:
         base = self.settings.sport_api.get(sport)
         if not base:
             raise NotFound(f"no sport API configured for {sport!r}")
+        if sport == "cbb":
+            return await self._cbb_facts(base, id)
         try:
             res = await self.client.get(f"{base}/facts/{quote(id, safe='/')}", timeout=15.0)
         except httpx.HTTPError as exc:
@@ -116,6 +119,24 @@ class Explainer:
             return Facts(**res.json())
         except (ValueError, ValidationError, TypeError) as exc:
             raise Upstream(f"{sport} facts failed the contract: {type(exc).__name__}") from None
+
+    async def _cbb_facts(self, url: str, id: str) -> Facts:
+        """CBB has no /facts API: read the published snapshot and build the bundle here."""
+        try:
+            res = await self.client.get(url, timeout=15.0)
+        except httpx.HTTPError as exc:
+            raise Upstream(f"cbb snapshot unreachable: {type(exc).__name__}") from None
+        if res.status_code != 200:
+            raise Upstream(f"cbb snapshot returned {res.status_code}")
+        try:
+            bundle = facts_from_snapshot(res.json(), id, datetime.now(timezone.utc))
+            if bundle is None:
+                raise NotFound(f"cbb has no facts for {id!r}")
+            return Facts(**bundle)
+        except NotFound:
+            raise
+        except (ValueError, ValidationError, TypeError, KeyError, AttributeError) as exc:
+            raise Upstream(f"cbb facts failed the contract: {type(exc).__name__}") from None
 
     def _answer(self, sport: str, id: str, row: dict, facts: Facts) -> dict:
         # pick_timing rides along from the facts rather than being read out of

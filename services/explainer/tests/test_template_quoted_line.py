@@ -506,6 +506,7 @@ def test_every_served_sport_names_the_moment_in_its_own_word():
         "nfl": "kickoff",
         "cfb": "kickoff",
         "nba": "tip-off",     # not a kickoff, and the panel says so elsewhere too
+        "cbb": "tip-off",
         "f1": "the session started",   # a race weekend has sessions, and "kickoff" is a lie
     }
     assert set(expected) == set(SERVED_SPORTS), (
