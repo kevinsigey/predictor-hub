@@ -61,19 +61,22 @@ def group_candidates(ledger_rows: list[dict]) -> dict[tuple[str, str, str], dict
             continue
         if sources.parse_ts(r.get("logged_at")) is None or sources.parse_ts(r.get("kickoff")) is None:
             continue
+        # Parsed once here: the search replays every row thousands of times.
+        r = {**r, "_logged": sources.parse_ts(r["logged_at"]), "_start": sources.parse_ts(r["kickoff"]),
+             "_gen": sources.parse_ts(r.get("model_generated_at"))}
         key = (r["sport"], str(r["game_id"]), r["market"])
         out.setdefault(key, {}).setdefault(r["ticker"], []).append(r)
     for tickers in out.values():
         for rows in tickers.values():
-            rows.sort(key=lambda r: sources.parse_ts(r["logged_at"]))
+            rows.sort(key=lambda r: r["_logged"])
     return out
 
 
 def _pick(rows: list[dict], decided: datetime) -> tuple[dict | None, str | None]:
-    logged = [r for r in rows if sources.parse_ts(r["logged_at"]) <= decided]
+    logged = [r for r in rows if r["_logged"] <= decided]
     if not logged:
         return None, "no_model_yet"
-    known = [r for r in logged if (g := sources.parse_ts(r.get("model_generated_at"))) is None or g <= decided]
+    known = [r for r in logged if r["_gen"] is None or r["_gen"] <= decided]
     if not known:
         return None, "model_after_decision"
     return known[-1], None
@@ -84,8 +87,8 @@ def _fee(price: float) -> float:
 
 
 def _decide(rule: Rule, rows: list[dict], book: PriceBook, prob, skips: Counter) -> dict | None:
-    start = sources.parse_ts(rows[0]["kickoff"])
-    decided = sources.parse_ts(rows[0]["logged_at"]) if rule.timing == "earliest" else start - TIMING_OFFSET[rule.timing]
+    start = rows[0]["_start"]
+    decided = rows[0]["_logged"] if rule.timing == "earliest" else start - TIMING_OFFSET[rule.timing]
     if start - decided < MIN_LEAD:
         skips["too_close_to_start"] += 1
         return None

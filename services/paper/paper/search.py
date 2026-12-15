@@ -102,7 +102,7 @@ def blend_points(groups, book: PriceBook, results: dict[str, str], games: set[st
             y = results.get(ticker)
             if y not in ("yes", "no"):
                 continue
-            decided = sources.parse_ts(rows[0]["kickoff"]) - timedelta(hours=1)
+            decided = rows[0]["_start"] - timedelta(hours=1)
             pick, _ = _pick(rows, decided)
             q = book.quote_at(ticker, decided) if pick else None
             if q is None or q.mid is None:
@@ -176,3 +176,132 @@ def judge(trades_by_name: dict[str, list[dict]]) -> dict[str, dict]:
         o["p_holm"] = round(ph, 6)
         o["survives"] = bool(o["mean_c"] is not None and o["mean_c"] > 0 and ph < SURVIVE_P)
     return out
+
+
+# ---------------------------------------------------------------- CLI
+
+def _read_jsonl(path) -> list[dict]:
+    import json
+    out = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line:
+                try:
+                    out.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+    return out
+
+
+def _inputs(sites_root, ledger_path):
+    from . import pricebook
+    from .timed import group_candidates
+    ledger = _read_jsonl(ledger_path)
+    groups = group_candidates(ledger)
+    tickers = {t for tk in groups.values() for t in tk}
+    book = pricebook.load(sites_root, list(SPORTS), tickers)
+    results = {r["ticker"]: r["source_result"] for r in ledger
+               if r.get("record") == "settle" and r.get("source_result") in ("yes", "no") and r.get("ticker")}
+    results.update(book.results())  # Kalshi's own settled result wins
+    return groups, book, results
+
+
+def _game_starts(groups) -> dict[tuple[str, str], datetime]:
+    return {(s, g): next(iter(tk.values()))[0]["_start"] for (s, g, m), tk in groups.items()}
+
+
+def _rule_json(r: Rule) -> dict:
+    return {"id": r.id, "sport": r.sport, "market": r.market, "prob": r.prob, "min_edge": r.min_edge,
+            "band": list(r.band), "side": r.side, "timing": r.timing, "move": r.move, "fade": r.fade}
+
+
+def rule_from_json(d: dict) -> Rule:
+    return Rule(d["sport"], d["market"], d["prob"], float(d["min_edge"]), tuple(d["band"]), d["side"],
+                d["timing"], d["move"], bool(d.get("fade", False)))
+
+
+def _week(t: datetime) -> str:
+    y, w, _ = t.isocalendar()
+    return f"{y}-W{w:02d}"
+
+
+def _tune(groups, book, results, out):
+    import json
+    starts = _game_starts(groups)
+    family, blends, skips_total = {}, {}, {}
+    with open(out / "tune.jsonl", "w", encoding="utf-8") as fh:
+        for sport, market in MARKETS:
+            tune_games = {g for (s, g), t in starts.items() if s == sport and t < TUNE_END}
+            weeks: dict[str, set[str]] = {}
+            for (s, g), t in starts.items():
+                if g in tune_games and s == sport:
+                    weeks.setdefault(_week(t), set()).add(g)
+            cf = crossfit_blends(groups, book, results, weeks, sport=sport, market=market)
+            blends[f"{sport}-{market}"] = fit_blend(blend_points(groups, book, results, tune_games,
+                                                                 sport=sport, market=market))
+            scored = []
+            for r in grid(sport, market):
+                if r.prob == "fitted":
+                    trades, skips = [], {}
+                    for w, games in weeks.items():
+                        t, s = replay(r, groups, book, results, blend=cf[w], games=games)
+                        trades += t
+                        for k, v in s.items():
+                            skips[k] = skips.get(k, 0) + v
+                else:
+                    trades, skips = replay(r, groups, book, results, games=tune_games)
+                sc = tune_score(trades)
+                scored.append((r, sc))
+                for k, v in skips.items():
+                    skips_total.setdefault(f"{sport}-{market}", {}).setdefault(k, 0)
+                    skips_total[f"{sport}-{market}"][k] = max(skips_total[f"{sport}-{market}"][k], v)
+                fh.write(json.dumps({**_rule_json(r), **sc, "skips": dict(skips), "exploratory": True}) + "\n")
+            for r in select(scored):
+                family[r.id] = _rule_json(r)
+    hyps = {name: [_rule_json(r) for r in rs] for name, rs in named_hypotheses().items()}
+    (out / "candidates.json").write_text(json.dumps({
+        "frozen_at": datetime.now(timezone.utc).isoformat(), "tune_end": TUNE_END.isoformat(),
+        "holdout_end": HOLDOUT_END.isoformat(), "candidates": family, "hypotheses": hyps,
+        "blends": blends, "max_skips_per_market": skips_total,
+        "excluded_sports": ["pl", "f1", "cbb"], "exploratory": True}, indent=1))
+
+
+def _holdout(groups, book, results, out):
+    import json
+    fam = json.loads((out / "candidates.json").read_text())
+    starts = _game_starts(groups)
+    games = {g for (s, g), t in starts.items() if TUNE_END <= t < HOLDOUT_END}
+    members = {k: [rule_from_json(v)] for k, v in fam["candidates"].items()}
+    members.update({k: [rule_from_json(v) for v in vs] for k, vs in fam["hypotheses"].items()})
+    trades_by = {}
+    for name, rs in members.items():
+        trades_by[name] = [t for r in rs for t in replay(r, groups, book, results, games=games,
+                                                          blend=fam["blends"].get(f"{r.sport}-{r.market}"))[0]]
+    verdicts = judge(trades_by)
+    (out / "holdout.json").write_text(json.dumps({
+        "judged_at": datetime.now(timezone.utc).isoformat(), "window": [TUNE_END.isoformat(), HOLDOUT_END.isoformat()],
+        "family_size": len(members), "verdicts": verdicts, "trades": trades_by, "exploratory": True}, indent=1))
+
+
+def main(argv=None) -> int:
+    import argparse
+    from pathlib import Path
+    ap = argparse.ArgumentParser(description="Paper strategy search (EXPLORATORY).")
+    ap.add_argument("--sites-root", default=None)
+    ap.add_argument("--ledger", default="data/paper/ledger.jsonl")
+    ap.add_argument("--out", default="data/paper/search")
+    ap.add_argument("--stage", choices=("tune", "holdout"), required=True)
+    a = ap.parse_args(argv)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    if (out / "holdout.json").exists():
+        raise SystemExit(f"holdout already opened ({out / 'holdout.json'}); the family is final")
+    if a.stage == "holdout" and not (out / "candidates.json").exists():
+        raise SystemExit("no frozen family: run --stage tune first")
+    sites = Path(a.sites_root) if a.sites_root else sources.discover_sites_root()
+    if sites is None:
+        raise SystemExit("no sites root: pass --sites-root or set SITES_ROOT")
+    groups, book, results = _inputs(sites, a.ledger)
+    (_tune if a.stage == "tune" else _holdout)(groups, book, results, out)
+    return 0
