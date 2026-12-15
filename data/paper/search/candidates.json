@@ -1,0 +1,763 @@
+{
+ "frozen_at": "2026-12-15T21:41:20.370854+00:00",
+ "tune_end": "2026-12-01T00:00:00+00:00",
+ "holdout_end": "2026-12-16T00:00:00+00:00",
+ "candidates": {
+  "nba-moneyline|model|e0.06|b0.15-0.85|yes|earliest|none": {
+   "id": "nba-moneyline|model|e0.06|b0.15-0.85|yes|earliest|none",
+   "sport": "nba",
+   "market": "moneyline",
+   "prob": "model",
+   "min_edge": 0.06,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "yes",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "nba-moneyline|half|e0.02|b0.15-0.85|both|earliest|none": {
+   "id": "nba-moneyline|half|e0.02|b0.15-0.85|both|earliest|none",
+   "sport": "nba",
+   "market": "moneyline",
+   "prob": "half",
+   "min_edge": 0.02,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "both",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "nba-moneyline|model|e0.06|b0.30-0.70|both|earliest|none": {
+   "id": "nba-moneyline|model|e0.06|b0.30-0.70|both|earliest|none",
+   "sport": "nba",
+   "market": "moneyline",
+   "prob": "model",
+   "min_edge": 0.06,
+   "band": [
+    0.3,
+    0.7
+   ],
+   "side": "both",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "nba-moneyline|fitted|e0.02|b0.15-0.85|yes|earliest|none": {
+   "id": "nba-moneyline|fitted|e0.02|b0.15-0.85|yes|earliest|none",
+   "sport": "nba",
+   "market": "moneyline",
+   "prob": "fitted",
+   "min_edge": 0.02,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "yes",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "nba-moneyline|half|e0.00|b0.15-0.85|yes|earliest|none": {
+   "id": "nba-moneyline|half|e0.00|b0.15-0.85|yes|earliest|none",
+   "sport": "nba",
+   "market": "moneyline",
+   "prob": "half",
+   "min_edge": 0.0,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "yes",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "nba-spread|fitted|e0.04|b0.30-0.70|both|earliest|none": {
+   "id": "nba-spread|fitted|e0.04|b0.30-0.70|both|earliest|none",
+   "sport": "nba",
+   "market": "spread",
+   "prob": "fitted",
+   "min_edge": 0.04,
+   "band": [
+    0.3,
+    0.7
+   ],
+   "side": "both",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "nba-spread|fitted|e0.06|b0.30-0.70|no|earliest|none": {
+   "id": "nba-spread|fitted|e0.06|b0.30-0.70|no|earliest|none",
+   "sport": "nba",
+   "market": "spread",
+   "prob": "fitted",
+   "min_edge": 0.06,
+   "band": [
+    0.3,
+    0.7
+   ],
+   "side": "no",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "nba-spread|fitted|e0.04|b0.15-0.85|no|earliest|none": {
+   "id": "nba-spread|fitted|e0.04|b0.15-0.85|no|earliest|none",
+   "sport": "nba",
+   "market": "spread",
+   "prob": "fitted",
+   "min_edge": 0.04,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "no",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "nba-spread|fitted|e0.06|b0.15-0.85|both|earliest|none": {
+   "id": "nba-spread|fitted|e0.06|b0.15-0.85|both|earliest|none",
+   "sport": "nba",
+   "market": "spread",
+   "prob": "fitted",
+   "min_edge": 0.06,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "both",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "nba-spread|fitted|e0.02|b0.30-0.70|yes|earliest|none": {
+   "id": "nba-spread|fitted|e0.02|b0.30-0.70|yes|earliest|none",
+   "sport": "nba",
+   "market": "spread",
+   "prob": "fitted",
+   "min_edge": 0.02,
+   "band": [
+    0.3,
+    0.7
+   ],
+   "side": "yes",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "nba-total|half|e0.00|b0.15-0.85|no|earliest|none": {
+   "id": "nba-total|half|e0.00|b0.15-0.85|no|earliest|none",
+   "sport": "nba",
+   "market": "total",
+   "prob": "half",
+   "min_edge": 0.0,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "no",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "nba-total|model|e0.02|b0.15-0.85|no|earliest|none": {
+   "id": "nba-total|model|e0.02|b0.15-0.85|no|earliest|none",
+   "sport": "nba",
+   "market": "total",
+   "prob": "model",
+   "min_edge": 0.02,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "no",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "nba-total|model|e0.00|b0.30-0.70|no|earliest|none": {
+   "id": "nba-total|model|e0.00|b0.30-0.70|no|earliest|none",
+   "sport": "nba",
+   "market": "total",
+   "prob": "model",
+   "min_edge": 0.0,
+   "band": [
+    0.3,
+    0.7
+   ],
+   "side": "no",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "nba-total|half|e0.02|b0.30-0.70|no|earliest|none": {
+   "id": "nba-total|half|e0.02|b0.30-0.70|no|earliest|none",
+   "sport": "nba",
+   "market": "total",
+   "prob": "half",
+   "min_edge": 0.02,
+   "band": [
+    0.3,
+    0.7
+   ],
+   "side": "no",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "nba-total|fitted|e0.06|b0.30-0.70|no|earliest|none": {
+   "id": "nba-total|fitted|e0.06|b0.30-0.70|no|earliest|none",
+   "sport": "nba",
+   "market": "total",
+   "prob": "fitted",
+   "min_edge": 0.06,
+   "band": [
+    0.3,
+    0.7
+   ],
+   "side": "no",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-moneyline|model|e0.00|b0.15-0.85|both|earliest|none": {
+   "id": "cfb-moneyline|model|e0.00|b0.15-0.85|both|earliest|none",
+   "sport": "cfb",
+   "market": "moneyline",
+   "prob": "model",
+   "min_edge": 0.0,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "both",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-moneyline|model|e0.02|b0.15-0.85|yes|earliest|none": {
+   "id": "cfb-moneyline|model|e0.02|b0.15-0.85|yes|earliest|none",
+   "sport": "cfb",
+   "market": "moneyline",
+   "prob": "model",
+   "min_edge": 0.02,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "yes",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-moneyline|fitted|e0.00|b0.15-0.85|yes|earliest|none": {
+   "id": "cfb-moneyline|fitted|e0.00|b0.15-0.85|yes|earliest|none",
+   "sport": "cfb",
+   "market": "moneyline",
+   "prob": "fitted",
+   "min_edge": 0.0,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "yes",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-moneyline|model|e0.02|b0.30-0.70|both|earliest|none": {
+   "id": "cfb-moneyline|model|e0.02|b0.30-0.70|both|earliest|none",
+   "sport": "cfb",
+   "market": "moneyline",
+   "prob": "model",
+   "min_edge": 0.02,
+   "band": [
+    0.3,
+    0.7
+   ],
+   "side": "both",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-moneyline|model|e0.00|b0.30-0.70|yes|earliest|none": {
+   "id": "cfb-moneyline|model|e0.00|b0.30-0.70|yes|earliest|none",
+   "sport": "cfb",
+   "market": "moneyline",
+   "prob": "model",
+   "min_edge": 0.0,
+   "band": [
+    0.3,
+    0.7
+   ],
+   "side": "yes",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-spread|half|e0.00|b0.15-0.85|yes|earliest|none": {
+   "id": "cfb-spread|half|e0.00|b0.15-0.85|yes|earliest|none",
+   "sport": "cfb",
+   "market": "spread",
+   "prob": "half",
+   "min_edge": 0.0,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "yes",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-spread|model|e0.02|b0.15-0.85|yes|earliest|none": {
+   "id": "cfb-spread|model|e0.02|b0.15-0.85|yes|earliest|none",
+   "sport": "cfb",
+   "market": "spread",
+   "prob": "model",
+   "min_edge": 0.02,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "yes",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-spread|half|e0.04|b0.15-0.85|both|earliest|none": {
+   "id": "cfb-spread|half|e0.04|b0.15-0.85|both|earliest|none",
+   "sport": "cfb",
+   "market": "spread",
+   "prob": "half",
+   "min_edge": 0.04,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "both",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-spread|model|e0.00|b0.30-0.70|yes|earliest|none": {
+   "id": "cfb-spread|model|e0.00|b0.30-0.70|yes|earliest|none",
+   "sport": "cfb",
+   "market": "spread",
+   "prob": "model",
+   "min_edge": 0.0,
+   "band": [
+    0.3,
+    0.7
+   ],
+   "side": "yes",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-spread|model|e0.00|b0.15-0.85|both|earliest|none": {
+   "id": "cfb-spread|model|e0.00|b0.15-0.85|both|earliest|none",
+   "sport": "cfb",
+   "market": "spread",
+   "prob": "model",
+   "min_edge": 0.0,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "both",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-total|half|e0.02|b0.15-0.85|yes|earliest|none": {
+   "id": "cfb-total|half|e0.02|b0.15-0.85|yes|earliest|none",
+   "sport": "cfb",
+   "market": "total",
+   "prob": "half",
+   "min_edge": 0.02,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "yes",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-total|model|e0.00|b0.15-0.85|both|earliest|none": {
+   "id": "cfb-total|model|e0.00|b0.15-0.85|both|earliest|none",
+   "sport": "cfb",
+   "market": "total",
+   "prob": "model",
+   "min_edge": 0.0,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "both",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-total|model|e0.04|b0.15-0.85|yes|earliest|none": {
+   "id": "cfb-total|model|e0.04|b0.15-0.85|yes|earliest|none",
+   "sport": "cfb",
+   "market": "total",
+   "prob": "model",
+   "min_edge": 0.04,
+   "band": [
+    0.15,
+    0.85
+   ],
+   "side": "yes",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-total|model|e0.02|b0.30-0.70|both|earliest|none": {
+   "id": "cfb-total|model|e0.02|b0.30-0.70|both|earliest|none",
+   "sport": "cfb",
+   "market": "total",
+   "prob": "model",
+   "min_edge": 0.02,
+   "band": [
+    0.3,
+    0.7
+   ],
+   "side": "both",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  },
+  "cfb-total|half|e0.00|b0.30-0.70|both|earliest|none": {
+   "id": "cfb-total|half|e0.00|b0.30-0.70|both|earliest|none",
+   "sport": "cfb",
+   "market": "total",
+   "prob": "half",
+   "min_edge": 0.0,
+   "band": [
+    0.3,
+    0.7
+   ],
+   "side": "both",
+   "timing": "earliest",
+   "move": "none",
+   "fade": false
+  }
+ },
+ "hypotheses": {
+  "longshot-fade": [
+   {
+    "id": "nba-moneyline|model|e0.00|b0.70-0.99|no|1h|none|fade",
+    "sport": "nba",
+    "market": "moneyline",
+    "prob": "model",
+    "min_edge": 0.0,
+    "band": [
+     0.7,
+     0.99
+    ],
+    "side": "no",
+    "timing": "1h",
+    "move": "none",
+    "fade": true
+   },
+   {
+    "id": "nba-spread|model|e0.00|b0.70-0.99|no|1h|none|fade",
+    "sport": "nba",
+    "market": "spread",
+    "prob": "model",
+    "min_edge": 0.0,
+    "band": [
+     0.7,
+     0.99
+    ],
+    "side": "no",
+    "timing": "1h",
+    "move": "none",
+    "fade": true
+   },
+   {
+    "id": "nba-total|model|e0.00|b0.70-0.99|no|1h|none|fade",
+    "sport": "nba",
+    "market": "total",
+    "prob": "model",
+    "min_edge": 0.0,
+    "band": [
+     0.7,
+     0.99
+    ],
+    "side": "no",
+    "timing": "1h",
+    "move": "none",
+    "fade": true
+   },
+   {
+    "id": "nfl-moneyline|model|e0.00|b0.70-0.99|no|1h|none|fade",
+    "sport": "nfl",
+    "market": "moneyline",
+    "prob": "model",
+    "min_edge": 0.0,
+    "band": [
+     0.7,
+     0.99
+    ],
+    "side": "no",
+    "timing": "1h",
+    "move": "none",
+    "fade": true
+   },
+   {
+    "id": "nfl-spread|model|e0.00|b0.70-0.99|no|1h|none|fade",
+    "sport": "nfl",
+    "market": "spread",
+    "prob": "model",
+    "min_edge": 0.0,
+    "band": [
+     0.7,
+     0.99
+    ],
+    "side": "no",
+    "timing": "1h",
+    "move": "none",
+    "fade": true
+   },
+   {
+    "id": "nfl-total|model|e0.00|b0.70-0.99|no|1h|none|fade",
+    "sport": "nfl",
+    "market": "total",
+    "prob": "model",
+    "min_edge": 0.0,
+    "band": [
+     0.7,
+     0.99
+    ],
+    "side": "no",
+    "timing": "1h",
+    "move": "none",
+    "fade": true
+   },
+   {
+    "id": "cfb-moneyline|model|e0.00|b0.70-0.99|no|1h|none|fade",
+    "sport": "cfb",
+    "market": "moneyline",
+    "prob": "model",
+    "min_edge": 0.0,
+    "band": [
+     0.7,
+     0.99
+    ],
+    "side": "no",
+    "timing": "1h",
+    "move": "none",
+    "fade": true
+   },
+   {
+    "id": "cfb-spread|model|e0.00|b0.70-0.99|no|1h|none|fade",
+    "sport": "cfb",
+    "market": "spread",
+    "prob": "model",
+    "min_edge": 0.0,
+    "band": [
+     0.7,
+     0.99
+    ],
+    "side": "no",
+    "timing": "1h",
+    "move": "none",
+    "fade": true
+   },
+   {
+    "id": "cfb-total|model|e0.00|b0.70-0.99|no|1h|none|fade",
+    "sport": "cfb",
+    "market": "total",
+    "prob": "model",
+    "min_edge": 0.0,
+    "band": [
+     0.7,
+     0.99
+    ],
+    "side": "no",
+    "timing": "1h",
+    "move": "none",
+    "fade": true
+   }
+  ],
+  "nba-clv": [
+   {
+    "id": "nba-moneyline|model|e0.02|b0.15-0.85|both|earliest|none",
+    "sport": "nba",
+    "market": "moneyline",
+    "prob": "model",
+    "min_edge": 0.02,
+    "band": [
+     0.15,
+     0.85
+    ],
+    "side": "both",
+    "timing": "earliest",
+    "move": "none",
+    "fade": false
+   },
+   {
+    "id": "nba-spread|model|e0.02|b0.15-0.85|both|earliest|none",
+    "sport": "nba",
+    "market": "spread",
+    "prob": "model",
+    "min_edge": 0.02,
+    "band": [
+     0.15,
+     0.85
+    ],
+    "side": "both",
+    "timing": "earliest",
+    "move": "none",
+    "fade": false
+   },
+   {
+    "id": "nba-total|model|e0.02|b0.15-0.85|both|earliest|none",
+    "sport": "nba",
+    "market": "total",
+    "prob": "model",
+    "min_edge": 0.02,
+    "band": [
+     0.15,
+     0.85
+    ],
+    "side": "both",
+    "timing": "earliest",
+    "move": "none",
+    "fade": false
+   }
+  ]
+ },
+ "blends": {
+  "nba-moneyline": {
+   "a": 0.0,
+   "b": 0.5,
+   "c": 0.5
+  },
+  "nba-spread": {
+   "a": 0.16315,
+   "b": -1.127317,
+   "c": 1.398167
+  },
+  "nba-total": {
+   "a": -0.296519,
+   "b": -0.143116,
+   "c": 1.553122
+  },
+  "nfl-moneyline": {
+   "a": 0.0,
+   "b": 0.5,
+   "c": 0.5
+  },
+  "nfl-spread": {
+   "a": 0.0,
+   "b": 0.5,
+   "c": 0.5
+  },
+  "nfl-total": {
+   "a": -0.604466,
+   "b": 2.431347,
+   "c": 1.530624
+  },
+  "cfb-moneyline": {
+   "a": 0.0,
+   "b": 0.5,
+   "c": 0.5
+  },
+  "cfb-spread": {
+   "a": 3.36774,
+   "b": -1.799047,
+   "c": 2.11686
+  },
+  "cfb-total": {
+   "a": 0.322887,
+   "b": -0.681714,
+   "c": 1.45113
+  }
+ },
+ "max_skips_per_market": {
+  "nba-moneyline": {
+   "model_after_decision": 55,
+   "no_edge": 190,
+   "no_quote": 211,
+   "no_model_yet": 59,
+   "no_prior_quote": 17,
+   "wide_quote": 1,
+   "move_filtered": 5
+  },
+  "nba-spread": {
+   "model_after_decision": 77,
+   "no_edge": 1525,
+   "too_close_to_start": 9,
+   "no_quote": 1346,
+   "no_model_yet": 1120,
+   "no_prior_quote": 92,
+   "move_filtered": 15
+  },
+  "nba-total": {
+   "no_edge": 1730,
+   "model_after_decision": 64,
+   "too_close_to_start": 4,
+   "no_model_yet": 1313,
+   "no_quote": 1403,
+   "no_prior_quote": 104,
+   "move_filtered": 20
+  },
+  "nfl-moneyline": {
+   "no_quote": 41,
+   "model_after_decision": 15,
+   "no_edge": 24,
+   "no_model_yet": 4,
+   "no_prior_quote": 2
+  },
+  "nfl-total": {
+   "no_quote": 429,
+   "no_edge": 325,
+   "model_after_decision": 83,
+   "no_model_yet": 69,
+   "no_prior_quote": 45
+  },
+  "cfb-moneyline": {
+   "no_edge": 149,
+   "model_after_decision": 36,
+   "no_quote": 185,
+   "no_model_yet": 7,
+   "no_prior_quote": 3
+  },
+  "cfb-spread": {
+   "no_edge": 1264,
+   "model_after_decision": 81,
+   "too_close_to_start": 18,
+   "no_quote": 1299,
+   "no_model_yet": 200,
+   "no_prior_quote": 41,
+   "wide_quote": 4
+  },
+  "cfb-total": {
+   "no_edge": 1180,
+   "model_after_decision": 93,
+   "too_close_to_start": 23,
+   "no_quote": 1153,
+   "no_model_yet": 222,
+   "no_prior_quote": 69
+  }
+ },
+ "excluded_sports": [
+  "pl",
+  "f1",
+  "cbb"
+ ],
+ "exploratory": true
+}

@@ -141,8 +141,8 @@ test("the page loads no external scripts but the existing analytics counter", ()
 
 test("explanations live in dropdowns, not blocks of text", () => {
   const details = (html.match(/<details class="panel"/g) || []).length;
-  assert.equal(details, 6);
-  for (const title of ["How a pick is judged", "All numbers by sport", "Segments (sport x market x confidence band)",
+  assert.equal(details, 9);
+  for (const title of ["Backtest log", "Model health by sport", "Which side the ledger bought: YES or NO", "How a pick is judged", "All numbers by sport", "Segments (sport x market x confidence band)",
                        "All-time vs current model", "Glossary"]) {
     assert.ok(html.includes(`<summary>${title}`), `missing dropdown ${title}`);
   }
@@ -214,8 +214,9 @@ test("the YES/NO split is drawn per sport and its dropdown is titled by its main
   assert.equal(Lib.sideSplit({}).point, "No bets logged yet");
 });
 
-test("each shadow rule gets a card: n, fill rate, net and paired CIs, status", () => {
-  assert.match(html, /id="rule-cards"/);
+test("each shadow rule gets a board row whose detail has n, fill rate, net and paired CIs, status", () => {
+  assert.match(html, /id="board-rows"/);
+  assert.doesNotMatch(html, /id="rule-cards"/);
   const base = { description: "d", prereg_at: "2026-11-19T00:00:00Z", n_settled: 3, n_games: 3, fill_rate: null,
     days_since_prereg: 10, kill_limits: { max_days: 60, max_trades: 300 },
     promotion: { min_n: 150, n_games: 3, net_cents_per_contract: 4.2, net_ci95: [-10, 18],
