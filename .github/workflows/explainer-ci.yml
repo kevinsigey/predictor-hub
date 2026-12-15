@@ -76,7 +76,7 @@ jobs:
           for repo in $SITE_REPOS; do
             echo "cloning $repo"
             git clone --quiet --depth 1 --branch main \
-              "https://github.com/Kevocado/$repo.git" "$RUNNER_TEMP/sites/$repo"
+              "https://github.com/kevinsigey/$repo.git" "$RUNNER_TEMP/sites/$repo"
           done
       - name: Byte-compile every tracked .py in the service
         # A SyntaxError is the one class of break that no amount of green tests
