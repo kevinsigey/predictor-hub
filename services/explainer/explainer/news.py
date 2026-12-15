@@ -14,6 +14,7 @@ ESPN_NEWS = {
     "nfl": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/news",
     "cfb": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/news",
     "nba": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news",
+    "cbb": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/news",
     "pl": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/news",
     "f1": "https://site.api.espn.com/apis/site/v2/sports/racing/f1/news",
 }

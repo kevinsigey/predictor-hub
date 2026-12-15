@@ -70,13 +70,13 @@ jobs:
         # so no secret is involved. Shallow on purpose, and tracking main on
         # purpose: the tests read what ships, not a pinned commit.
         env:
-          SITE_REPOS: PL_Predictor NBA_Predictor CFB_Predictor F1_Predictor NFL_Predictor
+          SITE_REPOS: PL_Predictor NBA_Predictor CFB_Predictor F1_Predictor NFL_Predictor CBB_Predictor
         run: |
           mkdir -p "$RUNNER_TEMP/sites"
           for repo in $SITE_REPOS; do
             echo "cloning $repo"
             git clone --quiet --depth 1 --branch main \
-              "https://github.com/Kevocado/$repo.git" "$RUNNER_TEMP/sites/$repo"
+              "https://github.com/kevinsigey/$repo.git" "$RUNNER_TEMP/sites/$repo"
           done
       - name: Byte-compile every tracked .py in the service
         # A SyntaxError is the one class of break that no amount of green tests
@@ -99,6 +99,7 @@ jobs:
           PL_REPO: ${{ runner.temp }}/sites/PL_Predictor
           NBA_REPO: ${{ runner.temp }}/sites/NBA_Predictor
           F1_REPO: ${{ runner.temp }}/sites/F1_Predictor
+          CBB_REPO: ${{ runner.temp }}/sites/CBB_Predictor
       - name: Report the interpreter the suite actually ran on
         # Cheap, and it turns "3.11" from a claim in this file into a line in
         # the run log.

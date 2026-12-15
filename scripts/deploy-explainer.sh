@@ -764,6 +764,7 @@ SPORT_API_CFB=http://\$CFB
 SPORT_API_PL=http://\$PL
 SPORT_API_NBA=http://\$NBA
 SPORT_API_F1=http://\$F1
+SPORT_API_CBB=https://raw.githubusercontent.com/kevinsigey/CBB_Predictor/main/data/site/cbb.json
 \$MODELS
 \$KEYLINE
 ENV

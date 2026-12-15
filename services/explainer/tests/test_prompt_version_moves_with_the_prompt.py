@@ -96,6 +96,8 @@ RECORDED_PROMPT_DIGEST = {
     # AIS-3: the read leads with the matchup story and never repeats the headline
     # probability, pick or score; rating_facts joins the tactical inputs.
     "v11": "8faedd88103531c23a7ad177523042e19fbed6f234fc32e1dbdd992b2716dafc",
+    # v12: the college basketball vocabulary note in SPORT_NOTES.
+    "v12": "16dca077789b3a5282793329c41c8b2a88a299a179db1ce4a2d5b26f0969c0b2",
 }
 
 _HEX64 = re.compile(r"[0-9a-f]{64}")

@@ -62,6 +62,7 @@ SPORT_NOTES = {
     "nfl": "NFL. US English. Markets are moneyline, spread and total; 3 and 7 are key margins. Rest days and weather matter when given.",
     "cfb": "College football. US English. Markets are moneyline, spread and total. Conference context matters when given.",
     "nba": "NBA. US English. Markets are moneyline, spread and total. Back-to-backs, pace and net rating matter when given; say 'tip-off'.",
+    "cbb": "Men's college basketball. US English. Markets are moneyline, spread and total, but FACTS quotes no book line, so every figure is the model's own. Adjusted offence and defence ranks are out of every Division I team; say 'tip-off'.",
 }
 
 

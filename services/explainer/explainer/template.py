@@ -83,14 +83,14 @@ DEFAULT_MARKET_LINE_KEY: tuple[str, ...] = ("market_line", "line")
 #: tip-off" on the same screen. The default is kept for the two football sports
 #: rather than listing them, so a new sport gets a sensible word instead of
 #: `KeyError`.
-_START = {"f1": "the session started", "pl": "kickoff", "nba": "tip-off"}
+_START = {"f1": "the session started", "pl": "kickoff", "nba": "tip-off", "cbb": "tip-off"}
 
 #: What "timing could not be confirmed" means in a sentence for each sport.
 #: Mirrors `_START` because the panel words the status for the same moment.
 #: Two halves: what the schedule failed to supply, and what the pick therefore
 #: cannot be shown as. F1's moment is the session; football's is kickoff.
-_UNVERIFIED_SUPPLY = {"f1": "a session start time", "pl": "a kickoff time", "nba": "a tip-off time"}
-_UNVERIFIED_AS = {"f1": "the session", "pl": "kickoff", "nba": "tip-off"}
+_UNVERIFIED_SUPPLY = {"f1": "a session start time", "pl": "a kickoff time", "nba": "a tip-off time", "cbb": "a tip-off time"}
+_UNVERIFIED_AS = {"f1": "the session", "pl": "kickoff", "nba": "tip-off", "cbb": "tip-off"}
 #: How small a projected margin may be before the spread factor stops narrating
 #: it, in points. Half a point, and not a number invented here: NBA's own
 #: `_margin_line` (`api/facts.py`) words a margin as a gap only at

@@ -41,7 +41,7 @@ def _int(value) -> int | None:
 
 
 class Facts(BaseModel):
-    sport: Literal["pl", "f1", "nfl", "cfb", "nba"]
+    sport: Literal["pl", "f1", "nfl", "cfb", "nba", "cbb"]
     id: str
     title: str
     starts_at: str

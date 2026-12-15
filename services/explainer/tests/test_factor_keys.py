@@ -127,6 +127,11 @@ MARKETS: dict[str, list[dict]] = {
             {"market": "spread", "model_margin": 4.2,
              "line": "BOS by 4.2", "market_line": "BOS -3.5"},
             {"market": "total", "model_total": 226.5, "market_line": "Over 224.5"}],
+    # Built in this service (explainer/cbb.py), not a sibling repo, and with no
+    # `line`: the snapshot quotes no book spread or total.
+    "cbb": [{"market": "moneyline", "model": {"Duke": 0.62, "UNC": 0.38}},
+            {"market": "spread", "model_margin": 4.2},
+            {"market": "total", "model_total": 146.5}],
     "f1": [{"market": "win", "model": {"Lando Norris": 0.34, "Max Verstappen": 0.29}},
            {"market": "podium", "model": {"Lando Norris": 0.88}}],
 }
