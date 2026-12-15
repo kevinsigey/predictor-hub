@@ -27,6 +27,7 @@ test("carries the family frame: wordmark and a switcher to every sport", () => {
     "NFL",
     "College football",
     "NBA",
+    "College basketball",
     "F1",
     "Paper Trading",
     "How it works",
