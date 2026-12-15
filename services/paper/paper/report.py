@@ -1074,6 +1074,7 @@ def build(rows: list[dict], *, closing: dict[str, dict], gate_cfg: dict,
         now=now or datetime.now(timezone.utc), promotion_test=promotion_test)
 
     return {
+        "board": board(shadow_rules),
         "shadow_rules": shadow_rules,
         "whale_fade": whale_fade(rows, whale_triggers or {}, closing=closing),
         # Written to rules/kills.jsonl by main(), then dropped from the file.
@@ -1210,6 +1211,42 @@ def site_starts(root) -> dict | None:
     for key, start in sources.pl_tracking_starts(pl_picks).items():
         out[("pl-teams",) + key] = start
     return out
+
+
+GOAL = "Find a rule that earns after fees on games it was never tuned on."
+SEARCH_DIR = Path("data/paper/search")
+_BOARD_ORDER = {"eligible": 0, "collecting": 1, "killed": 2}
+
+
+def board(shadow_rules: dict, *, search_dir: Path = SEARCH_DIR) -> dict:
+    """The page's first answer: one row per preregistered strategy, nearest to real money first.
+
+    `p_edge` is the share of game-resampled draws above zero (1 - the rule's one-sided p).
+    The status comes from rules.evaluate unchanged, so "eligible" still means all three
+    promotion legs pass, and going live still needs Kevin.
+    """
+    rows = []
+    for rid, r in shadow_rules.items():
+        promo = r.get("promotion") or {}
+        p = r.get("one_sided_p")
+        status = r.get("status") if r.get("status") in _BOARD_ORDER else "collecting"
+        rows.append({"id": rid, "title": (r.get("description") or rid).split(". ")[0], "status": status,
+                     "settled": r.get("n_settled") or 0, "target": promo.get("min_n") or 150,
+                     "net_c": promo.get("net_cents_per_contract"), "ci_c": promo.get("net_ci95"),
+                     "p_edge": None if p is None else round(1.0 - p, 4),
+                     "days_live": r.get("days_since_prereg")})
+    rows.sort(key=lambda x: (_BOARD_ORDER[x["status"]], -(x["p_edge"] if x["p_edge"] is not None else -1),
+                             -x["settled"], x["id"]))
+    counts = {k: sum(1 for x in rows if x["status"] == k) for k in _BOARD_ORDER}
+    search = {"n_rules_tried": None, "n_candidates": None, "n_survivors": None, "path": str(search_dir)}
+    tune, hold = Path(search_dir) / "tune.jsonl", Path(search_dir) / "holdout.json"
+    if tune.exists():
+        search["n_rules_tried"] = sum(1 for line in tune.read_text(encoding="utf-8").splitlines() if line.strip())
+    if hold.exists():
+        h = json.loads(hold.read_text(encoding="utf-8"))
+        search["n_candidates"] = h.get("family_size")
+        search["n_survivors"] = sum(1 for v in (h.get("verdicts") or {}).values() if v.get("survives"))
+    return {"goal": GOAL, "rows": rows, "counts": counts, "search": search}
 
 
 def main(argv: list[str] | None = None) -> int:

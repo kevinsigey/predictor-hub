@@ -346,6 +346,17 @@
   .chip.eligible { border-color: var(--color-pr-win); color: var(--color-pr-win); }
   .chip.killed { border-color: var(--color-pr-loss); color: var(--color-pr-loss); }
   .block { margin-bottom: 1rem; }
+  .goal { margin: 0 0 0.5rem; color: var(--color-pr-text-dim); }
+  table.board td { vertical-align: top; }
+  table.board .progress { min-width: 5rem; margin-top: 0.25rem; }
+  table.board details.more summary { cursor: pointer; }
+  table.board > tbody > tr > td > details.more { border-top: 0; padding-top: 0; }
+  table.board td:first-child { min-width: 12rem; }
+  @media (max-width: 40rem) {
+    table.board th:nth-child(n+5), table.board td:nth-child(n+5) { display: none; }
+    table.board td:first-child { min-width: 9rem; }
+  }
+  table.board .rule-detail { display: grid; gap: 0.5rem; padding-top: 0.5rem; max-width: 40rem; }
   .block-h { margin: 0 0 0.5rem; font-family: var(--font-pr-display); font-size: 1.125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
   .side-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; border: 1px solid var(--color-pr-rule); border-radius: var(--radius-pr); background: var(--color-pr-panel); padding: 0.875rem; }
   .side-row { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); gap: 0.5rem; align-items: center; font-size: 0.8125rem; }
@@ -434,11 +445,28 @@
 
   <main class="wrap">
     <section class="hero-card" aria-labelledby="verdict-line">
-      <p class="kicker">The verdict, on paper</p>
+      <p class="kicker">The goal</p>
       <h2 class="verdict-line" id="verdict-line">Loading the ledger</h2>
+      <p class="goal" id="goal-line">Find a rule that earns after fees on games it was never tuned on.</p>
       <span id="verdict-chip"></span>
     </section>
 
+    <section class="block" id="board" aria-labelledby="board-h">
+      <h2 class="block-h" id="board-h">Strategy board</h2>
+      <p class="panel-note">One row per preregistered strategy, judged only on games after it was registered. Real money needs 150 settled bets, a 95% range above zero after fees, a win over the plain model, and Kevin's approval.</p>
+      <div class="table-scroll"><table class="board">
+        <thead><tr><th>Strategy</th><th>Status</th><th>Settled / 150</th><th>Net per contract [95%]</th><th>P(edge &gt; 0)</th><th>Days live</th></tr></thead>
+        <tbody id="board-rows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <details class="panel">
+      <summary>Backtest log</summary>
+      <div id="search-log" class="empty">Loading…</div>
+    </details>
+
+    <details class="panel">
+      <summary>Model health by sport</summary>
     <div class="qs">
       <section class="q" id="q1" aria-labelledby="q1-h"><h2 id="q1-h">Is the model better than the market?</h2><div class="body">Loading…</div></section>
       <section class="q" id="q2" aria-labelledby="q2-h"><h2 id="q2-h">Are we finding prices before the market?</h2><div class="body">Loading…</div></section>
@@ -446,16 +474,12 @@
     </div>
 
     <div class="cards" id="cards" aria-label="Answers by sport"></div>
+    </details>
 
-    <section class="block" id="sides" aria-labelledby="sides-h">
-      <h2 class="block-h" id="sides-h">Which side the ledger bought: YES or NO</h2>
+    <details class="panel">
+      <summary>Which side the ledger bought: YES or NO</summary>
       <div class="side-grid" id="side-split"><p class="empty">Loading…</p></div>
-    </section>
-
-    <section class="block" id="shadows" aria-labelledby="shadows-h">
-      <h2 class="block-h" id="shadows-h">Shadow rules (preregistered, no stake)</h2>
-      <div class="cards" id="rule-cards"><p class="empty">Loading…</p></div>
-    </section>
+    </details>
 
     <details class="panel">
       <summary>How a pick is judged</summary>
@@ -865,13 +889,11 @@
             [q.est].concat(q.ci || []).forEach(function (v) { if (v !== null) dom = [Math.min(dom[0], -Math.abs(v)), Math.max(dom[1], Math.abs(v))]; });
           });
         });
-        document.getElementById("rule-cards").innerHTML = rc.length ? rc.map(function (c) {
+        var detail = {};
+        rc.forEach(function (c) {
           var r = c.rule, fill = typeof r.fill_rate === "number" ? Math.round(r.fill_rate * 100) + "%" : "not measured";
           function leg(ok) { return ok ? "pass" : "not yet"; }
-          return '<article class="card rule-card">' +
-            "<header><h3>" + esc(c.id) + "</h3>" + L.ruleChip(c.status) + "</header>" +
-            '<span class="n">' + c.settled + " / " + c.min + " settled trades · " + (r.n_games || 0) + " games</span>" +
-            '<div class="progress" role="img" aria-label="' + c.settled + " of " + c.min + ' settled trades"><span style="width:' + Math.round(c.progress * 100) + '%"></span></div>' +
+          detail[c.id] = '<div class="rule-detail">' +
             '<div class="mini"><div class="lbl"><span>Net per contract</span><b>' + L.fmt("q3", c.net.est) + "</b></div>" +
             L.forest({ kind: "q3", label: c.id + " net per contract", est: c.net.est, ci: c.net.ci, n: c.net.n, domain: dom }) +
             '<span class="fine">95%: ' + rangeText("q3", c.net) + "</span></div>" +
@@ -886,8 +908,35 @@
             "<dt>n ≥ " + c.min + "</dt><dd>" + leg(c.legs.n) + "</dd><dt>Net low95 &gt; 0</dt><dd>" + leg(c.legs.net_low95) + "</dd>" +
             "<dt>Paired low95 &gt; 0</dt><dd>" + leg(c.legs.paired_low95) + "</dd></dl>" +
             "<p>Only rows decided after registration count. Eligible is the strongest word here: going live needs Kevin's approval.</p>" +
-            "</details></article>";
-        }).join("") : '<p class="empty">No shadow rules are registered in this report yet.</p>';
+            "</details></div>";
+        });
+
+        // ---- Strategy board (report.board) ----
+        var B = report.board || { rows: [], counts: {}, search: {} };
+        var cnt = B.counts || {};
+        line.textContent = (cnt.eligible || 0) > 0
+          ? (cnt.eligible + (cnt.eligible === 1 ? " strategy is" : " strategies are") + " ready for Kevin's review")
+          : "No strategy has proven an edge yet";
+        document.getElementById("verdict-chip").innerHTML = '<span class="chip">' + (cnt.collecting || 0) + " collecting · " + (cnt.killed || 0) + " killed</span>";
+        if (B.goal) document.getElementById("goal-line").textContent = B.goal;
+        document.getElementById("board-rows").innerHTML = B.rows.length ? B.rows.map(function (b) {
+          var pct = Math.min(100, Math.round(100 * (b.settled || 0) / (b.target || 150)));
+          var ci = Array.isArray(b.ci_c) ? " [" + L.fmt("q3", b.ci_c[0]) + ", " + L.fmt("q3", b.ci_c[1]) + "]" : "";
+          return "<tr><td><details class=\"more\"><summary>" + esc(b.title) + "</summary>" + (detail[b.id] || "") +
+            '<p class="fine">' + esc(b.id) + "</p></details></td>" +
+            "<td>" + L.ruleChip(b.status) + "</td>" +
+            "<td>" + (b.settled || 0) + " / " + (b.target || 150) +
+            '<div class="progress" role="img" aria-label="' + (b.settled || 0) + " of " + (b.target || 150) + ' settled"><span style="width:' + pct + '%"></span></div></td>' +
+            "<td>" + L.fmt("q3", b.net_c) + ci + "</td>" +
+            "<td>" + (typeof b.p_edge === "number" ? Math.round(b.p_edge * 100) + "%" : "—") + "</td>" +
+            "<td>" + (typeof b.days_live === "number" ? Math.floor(b.days_live) : "—") + "</td></tr>";
+        }).join("") : '<tr><td colspan="6" class="empty">No strategies are registered in this report yet.</td></tr>';
+        var S = B.search || {};
+        document.getElementById("search-log").innerHTML = S.n_rules_tried
+          ? "<p>" + S.n_rules_tried + " rules replayed over October–November; " + (S.n_candidates || 0) +
+            " shortlisted and checked once on December 1–15; <strong>" + (S.n_survivors || 0) + " survived</strong>." +
+            " Every rule tried is in <code>" + esc(S.path) + "/tune.jsonl</code>; the write-up is <code>docs/research/2026-12-strategy-search.md</code>.</p>"
+          : '<p class="empty">No strategy search has been run yet.</p>';
 
         // ---- Numbers table by sport ----
         var order = m.sports.map(function (s) { return s.key; }).filter(function (k) { return perSport[k]; });
