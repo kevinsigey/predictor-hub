@@ -66,6 +66,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "failures": {kind: app.state.explainer.failures.get(kind, 0)
                              for kind in ("rate_limited", "not_found", "unauthorized",
                                           "bad_response", "cut_off", "transport",
-                                          "provider_error")}}
+                                          "provider_error", "rejected")}}
 
     return app
