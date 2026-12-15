@@ -2,8 +2,10 @@ name: Capture paper closing prices
 
 # Every 15 minutes, record Kalshi's current public price for each open paper row
 # kicking off in the next 45 minutes, so closing-line value is measured against a
-# real near-kickoff price. PAPER ONLY: read-only unauthenticated GETs, no orders,
-# no credentials. The report (paper-settle.yml) merges data/paper/closing.jsonl.
+# real near-kickoff price, and the raw book of every open row starting in the next
+# 6h45m into data/paper/quotes/<YYYY-MM>.jsonl so the timed shadow rules have a
+# price at their decision moment. PAPER ONLY: read-only unauthenticated GETs, no
+# orders, no credentials. The report (paper-settle.yml) merges both.
 #
 # Same commit/push retry loop as paper-settle.yml.
 
@@ -33,10 +35,10 @@ jobs:
       - name: Commit and push if changed
         if: success()
         run: |
-          if [ -z "$(git status --porcelain data/paper/closing.jsonl)" ]; then echo "nothing new"; exit 0; fi
+          if [ -z "$(git status --porcelain data/paper/closing.jsonl data/paper/quotes)" ]; then echo "nothing new"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/paper/closing.jsonl
+          git add data/paper/closing.jsonl data/paper/quotes
           git commit -m "Paper closing prices [automated]"
           for attempt in 1 2 3 4; do
             git pull --rebase -q -X theirs && git push && exit 0

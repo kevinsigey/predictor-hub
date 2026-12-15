@@ -30,6 +30,7 @@ from pathlib import Path
 
 from . import closing as closing_mod
 from . import fills as fills_mod
+from . import pricebook as pricebook_mod
 from . import sequential
 from . import rules as rules_mod
 from . import segments as segments_mod
@@ -989,7 +990,7 @@ def build(rows: list[dict], *, closing: dict[str, dict], gate_cfg: dict,
           line_quotes: dict[str, list[tuple]] | None = None,
           max_delay_minutes: float = fills_mod.MAX_DELAY_MINUTES,
           adverse_fill_haircut: float = fills_mod.ADVERSE_FILL_HAIRCUT,
-          whale_triggers: dict[str, dict] | None = None) -> dict:
+          whale_triggers: dict[str, dict] | None = None, timed_inputs=None) -> dict:
     # Precedence: in-play, unresolved start, same-p, then legacy total; each row is counted once.
     # Replayed rows never rank a segment or promote a rule; they are only ever
     # shown beside forward results (`replay`), after the haircut.
@@ -1071,7 +1072,7 @@ def build(rows: list[dict], *, closing: dict[str, dict], gate_cfg: dict,
     shadow_rules, new_kills = rules_mod.evaluate(
         rule_specs or [], rule_kills or [], scores,
         [r for r in rows if r.get("kind") != KIND_SHADOW and r.get("status") == STATUS_SETTLED],
-        now=now or datetime.now(timezone.utc), promotion_test=promotion_test)
+        now=now or datetime.now(timezone.utc), promotion_test=promotion_test, timed=timed_inputs)
 
     return {
         "board": board(shadow_rules),
@@ -1269,6 +1270,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="cents per contract charged to delayed fills; 0 = none (see fills.py)")
     parser.add_argument("--whale", default="data/paper/whale_triggers.jsonl",
                         help="trigger/fade records from scripts/paper_whale.py")
+    parser.add_argument("--quotes-dir", default=str(pricebook_mod.QUOTES_DIR),
+                        help="the hub's 15-minute pre-start quotes (closing.py), for timed rules")
     parser.add_argument("--out", default=str(REPORT_PATH))
     args = parser.parse_args(argv)
 
@@ -1298,6 +1301,13 @@ def main(argv: list[str] | None = None) -> int:
     closing = stats.closing_prices(observed + from_closing)
     fill_obs = fill_observations(observed + from_closing)
 
+    timed_inputs = None
+    if any(spec.get("kind") == "timed" for spec in specs):
+        from itertools import chain
+        from . import timed as timed_mod
+        quote_files = sorted(Path(args.quotes_dir).glob("*.jsonl"))
+        timed_inputs = timed_mod.inputs(ledger.records(), chain(observed, pricebook_mod.stream(quote_files)))
+
     from . import whale as whale_mod
     report = build(rows, closing=closing, gate_cfg=segments_mod.gate(config),
                    score_rows=resolved_scores(ledger), sport_gate_cfg=segments_mod.sport_gate(config),
@@ -1307,7 +1317,8 @@ def main(argv: list[str] | None = None) -> int:
                    line_quotes=fills_mod.index_quotes(observed + from_closing),
                    max_delay_minutes=args.max_delay_minutes,
                    adverse_fill_haircut=args.adverse_fill_haircut,
-                   whale_triggers=whale_mod.fold(whale_mod.read_records(Path(args.whale))))
+                   whale_triggers=whale_mod.fold(whale_mod.read_records(Path(args.whale))),
+                   timed_inputs=timed_inputs)
     rules_mod.append_kills(report.pop("_new_rule_kills"), args.rules)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

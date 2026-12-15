@@ -28,24 +28,40 @@ def write_ledger(path, rows):
     path.write_text("".join(json.dumps(r) + "\n" for r in rows))
 
 
-def test_parse_market_uses_buyable_price_rules():
-    assert closing.parse_market(market_body()) == {"yes_price": 0.47, "no_price": 0.55}
+def market(ticker=T, yes_ask="0.47", no_ask="0.55", yes_bid="0.45", no_bid="0.53"):
+    return {"ticker": ticker, "yes_ask_dollars": yes_ask, "yes_bid_dollars": yes_bid,
+            "no_ask_dollars": no_ask, "no_bid_dollars": no_bid}
+
+
+def batch_body(*markets):
+    return json.dumps({"markets": list(markets), "cursor": ""})
+
+
+def test_prices_use_buyable_price_rules():
+    assert closing.prices(market()) == {"yes_price": 0.47, "no_price": 0.55}
     # a dead side (ask 1.00) is not buyable; the live side survives
-    assert closing.parse_market(market_body(yes_ask="1.0000", no_ask="0.55")) == \
-        {"yes_price": None, "no_price": 0.55}
-    assert closing.parse_market("not json") is None
-    assert closing.parse_market(market_body(yes_ask="1.0", no_ask="0.0")) is None
+    assert closing.prices(market(yes_ask="1.0000")) == {"yes_price": None, "no_price": 0.55}
+    assert closing.prices(market(yes_ask="1.0", no_ask="0.0")) is None
 
 
-def test_fetch_retries_429_and_5xx_then_gives_up(monkeypatch):
-    calls = []
-    script = iter([(429, ""), (503, ""), (200, market_body())])
-    sleeps = []
-    out = closing.fetch(T, get=lambda url: (calls.append(url), next(script))[1], sleep=sleeps.append)
-    assert out == {"yes_price": 0.47, "no_price": 0.55}
-    assert calls[0].endswith("/markets/" + T) and sleeps == [1, 2]
-    assert closing.fetch(T, get=lambda u: (404, ""), sleep=sleeps.append) is None
-    assert closing.fetch(T, get=lambda u: (500, ""), sleep=lambda s: None) is None
+def test_quote_keeps_the_raw_book_for_the_pricebook():
+    assert closing.quote(market(), "2026-10-18T16:30:00+00:00") == {
+        "ticker": T, "snapshot_ts": "2026-10-18T16:30:00+00:00",
+        "yes_bid": 0.45, "yes_ask": 0.47, "no_ask": 0.55}
+    assert closing.quote(market(yes_bid="x", yes_ask=None, no_ask=None), "s") is None
+
+
+def test_fetch_many_batches_tickers_and_retries(monkeypatch):
+    monkeypatch.setattr(closing, "BATCH", 2)
+    calls, sleeps = [], []
+    script = iter([(429, ""), (200, batch_body(market("A"), market("B"))), (200, batch_body(market("C")))])
+    out = closing.fetch_many(["A", "B", "C"], get=lambda url: (calls.append(url), next(script))[1],
+                             sleep=sleeps.append)
+    assert sorted(out) == ["A", "B", "C"] and sleeps == [1]
+    assert "tickers=A,B" in calls[0] and "tickers=C" in calls[2]
+    # a batch that keeps failing is lost; the others still come back
+    script = iter([(500, "")] * closing.RETRIES + [(200, batch_body(market("C")))])
+    assert list(closing.fetch_many(["A", "B", "C"], get=lambda u: next(script), sleep=lambda s: None)) == ["C"]
 
 
 def test_window_selection(tmp_path):
@@ -55,33 +71,37 @@ def test_window_selection(tmp_path):
         ledger_row(id="c", ticker="LATER", kickoff="2026-10-18T17:20:00+00:00"),
         ledger_row(id="d", ticker="SETTLED", kickoff=KICK, status="settled"),
         ledger_row(id="e", ticker="NOKICK", kickoff=None),
+        ledger_row(id="f", ticker="TONIGHT", kickoff="2026-10-18T22:30:00+00:00"),
+        ledger_row(id="g", ticker="TOMORROW", kickoff="2026-10-19T02:00:00+00:00"),
     ]
     assert set(closing.due_tickers(rows, NOW)) == {"IN"}
+    assert set(closing.due_tickers(rows, NOW, window=closing.QUOTE_WINDOW)) == {"IN", "LATER", "TONIGHT"}
 
 
-def test_run_writes_one_observation_per_ticker_and_is_idempotent(tmp_path):
-    led, out = tmp_path / "l.jsonl", tmp_path / "closing.jsonl"
+def test_run_quotes_the_six_hour_window_and_closes_the_last_45_minutes(tmp_path):
+    led, out, qdir = tmp_path / "l.jsonl", tmp_path / "closing.jsonl", tmp_path / "quotes"
     write_ledger(led, [ledger_row(id="a", ticker=T, kickoff=KICK),
                        ledger_row(id="b", ticker=T, kickoff=KICK, side="no"),
-                       ledger_row(id="c", ticker="BAD", kickoff=KICK)])
+                       ledger_row(id="c", ticker="LATE", kickoff="2026-10-18T21:00:00+00:00")])
+    get = lambda url: (200, batch_body(market(T), market("LATE", yes_bid="0.20", yes_ask="0.22", no_ask="0.80")))
 
-    def get(url):
-        if url.endswith("BAD"):
-            raise RuntimeError("boom")  # one ticker failing must not stop the rest
-        return 200, market_body()
-
-    assert closing.run(str(led), str(out), get=get, now=NOW, sleep=lambda s: None) == 1
-    assert closing.run(str(led), str(out), get=get, now=NOW, sleep=lambda s: None) == 0
+    assert closing.run(str(led), str(out), get=get, now=NOW, sleep=lambda s: None, quotes_dir=str(qdir)) == 1
+    assert closing.run(str(led), str(out), get=get, now=NOW, sleep=lambda s: None, quotes_dir=str(qdir)) == 0
     obs = [json.loads(l) for l in out.read_text().splitlines()]
     assert obs == [{"ticker": T, "observed_at": "2026-10-18T16:30:00+00:00",
                     "yes_price": 0.47, "no_price": 0.55, "source": "kalshi-public"}]
+    quotes = [json.loads(l) for l in (qdir / "2026-10.jsonl").read_text().splitlines()]
+    assert [q["ticker"] for q in quotes] == [T, "LATE"]  # soonest start first, once each despite two runs
+    assert quotes[1] == {"ticker": "LATE", "snapshot_ts": "2026-10-18T16:30:00+00:00",
+                         "yes_bid": 0.2, "yes_ask": 0.22, "no_ask": 0.8}
 
 
 def test_nothing_to_do_exits_clean_and_writes_nothing(tmp_path):
     led, out = tmp_path / "l.jsonl", tmp_path / "closing.jsonl"
     write_ledger(led, [])
-    assert closing.run(str(led), str(out), get=lambda u: (200, ""), now=NOW) == 0
-    assert not out.exists()
+    assert closing.run(str(led), str(out), get=lambda u: (200, ""), now=NOW,
+                       quotes_dir=str(tmp_path / "q")) == 0
+    assert not out.exists() and not (tmp_path / "q").exists()
 
 
 # --- how the report uses the observations --------------------------------------

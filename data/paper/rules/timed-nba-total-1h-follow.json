@@ -1,0 +1,33 @@
+{
+  "id": "timed-nba-total-1h-follow",
+  "kind": "timed",
+  "family": "timed-2026-12",
+  "description": "NBA total: bet 1h before tip when the price moves our way. The strict-edge gate (model shrunk halfway to the Kalshi mid, edge >= taker fee + 2c, ask in 30-70c), decided 1 hour before the start instead of at the earliest observation. Only when the Kalshi mid has moved at least 1c toward that side over the 6 hours before the decision (the late money agrees with the model). Untestable in the Dec 2026 search because the site collectors snapshot twice a day; priced from the hub's 15-minute pre-start quotes (closing.py) from Dec 16.",
+  "source": "docs/research/2026-12-strategy-search.md (timing and move ideas, untestable on the old data)",
+  "population": "score",
+  "sport": "nba",
+  "market": "total",
+  "rule": "For every NBA game-market with a model candidate logged and generated at or before start - 1h, take the latest such candidate per ticker and the latest hub quote at or before start - 1h (at most 30 min old, yes ask - yes bid <= 8c). p = 0.5*model_p + 0.5*mid. Buy one contract of the side with the larger p_side - ask - fee - 0.02, only if >= 0 and its ask is in [0.30, 0.70]; one bet per game-market (largest edge across rungs); held to Kalshi settlement. Skip unless the mid moved >= 1c toward that side between start - 7h and start - 1h.",
+  "parameters": {
+    "prob": "half",
+    "min_edge": 0.02,
+    "band": [
+      0.3,
+      0.7
+    ],
+    "side": "both",
+    "timing": "1h",
+    "move": "toward"
+  },
+  "metric": "Net cents per contract: payout minus the ask paid minus the Kalshi taker fee on one contract (paper/fees.py), settled trades only, clustered by game.",
+  "written_at": "2026-12-15T22:42:05Z",
+  "prereg_at": "2026-12-16T05:00:00Z",
+  "promotion": {
+    "min_n": 150,
+    "test": "report.promotion_test: n >= 150 settled trades AND game-clustered low95 of net c/contract > 0 AND paired low95 > 0 against the live model's settled nba candidate rows on the same games. Passing makes the rule 'eligible' only; promotion to live needs Kevin's approval."
+  },
+  "kill": {
+    "max_days": 60,
+    "max_trades": 300
+  }
+}

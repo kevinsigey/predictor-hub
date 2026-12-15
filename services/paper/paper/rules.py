@@ -22,6 +22,10 @@ Kalshi taker fee. The spec's `kind` says how the side is chosen:
   * "disagreement" (the default): the model's side when |model_p - mid| is big;
   * "strict_edge": p = 0.5*model_p + 0.5*mid, trade the side with the larger
     p_side - ask - fee - margin, only if that is >= 0 and the price filters hold;
+  * "timed": decide at the stated time before the start (parameters.timing,
+    "6h" or "1h") from the latest model candidate and the latest Kalshi quote at
+    or before that moment (paper/timed.py, priced from the hub's 15-minute
+    quotes), one bet per game-market; only decisions after prereg_at count;
   * "market_blend": the same gate with p = logistic(a + b*logit(model_p) +
     c*logit(mid)), a/b/c frozen in the spec by scripts/fit_market_blend.py. Its
     summary also carries the paired per-game log loss of the blend vs the mid.
@@ -51,13 +55,14 @@ MAX_TRADES = 300
 
 REQUIRED = ("id", "description", "population", "sport", "market", "parameters", "metric",
             "prereg_at", "promotion", "kill")
-KINDS = ("disagreement", "strict_edge", "market_blend")
+KINDS = ("disagreement", "strict_edge", "market_blend", "timed")
 #: Parameters each non-default kind cannot run without.
 KIND_PARAMS = {
     "strict_edge": ("min_edge_after_fee", "min_lead_minutes", "max_spread_points",
                     "min_price", "max_price", "min_yes_price"),
 }
 KIND_PARAMS["market_blend"] = KIND_PARAMS["strict_edge"] + ("a", "b", "c")
+KIND_PARAMS["timed"] = ("prob", "min_edge", "band", "side", "timing", "move")
 
 
 def validate(spec: dict) -> dict:
@@ -70,6 +75,9 @@ def validate(spec: dict) -> dict:
     lacking = [k for k in KIND_PARAMS.get(spec.get("kind"), ()) if k not in spec["parameters"]]
     if lacking:
         raise ValueError(f"rule {spec['id']}: {spec['kind']} needs parameters {lacking}")
+    if spec.get("kind") == "timed" and (spec["parameters"]["timing"] not in ("6h", "1h")
+                                         or spec["parameters"]["prob"] not in ("model", "half")):
+        raise ValueError(f"rule {spec['id']}: timed needs timing 6h|1h and prob model|half")
     if spec["population"] != "score":
         raise ValueError(f"rule {spec['id']}: unknown population {spec['population']!r}")
     stamp = sources.parse_ts(spec["prereg_at"])
@@ -108,9 +116,14 @@ def append_kills(records: list[dict], directory: Path | str = RULES_DIR) -> None
             fh.write(json.dumps(record, sort_keys=True) + "\n")
 
 
-def trades(spec: dict, score_rows: list[dict]) -> list[dict]:
-    """The rule's trades: one per qualifying score row decided after prereg_at."""
+def trades(spec: dict, score_rows: list[dict], *, timed=None) -> list[dict]:
+    """The rule's trades: one per qualifying score row decided after prereg_at.
+
+    `timed` is (groups, book, results) from `timed.inputs`; without it a timed rule has no trades.
+    """
     kind = spec.get("kind", "disagreement")
+    if kind == "timed":
+        return _timed_trades(spec, timed) if timed else []
     if kind == "disagreement":
         return _disagreement_trades(spec, score_rows)
     if kind == "strict_edge":
@@ -118,6 +131,20 @@ def trades(spec: dict, score_rows: list[dict]) -> list[dict]:
     if kind == "market_blend":
         return _edge_trades(spec, score_rows, blend_fn(spec["parameters"]))
     raise ValueError(f"rule {spec['id']}: unknown kind {kind!r}")
+
+
+def _timed_trades(spec: dict, inputs) -> list[dict]:
+    from .timed import Rule, replay  # timed imports blend_fn from here
+    prm, prereg = spec["parameters"], sources.parse_ts(spec["prereg_at"])
+    rule = Rule(spec["sport"], spec["market"], prm["prob"], float(prm["min_edge"]), tuple(prm["band"]),
+                prm["side"], prm["timing"], prm["move"])
+    made, _ = replay(rule, *inputs)
+    out = []
+    for t in made:
+        if sources.parse_ts(t["decided_at"]) > prereg:
+            t.pop("exploratory", None)
+            out.append({**t, "rule_id": spec["id"]})
+    return out
 
 
 def _logit(p: float) -> float:
@@ -269,12 +296,12 @@ def _disagreement_trades(spec: dict, score_rows: list[dict]) -> list[dict]:
 
 
 def evaluate(specs: list[dict], kills: list[dict], score_rows: list[dict],
-             incumbent: list[dict], *, now: datetime, promotion_test) -> tuple[dict, list[dict]]:
+             incumbent: list[dict], *, now: datetime, promotion_test, timed=None) -> tuple[dict, list[dict]]:
     """({rule id: summary}, new kill records). `promotion_test` is report's three legs."""
     killed = {k["rule_id"]: k for k in kills}
     out, new_kills = {}, []
     for spec in specs:
-        made = trades(spec, score_rows)
+        made = trades(spec, score_rows, timed=timed)
         settled = [t for t in made if t["pnl_per_contract"] is not None]
         games = {t["game_id"] for t in made}
         inc = [r for r in incumbent if r.get("sport") == spec["sport"] and r.get("market") == spec["market"]
