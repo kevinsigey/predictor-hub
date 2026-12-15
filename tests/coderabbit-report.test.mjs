@@ -115,7 +115,7 @@ test("both CodeRabbit logins count as the bot", () => {
 
 const summary = (body, updated_at = "2026-12-14T10:00:00Z", id = 9) => ({ id, user: { login: "coderabbitai[bot]" }, body, updated_at });
 const NOTICE = "> [!WARNING]\n> ## Review limit reached\n> You've used all free OSS reviews for now.";
-const review = (submitted_at) => ({ user: { login: "coderabbitai[bot]" }, submitted_at });
+const review = (submitted_at, body = "## Review comments\n...") => ({ user: { login: "coderabbitai[bot]" }, submitted_at, body });
 
 test("gate: a review-limit notice fails closed even with no findings", () => {
   const r = runGate({ FAKE_COMMENTS: "[]", FAKE_ISSUE_COMMENTS: JSON.stringify([summary("> [!WARNING]\n> ## Review limit reached\n> You've used all free OSS reviews for now.")]) });
@@ -162,4 +162,10 @@ test("gate: a notice newer than every review still fails", () => {
 
 test("gate: a failed reviews fetch exits 1", () => {
   assert.equal(runGate({ FAKE_GH_FAIL: "reviews", FAKE_COMMENTS: "[]" }).status, 1);
+});
+
+test("gate: a thread reply (an empty-bodied review) after a notice does not clear it", () => {
+  const r = runGate({ FAKE_COMMENTS: "[]", FAKE_ISSUE_COMMENTS: JSON.stringify([summary(NOTICE, "2026-12-14T23:41:11Z")]),
+    FAKE_REVIEWS: JSON.stringify([review("2026-12-14T23:39:10Z"), review("2026-12-14T23:41:38Z", "")]) });
+  assert.equal(r.status, 1);
 });

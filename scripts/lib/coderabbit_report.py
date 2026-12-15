@@ -74,7 +74,9 @@ if len(sys.argv) > 3:
     reviews = read_pages(sys.argv[4], "reviews") if len(sys.argv) > 4 else []
     notices = [c for c in pr_comments if NOTICE.search(c.get("body", ""))]
     later = [c.get("updated_at") or "" for c in pr_comments if not NOTICE.search(c.get("body", ""))] + \
-            [r.get("submitted_at") or "" for r in reviews if is_bot(r.get("user", {}).get("login"))]
+            [r.get("submitted_at") or "" for r in reviews
+             # a thread reply is filed as a review with an empty body: it is not a review of the code
+             if is_bot(r.get("user", {}).get("login")) and (r.get("body") or "").strip()]
     newest = max(later, default="")
     # ISO-8601 UTC strings from GitHub compare in time order.
     standing = [c for c in notices if (c.get("updated_at") or "") >= newest]
