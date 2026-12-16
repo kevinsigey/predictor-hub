@@ -7,6 +7,11 @@ name: Capture paper closing prices
 # price at their decision moment. PAPER ONLY: read-only unauthenticated GETs, no
 # orders, no credentials. The report (paper-settle.yml) merges both.
 #
+# GitHub fires this */15 cron only about twice a day, so the real 15-minute
+# collector is a systemd timer on the VPS (paper-feed.timer, unit text in
+# docs/paper-feed.md) serving its files at <hub>/paper-feed/. This job merges
+# that feed first, then runs the same collector itself as a backstop.
+#
 # Same commit/push retry loop as paper-settle.yml.
 
 on:
@@ -30,6 +35,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
+      - name: Merge the VPS feed
+        run: python3 scripts/paper_feed.py
       - name: Record closing prices
         run: python3 scripts/paper_close.py
       - name: Commit and push if changed
