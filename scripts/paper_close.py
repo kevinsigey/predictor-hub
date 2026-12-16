@@ -21,7 +21,7 @@ def http_get(url: str) -> tuple[int, str]:
     req = urllib.request.Request(url, method="GET", headers={"Accept": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
-            return resp.status, resp.read().decode("utf-8")
+            return resp.status, resp.read().decode("utf-8", "replace")  # a bad byte must not kill the run
     except urllib.error.HTTPError as exc:
         return exc.code, ""
     except (urllib.error.URLError, TimeoutError, OSError):

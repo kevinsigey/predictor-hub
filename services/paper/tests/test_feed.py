@@ -49,3 +49,11 @@ def test_a_non_data_200_warns(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     feed.main(lambda url: (200, "<html>hub page</html>"), ["--base", "https://f"])
     assert "no rows" in capsys.readouterr().err
+
+
+def test_append_after_a_torn_last_line_keeps_the_new_row(tmp_path):
+    path = tmp_path / "closing.jsonl"
+    path.write_text('{"ticker": "A", "observed_at": "t1"}\n{"torn')
+    assert feed.merge(path, _lines({"ticker": "B", "observed_at": "t2"}), ("ticker", "observed_at")) == 1
+    rows = [json.loads(l) for l in path.read_text().splitlines() if l != '{"torn']
+    assert [r["ticker"] for r in rows] == ["A", "B"]
