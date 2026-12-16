@@ -37,3 +37,15 @@ def test_main_pulls_closing_and_both_months_and_tolerates_a_dead_feed(tmp_path, 
     assert (tmp_path / "data/paper/closing.jsonl").read_text().count("\n") == 1
     assert (tmp_path / "data/paper/quotes/2026-12.jsonl").read_text().count("\n") == 1
     assert feed.main(lambda url: (0, ""), ["--base", "https://f"]) == 0  # feed down: warn, never fail the job
+
+
+def test_rows_missing_a_key_field_are_skipped(tmp_path):
+    path = tmp_path / "q.jsonl"
+    body = _lines({"ticker": "A"}, {"snapshot_ts": "s"}, {"ticker": "A", "snapshot_ts": "s"})
+    assert feed.merge(path, body, ("ticker", "snapshot_ts")) == 1
+
+
+def test_a_non_data_200_warns(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    feed.main(lambda url: (200, "<html>hub page</html>"), ["--base", "https://f"])
+    assert "no rows" in capsys.readouterr().err

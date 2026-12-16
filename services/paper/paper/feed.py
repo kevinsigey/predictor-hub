@@ -27,8 +27,8 @@ def merge(path: Path, body: str, key: tuple[str, ...]) -> int:
                 row = json.loads(line)
             except ValueError:
                 continue  # torn line (the feed is read while the timer writes)
-            if isinstance(row, dict):
-                yield tuple(row.get(k) for k in key), row
+            if isinstance(row, dict) and all(row.get(k) is not None for k in key):
+                yield tuple(row[k] for k in key), row
 
     seen = {k for k, _ in keyed(path.read_text(encoding="utf-8"))} if path.exists() else set()
     new = []
@@ -59,6 +59,9 @@ def main(get, argv: list[str] | None = None, *, now: datetime | None = None) -> 
             continue  # month not started on the feed
         if status != 200:
             print(f"feed {name}: status {status}, skipped", file=sys.stderr)
+            continue
+        if body.strip() and not any(l.lstrip().startswith("{") for l in body.splitlines()):
+            print(f"feed {name}: 200 but no rows (route missing?), skipped", file=sys.stderr)
             continue
         print(f"feed {name}: {merge(path, body, key)} new rows")
     return 0
