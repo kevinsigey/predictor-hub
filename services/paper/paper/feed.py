@@ -14,7 +14,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from .closing import DEFAULT_PATH, QUOTES_DIR
+from .closing import DEFAULT_PATH, QUOTES_DIR, _append
 
 BASE = "https://40-160-91-131.sslip.io/paper-feed"
 
@@ -36,11 +36,7 @@ def merge(path: Path, body: str, key: tuple[str, ...]) -> int:
         if k not in seen:
             seen.add(k)
             new.append(row)
-    if new:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("a", encoding="utf-8") as handle:
-            for row in new:
-                handle.write(json.dumps(row, sort_keys=True) + "\n")
+    _append(path, new)
     return len(new)
 
 

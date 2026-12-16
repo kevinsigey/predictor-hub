@@ -159,7 +159,15 @@ def observation_rows(observations: list[dict], rows: list[dict], starts: dict | 
 def _append(path: Path, records: list[dict]) -> None:
     if records:
         path.parent.mkdir(parents=True, exist_ok=True)
+        # A torn last line (killed mid-write) would swallow the first new row.
+        torn = False
+        if path.exists() and path.stat().st_size:
+            with path.open("rb") as tail:
+                tail.seek(-1, 2)
+                torn = tail.read(1) != b"\n"
         with path.open("a", encoding="utf-8") as handle:
+            if torn:
+                handle.write("\n")
             for rec in records:
                 handle.write(json.dumps(rec, sort_keys=True) + "\n")
 
