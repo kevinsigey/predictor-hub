@@ -84,6 +84,9 @@ jobs:
         env:
           SITES_ROOT: ${{ runner.temp }}/sites
         run: python3 scripts/paper_settle.py
+      - name: Merge the VPS price feed
+        # The 15-minute quotes and closing prices (see paper-close.yml).
+        run: python3 scripts/paper_feed.py
       - name: Refresh the report
         env:
           SITES_ROOT: ${{ runner.temp }}/sites
