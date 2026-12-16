@@ -9,9 +9,9 @@ name: Capture paper closing prices
 #
 # Same commit/push retry loop as paper-settle.yml.
 
+# The 15-min schedule now runs on the VPS (vps-stack/bin/paper-close-push, deploy's
+# crontab): GitHub ran this cron only ~2x/day. Kept for manual runs.
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch: {}
 
 permissions:

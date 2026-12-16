@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Every 15 min (deploy's crontab): record paper closing prices + the raw Kalshi book
+# (scripts/paper_close.py) and push them. Replaces the paper-close.yml schedule, which
+# GitHub ran only ~2x/day. PAPER ONLY: read-only public GETs, no orders.
+# Clone: ~/paper-close-repo, pushing with the write deploy key ~/.ssh/paper_push_ed25519.
+set -euo pipefail
+cd "${PAPER_CLOSE_REPO:-$HOME/paper-close-repo}"
+git pull --rebase -q
+python3 scripts/paper_close.py
+[ -z "$(git status --porcelain data/paper/closing.jsonl data/paper/quotes)" ] && { echo "nothing new"; exit 0; }
+git add data/paper/closing.jsonl data/paper/quotes
+git commit -qm "Paper closing prices [automated, vps]"
+for attempt in 1 2 3 4; do
+  git pull --rebase -q -X theirs && git push -q && exit 0
+  echo "push attempt $attempt failed; retrying"; sleep $((attempt * 5))
+done
+exit 1
