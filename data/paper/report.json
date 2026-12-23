@@ -252,7 +252,7 @@
           -1.4545,
           37.9091
         ],
-        "days_live": 7.27,
+        "days_live": 7.59,
         "id": "timed-nba-total-1h",
         "net_c": 18.8182,
         "p_edge": 0.9605,
@@ -266,7 +266,7 @@
           -9.4737,
           34.6842
         ],
-        "days_live": 7.27,
+        "days_live": 7.59,
         "id": "timed-nba-spread-1h",
         "net_c": 12.7368,
         "p_edge": 0.8805,
@@ -280,7 +280,7 @@
           -11.3043,
           27.6087
         ],
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "market-blend-nba-total",
         "net_c": 10.1304,
         "p_edge": 0.86,
@@ -294,7 +294,7 @@
           -11.9412,
           34.4118
         ],
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "strict-edge-nba-total",
         "net_c": 11.4706,
         "p_edge": 0.8205,
@@ -308,7 +308,7 @@
           -31.75,
           47.5
         ],
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "strict-edge-cfb-total",
         "net_c": 19.5,
         "p_edge": 0.745,
@@ -322,7 +322,7 @@
           -19.5833,
           27.8333
         ],
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "market-blend-nba-moneyline",
         "net_c": 4.0,
         "p_edge": 0.6405,
@@ -336,7 +336,7 @@
           -25.25,
           17.75
         ],
-        "days_live": 34.27,
+        "days_live": 34.59,
         "id": "cfb-moneyline-early-disagreement",
         "net_c": -3.5833,
         "p_edge": 0.3735,
@@ -350,7 +350,7 @@
           -41.375,
           34.625
         ],
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "strict-edge-nba-spread",
         "net_c": -3.25,
         "p_edge": 0.3575,
@@ -364,7 +364,7 @@
           -43.0,
           37.5
         ],
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "market-blend-cfb-moneyline",
         "net_c": -2.75,
         "p_edge": 0.3415,
@@ -378,7 +378,7 @@
           -43.0,
           37.5
         ],
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "strict-edge-cfb-moneyline",
         "net_c": -2.75,
         "p_edge": 0.3415,
@@ -392,7 +392,7 @@
           -42.125,
           25.25
         ],
-        "days_live": 7.27,
+        "days_live": 7.59,
         "id": "timed-nba-moneyline-1h",
         "net_c": -12.125,
         "p_edge": 0.259,
@@ -406,7 +406,7 @@
           -56.3333,
           14.3333
         ],
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "market-blend-cfb-spread",
         "net_c": -21.0,
         "p_edge": 0.103,
@@ -420,7 +420,7 @@
           -56.3333,
           14.3333
         ],
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "strict-edge-cfb-spread",
         "net_c": -21.0,
         "p_edge": 0.103,
@@ -434,7 +434,7 @@
           -60.5,
           17.5
         ],
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "strict-edge-nba-moneyline",
         "net_c": -29.5,
         "p_edge": 0.0665,
@@ -448,7 +448,7 @@
           -48.0,
           -38.0
         ],
-        "days_live": 7.27,
+        "days_live": 7.59,
         "id": "timed-nba-total-1h-follow",
         "net_c": -43.0,
         "p_edge": 0.0,
@@ -462,7 +462,7 @@
           -51.0,
           -51.0
         ],
-        "days_live": 7.27,
+        "days_live": 7.59,
         "id": "timed-nba-moneyline-1h-follow",
         "net_c": -51.0,
         "p_edge": null,
@@ -473,7 +473,7 @@
       },
       {
         "ci_c": null,
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "market-blend-cfb-total",
         "net_c": null,
         "p_edge": null,
@@ -484,7 +484,7 @@
       },
       {
         "ci_c": null,
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "market-blend-nba-spread",
         "net_c": null,
         "p_edge": null,
@@ -495,7 +495,7 @@
       },
       {
         "ci_c": null,
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "market-blend-nfl",
         "net_c": null,
         "p_edge": null,
@@ -506,7 +506,7 @@
       },
       {
         "ci_c": null,
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "market-blend-pl",
         "net_c": null,
         "p_edge": null,
@@ -517,7 +517,7 @@
       },
       {
         "ci_c": null,
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "strict-edge-nfl",
         "net_c": null,
         "p_edge": null,
@@ -528,7 +528,7 @@
       },
       {
         "ci_c": null,
-        "days_live": 16.27,
+        "days_live": 16.59,
         "id": "strict-edge-pl",
         "net_c": null,
         "p_edge": null,
@@ -539,7 +539,7 @@
       },
       {
         "ci_c": null,
-        "days_live": 7.27,
+        "days_live": 7.59,
         "id": "timed-nba-spread-1h-follow",
         "net_c": null,
         "p_edge": null,
@@ -1783,15 +1783,15 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.6121,
-        -0.0935
+        -0.5788,
+        -0.0607
       ],
       "excluded_in_play_rows": 0,
       "excluded_legacy_total_rows": 0,
       "excluded_same_p_rows": 0,
       "excluded_unresolved_start_rows": 0,
       "has_edge_claim": false,
-      "mean_clv_cents": -0.3615,
+      "mean_clv_cents": -0.3312,
       "n_bets": 1619,
       "n_candidates": 1537,
       "n_clv": 1619,
@@ -1813,7 +1813,7 @@
       "roi": 0.0019,
       "segment_groups": 17,
       "segments": 17,
-      "share_clv_positive": 0.2687,
+      "share_clv_positive": 0.2705,
       "sport": "cbb",
       "staked": 3530.0,
       "why_not_yet": "shadow rows carry no stake and cannot support an edge claim; pnl interval [-0.3355, 0.3050] includes zero; calibration gap widening (2.27 -> 4.31 pts); pnl interval [-0.2605, -0.0134] is entirely below zero"
@@ -1835,15 +1835,15 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.4208,
-        0.2133
+        -0.4835,
+        0.1818
       ],
       "excluded_in_play_rows": 186,
       "excluded_legacy_total_rows": 0,
       "excluded_same_p_rows": 0,
       "excluded_unresolved_start_rows": 0,
       "has_edge_claim": false,
-      "mean_clv_cents": -0.0952,
+      "mean_clv_cents": -0.1385,
       "n_bets": 3257,
       "n_candidates": 3009,
       "n_clv": 3257,
@@ -1865,7 +1865,7 @@
       "roi": -0.0026,
       "segment_groups": 29,
       "segments": 15,
-      "share_clv_positive": 0.3383,
+      "share_clv_positive": 0.338,
       "sport": "cfb",
       "staked": 4690.0,
       "why_not_yet": "superseded by a newer model; a fresh sample is required; pnl interval [-0.4600, -0.3400] is entirely below zero; pnl interval [-0.1852, 0.2465] includes zero; calibration gap widening (7.01 -> 8.59 pts)"
@@ -2514,10 +2514,10 @@
         "n_settled": 30,
         "widening": null
       },
-      "clv_bets_to_resolve": 51,
+      "clv_bets_to_resolve": 64,
       "clv_ci95": [
-        -1.4412,
-        2.4865
+        -1.0588,
+        3.0789
       ],
       "disqualifying": [
         "only 30 settled bets, need 300",
@@ -2528,7 +2528,7 @@
       "hit_rate": 0.6,
       "is_current_model": true,
       "max_drawdown": 4.82,
-      "mean_clv_cents": 0.4722,
+      "mean_clv_cents": 0.9722,
       "mean_edge_points": 10.344,
       "mean_market_price": 0.6267,
       "mean_model_p": 0.5161,
@@ -2553,7 +2553,7 @@
       "realised_edge_points": 8.39,
       "roi": -0.007,
       "segment": "cbb:moneyline:0.70-0.80",
-      "share_clv_positive": 0.4722,
+      "share_clv_positive": 0.5278,
       "sport": "cbb",
       "staked": 200.0
     },
@@ -2674,8 +2674,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.3969,
-        0.1732
+        -0.3276,
+        0.2299
       ],
       "disqualifying": [
         "only 169 settled bets, need 300",
@@ -2685,7 +2685,7 @@
       "hit_rate": 0.4556,
       "is_current_model": true,
       "max_drawdown": 6.95,
-      "mean_clv_cents": -0.1087,
+      "mean_clv_cents": -0.0489,
       "mean_edge_points": 10.8455,
       "mean_market_price": 0.4221,
       "mean_model_p": 0.4877,
@@ -2710,7 +2710,7 @@
       "realised_edge_points": -3.2123,
       "roi": 0.0057,
       "segment": "cbb:spread:0.50-0.60",
-      "share_clv_positive": 0.2609,
+      "share_clv_positive": 0.2663,
       "sport": "cbb",
       "staked": 400.0
     },
@@ -2726,8 +2726,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.531,
-        0.2465
+        -0.4976,
+        0.2955
       ],
       "disqualifying": [
         "only 198 settled bets, need 300",
@@ -2737,7 +2737,7 @@
       "hit_rate": 0.4949,
       "is_current_model": true,
       "max_drawdown": 8.78,
-      "mean_clv_cents": -0.1442,
+      "mean_clv_cents": -0.1023,
       "mean_edge_points": 12.997,
       "mean_market_price": 0.4979,
       "mean_model_p": 0.4238,
@@ -2778,8 +2778,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.6828,
-        0.1905
+        -0.6389,
+        0.2486
       ],
       "disqualifying": [
         "only 176 settled bets, need 300",
@@ -2788,7 +2788,7 @@
       "hit_rate": 0.5568,
       "is_current_model": true,
       "max_drawdown": 10.72,
-      "mean_clv_cents": -0.2366,
+      "mean_clv_cents": -0.1774,
       "mean_edge_points": 14.0222,
       "mean_market_price": 0.5866,
       "mean_model_p": 0.3265,
@@ -2813,7 +2813,7 @@
       "realised_edge_points": 23.0285,
       "roi": -0.0438,
       "segment": "cbb:spread:0.70-0.80",
-      "share_clv_positive": 0.2796,
+      "share_clv_positive": 0.2849,
       "sport": "cbb",
       "staked": 200.0
     },
@@ -2829,8 +2829,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.6848,
-        -0.0701
+        -0.6503,
+        -0.0187
       ],
       "disqualifying": [
         "only 153 settled bets, need 300",
@@ -2839,7 +2839,7 @@
       "hit_rate": 0.6928,
       "is_current_model": true,
       "max_drawdown": 7.42,
-      "mean_clv_cents": -0.3704,
+      "mean_clv_cents": -0.3272,
       "mean_edge_points": 12.7612,
       "mean_market_price": 0.7017,
       "mean_model_p": 0.1733,
@@ -2864,7 +2864,7 @@
       "realised_edge_points": 51.9542,
       "roi": -0.0145,
       "segment": "cbb:spread:0.80-0.90",
-      "share_clv_positive": 0.2284,
+      "share_clv_positive": 0.2346,
       "sport": "cbb",
       "staked": 300.0
     },
@@ -2932,8 +2932,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -1.0688,
-        -0.1354
+        -1.0825,
+        -0.162
       ],
       "disqualifying": [
         "only 199 settled bets, need 300"
@@ -2941,7 +2941,7 @@
       "hit_rate": 0.6231,
       "is_current_model": true,
       "max_drawdown": 3.81,
-      "mean_clv_cents": -0.6132,
+      "mean_clv_cents": -0.6321,
       "mean_edge_points": 7.8214,
       "mean_market_price": 0.457,
       "mean_model_p": 0.5265,
@@ -2966,7 +2966,7 @@
       "realised_edge_points": 9.6652,
       "roi": 0.0746,
       "segment": "cbb:total:0.50-0.60",
-      "share_clv_positive": 0.2358,
+      "share_clv_positive": 0.2311,
       "sport": "cbb",
       "staked": 390.0
     },
@@ -2982,8 +2982,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -1.5099,
-        -0.0556
+        -1.5291,
+        -0.0684
       ],
       "disqualifying": [
         "only 190 settled bets, need 300",
@@ -2993,7 +2993,7 @@
       "hit_rate": 0.6158,
       "is_current_model": true,
       "max_drawdown": 8.42,
-      "mean_clv_cents": -0.8,
+      "mean_clv_cents": -0.815,
       "mean_edge_points": 8.2506,
       "mean_market_price": 0.5409,
       "mean_model_p": 0.587,
@@ -3018,7 +3018,7 @@
       "realised_edge_points": 2.8783,
       "roi": 0.0401,
       "segment": "cbb:total:0.60-0.70",
-      "share_clv_positive": 0.275,
+      "share_clv_positive": 0.27,
       "sport": "cbb",
       "staked": 260.0
     },
@@ -3352,10 +3352,10 @@
         "n_settled": 46,
         "widening": null
       },
-      "clv_bets_to_resolve": 180,
+      "clv_bets_to_resolve": 203,
       "clv_ci95": [
-        0.3269,
-        5.0435
+        0.0638,
+        5.02
       ],
       "disqualifying": [
         "only 46 settled bets, need 300",
@@ -3366,7 +3366,7 @@
       "hit_rate": 0.5217,
       "is_current_model": true,
       "max_drawdown": 3.39,
-      "mean_clv_cents": 2.7885,
+      "mean_clv_cents": 2.6346,
       "mean_edge_points": 9.1193,
       "mean_market_price": 0.5322,
       "mean_model_p": 0.5431,
@@ -3779,8 +3779,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.5978,
-        0.334
+        -0.6303,
+        0.3234
       ],
       "disqualifying": [
         "pnl interval [-0.2123, 0.1730] includes zero"
@@ -3788,7 +3788,7 @@
       "hit_rate": 0.4313,
       "is_current_model": true,
       "max_drawdown": 13.89,
-      "mean_clv_cents": -0.1299,
+      "mean_clv_cents": -0.1633,
       "mean_edge_points": 11.1332,
       "mean_market_price": 0.4187,
       "mean_model_p": 0.5285,
@@ -3883,8 +3883,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -1.1338,
-        0.0974
+        -1.1494,
+        0.0745
       ],
       "disqualifying": [
         "pnl interval [-0.0924, 0.3661] includes zero",
@@ -3893,7 +3893,7 @@
       "hit_rate": 0.5768,
       "is_current_model": true,
       "max_drawdown": 5.5,
-      "mean_clv_cents": -0.5294,
+      "mean_clv_cents": -0.5499,
       "mean_edge_points": 12.3083,
       "mean_market_price": 0.505,
       "mean_model_p": 0.5525,
@@ -3988,8 +3988,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -1.6115,
-        -0.227
+        -2.037,
+        -0.3212
       ],
       "disqualifying": [
         "only 248 settled bets, need 300",
@@ -3999,7 +3999,7 @@
       "hit_rate": 0.6008,
       "is_current_model": true,
       "max_drawdown": 14.34,
-      "mean_clv_cents": -0.9262,
+      "mean_clv_cents": -1.1402,
       "mean_edge_points": 12.9414,
       "mean_market_price": 0.5963,
       "mean_model_p": 0.5305,
@@ -4094,8 +4094,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -1.6845,
-        -0.0886
+        -1.9422,
+        -0.1534
       ],
       "disqualifying": [
         "only 164 settled bets, need 300",
@@ -4106,7 +4106,7 @@
       "hit_rate": 0.8354,
       "is_current_model": true,
       "max_drawdown": 6.05,
-      "mean_clv_cents": -0.8101,
+      "mean_clv_cents": -0.9665,
       "mean_edge_points": 10.9019,
       "mean_market_price": 0.7175,
       "mean_model_p": 0.4075,
@@ -4147,8 +4147,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -2.5075,
-        -0.1194
+        -2.75,
+        -0.2549
       ],
       "disqualifying": [
         "only 56 settled bets, need 300",
@@ -4159,7 +4159,7 @@
       "hit_rate": 0.9286,
       "is_current_model": true,
       "max_drawdown": 2.15,
-      "mean_clv_cents": -1.1818,
+      "mean_clv_cents": -1.4091,
       "mean_edge_points": 8.9164,
       "mean_market_price": 0.8295,
       "mean_model_p": 0.216,
@@ -4184,7 +4184,7 @@
       "realised_edge_points": 71.2563,
       "roi": null,
       "segment": "cfb:spread:0.90+",
-      "share_clv_positive": 0.1364,
+      "share_clv_positive": 0.1212,
       "sport": "cfb",
       "staked": 0.0
     },
@@ -4254,8 +4254,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.2661,
-        0.5847
+        -0.2838,
+        0.5754
       ],
       "disqualifying": [
         "pnl interval [-0.2493, 0.1354] includes zero"
@@ -4263,7 +4263,7 @@
       "hit_rate": 0.4475,
       "is_current_model": true,
       "max_drawdown": 34.61,
-      "mean_clv_cents": 0.1516,
+      "mean_clv_cents": 0.142,
       "mean_edge_points": 8.3905,
       "mean_market_price": 0.4491,
       "mean_model_p": 0.5399,
@@ -4358,8 +4358,8 @@
       },
       "clv_bets_to_resolve": 0,
       "clv_ci95": [
-        -0.6932,
-        0.424
+        -0.6957,
+        0.4218
       ],
       "disqualifying": [
         "pnl interval [-0.2673, 0.1387] includes zero"
@@ -4367,7 +4367,7 @@
       "hit_rate": 0.5158,
       "is_current_model": true,
       "max_drawdown": 31.06,
-      "mean_clv_cents": -0.1505,
+      "mean_clv_cents": -0.1528,
       "mean_edge_points": 10.5925,
       "mean_market_price": 0.5184,
       "mean_model_p": 0.5946,
@@ -33196,7 +33196,7 @@
   },
   "shadow_rules": {
     "cfb-moneyline-early-disagreement": {
-      "days_since_prereg": 34.27,
+      "days_since_prereg": 34.59,
       "description": "CFB moneyline: bet early on model-market disagreement >= 0.10. From hub#185 angle 1 / probe B (cfb:moneyline drifted toward the model by +2.99 pts [+1.90, +4.09] over 275 markets, the only cell above a taker round trip). Registered before any of the data it is judged on.",
       "fill_rate": null,
       "id": "cfb-moneyline-early-disagreement",
@@ -33248,7 +33248,7 @@
           0.082452
         ]
       },
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "CFB moneyline: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 212 settled score rows (212 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
       "family": {
         "holm_p": 1.0,
@@ -33305,7 +33305,7 @@
           0.064543
         ]
       },
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "CFB spread: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 211 settled score rows (211 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
       "family": {
         "holm_p": 1.0,
@@ -33362,7 +33362,7 @@
           0.001056
         ]
       },
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "CFB total: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 202 settled score rows (202 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
       "family": {
         "holm_p": 1.0,
@@ -33413,7 +33413,7 @@
           0.030553
         ]
       },
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "NBA moneyline: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 322 settled score rows (322 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
       "family": {
         "holm_p": 1.0,
@@ -33470,7 +33470,7 @@
           0.00624
         ]
       },
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "NBA spread: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 318 settled score rows (318 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
       "family": {
         "holm_p": 1.0,
@@ -33521,7 +33521,7 @@
           0.056298
         ]
       },
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "NBA total: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 317 settled score rows (317 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2.",
       "family": {
         "holm_p": 1.0,
@@ -33578,7 +33578,7 @@
           0.0
         ]
       },
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "NFL moneyline: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 50 settled score rows (50 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2. Fewer than 150 settled rows existed, so the fit is not trusted: a=0, b=0, c=1 (pure market), which means the rule only trades when the mid itself clears ask + fee + 2c.",
       "family": {
         "holm_p": 1.0,
@@ -33626,7 +33626,7 @@
         "paired_logloss_diff": null,
         "paired_logloss_diff_ci95": null
       },
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "PL moneyline: market blend. p_blend = logistic(a + b*logit(model_p) + c*logit(mid)), a/b/c fitted by scripts/fit_market_blend.py on 26 settled score rows (26 games) decided before prereg_at, then frozen; traded with the strict edge gate. Issue #207 rule 2. Fewer than 150 settled rows existed, so the fit is not trusted: a=0, b=0, c=1 (pure market), which means the rule only trades when the mid itself clears ask + fee + 2c.",
       "family": {
         "holm_p": 1.0,
@@ -33668,7 +33668,7 @@
       "status": "collecting"
     },
     "strict-edge-cfb-moneyline": {
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "CFB moneyline: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -33716,7 +33716,7 @@
       "status": "collecting"
     },
     "strict-edge-cfb-spread": {
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "CFB spread: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -33764,7 +33764,7 @@
       "status": "collecting"
     },
     "strict-edge-cfb-total": {
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "CFB total: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -33812,7 +33812,7 @@
       "status": "collecting"
     },
     "strict-edge-nba-moneyline": {
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "NBA moneyline: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -33860,7 +33860,7 @@
       "status": "collecting"
     },
     "strict-edge-nba-spread": {
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "NBA spread: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -33908,7 +33908,7 @@
       "status": "collecting"
     },
     "strict-edge-nba-total": {
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "NBA total: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -33956,7 +33956,7 @@
       "status": "collecting"
     },
     "strict-edge-nfl": {
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "NFL moneyline: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -33998,7 +33998,7 @@
       "status": "collecting"
     },
     "strict-edge-pl": {
-      "days_since_prereg": 16.27,
+      "days_since_prereg": 16.59,
       "description": "PL moneyline: strict edge gate. Trade the side whose model probability, shrunk halfway to the Kalshi mid, beats its ask by the taker fee plus 2c, inside a 30-70c band. Issue #207 rule 1.",
       "family": {
         "holm_p": 1.0,
@@ -34040,7 +34040,7 @@
       "status": "collecting"
     },
     "timed-nba-moneyline-1h": {
-      "days_since_prereg": 7.27,
+      "days_since_prereg": 7.59,
       "description": "NBA moneyline: bet 1h before tip. The strict-edge gate (model shrunk halfway to the Kalshi mid, edge >= taker fee + 2c, ask in 30-70c), decided 1 hour before the start instead of at the earliest observation. Untestable in the Dec 2026 search because the site collectors snapshot twice a day; priced from the hub's 15-minute pre-start quotes (closing.py) from Dec 16.",
       "family": {
         "holm_p": 1.0,
@@ -34088,7 +34088,7 @@
       "status": "collecting"
     },
     "timed-nba-moneyline-1h-follow": {
-      "days_since_prereg": 7.27,
+      "days_since_prereg": 7.59,
       "description": "NBA moneyline: bet 1h before tip when the price moves our way. The strict-edge gate (model shrunk halfway to the Kalshi mid, edge >= taker fee + 2c, ask in 30-70c), decided 1 hour before the start instead of at the earliest observation. Only when the Kalshi mid has moved at least 1c toward that side over the 6 hours before the decision (the late money agrees with the model). Untestable in the Dec 2026 search because the site collectors snapshot twice a day; priced from the hub's 15-minute pre-start quotes (closing.py) from Dec 16.",
       "family": {
         "holm_p": 1.0,
@@ -34136,7 +34136,7 @@
       "status": "collecting"
     },
     "timed-nba-spread-1h": {
-      "days_since_prereg": 7.27,
+      "days_since_prereg": 7.59,
       "description": "NBA spread: bet 1h before tip. The strict-edge gate (model shrunk halfway to the Kalshi mid, edge >= taker fee + 2c, ask in 30-70c), decided 1 hour before the start instead of at the earliest observation. Untestable in the Dec 2026 search because the site collectors snapshot twice a day; priced from the hub's 15-minute pre-start quotes (closing.py) from Dec 16.",
       "family": {
         "holm_p": 0.5975,
@@ -34184,7 +34184,7 @@
       "status": "collecting"
     },
     "timed-nba-spread-1h-follow": {
-      "days_since_prereg": 7.27,
+      "days_since_prereg": 7.59,
       "description": "NBA spread: bet 1h before tip when the price moves our way. The strict-edge gate (model shrunk halfway to the Kalshi mid, edge >= taker fee + 2c, ask in 30-70c), decided 1 hour before the start instead of at the earliest observation. Only when the Kalshi mid has moved at least 1c toward that side over the 6 hours before the decision (the late money agrees with the model). Untestable in the Dec 2026 search because the site collectors snapshot twice a day; priced from the hub's 15-minute pre-start quotes (closing.py) from Dec 16.",
       "family": {
         "holm_p": 1.0,
@@ -34226,7 +34226,7 @@
       "status": "collecting"
     },
     "timed-nba-total-1h": {
-      "days_since_prereg": 7.27,
+      "days_since_prereg": 7.59,
       "description": "NBA total: bet 1h before tip. The strict-edge gate (model shrunk halfway to the Kalshi mid, edge >= taker fee + 2c, ask in 30-70c), decided 1 hour before the start instead of at the earliest observation. Untestable in the Dec 2026 search because the site collectors snapshot twice a day; priced from the hub's 15-minute pre-start quotes (closing.py) from Dec 16.",
       "family": {
         "holm_p": 0.237,
@@ -34274,7 +34274,7 @@
       "status": "collecting"
     },
     "timed-nba-total-1h-follow": {
-      "days_since_prereg": 7.27,
+      "days_since_prereg": 7.59,
       "description": "NBA total: bet 1h before tip when the price moves our way. The strict-edge gate (model shrunk halfway to the Kalshi mid, edge >= taker fee + 2c, ask in 30-70c), decided 1 hour before the start instead of at the earliest observation. Only when the Kalshi mid has moved at least 1c toward that side over the 6 hours before the decision (the late money agrees with the model). Untestable in the Dec 2026 search because the site collectors snapshot twice a day; priced from the hub's 15-minute pre-start quotes (closing.py) from Dec 16.",
       "family": {
         "holm_p": 1.0,
@@ -34339,8 +34339,8 @@
     },
     "clv_bets_to_resolve": 0,
     "clv_ci95": [
-      -0.2379,
-      0.0692
+      -0.251,
+      0.0627
     ],
     "excluded_by_sport": {
       "in_play": {
@@ -34362,7 +34362,7 @@
     "excluded_replay_rows": 0,
     "excluded_same_p_rows": 94,
     "excluded_unresolved_start_rows": 14,
-    "mean_clv_cents": -0.0857,
+    "mean_clv_cents": -0.0945,
     "n_candidates": 9446,
     "n_clv": 10451,
     "n_logged": 10453,
@@ -34371,7 +34371,7 @@
     "segment_groups": 578,
     "segments": 100,
     "segments_qualifying": 0,
-    "share_clv_positive": 0.251
+    "share_clv_positive": 0.2512
   },
   "verdicts": {
     "config": {
